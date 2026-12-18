@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://tn2e1t5bt8x"]
+
+[ext_resource type="Script" uid="uid://cl5m36mu7hg6a" path="res://scripts/name_entry_ui.gd" id="1_dwvpy"]
+
+[node name="NameEntryUI" type="CanvasLayer" unique_id=1772610993]
+script = ExtResource("1_dwvpy")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=2067001455]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1026729890]
+layout_mode = 2
+
+[node name="NameLael" type="Label" parent="Panel/VBoxContainer" unique_id=1819558887]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+
+[node name="KeyGrid" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=443285174]
+layout_mode = 2

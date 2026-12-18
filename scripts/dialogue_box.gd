@@ -1,0 +1,77 @@
+extends CanvasLayer
+
+signal dialogue_finished
+signal event_triggered(event_name: String)
+
+@onready var speaker_label: Label = $DialoguePanel/MarginContainer/VBoxContainer/SpeakerLabel
+@onready var text_label: Label = $DialoguePanel/MarginContainer/VBoxContainer/TextLabel
+@onready var next_indicator: Label = $DialoguePanel/MarginContainer/VBoxContainer/NextIndicator
+
+var lines: Array = []
+var current_index: int = 0
+var is_active: bool = false
+var text_tween: Tween
+
+func _ready() -> void:
+	if not is_active:
+		visible = false
+
+func start_dialogue(dialogue_lines: Array) -> void:
+	if dialogue_lines.is_empty():
+		push_warning("DialogueBox: Received an empty dialogue list. Check dialogue.json for typos or JSON syntax errors.")
+		return
+
+	lines = dialogue_lines
+	current_index = 0
+	is_active = true
+	visible = true
+	_show_line(current_index)
+
+func _show_line(index: int) -> void:
+	if index < 0 or index >= lines.size():
+		return
+
+	var entry: Dictionary = lines[index]
+	var speaker: String = entry.get("speaker", "")
+	speaker_label.text = speaker
+	speaker_label.visible = speaker != ""
+
+	if entry.has("event") and entry["event"] != "":
+		event_triggered.emit(entry["event"])
+
+	var full_text: String = entry.get("text", "")
+	text_label.text = full_text
+	text_label.visible_ratio = 0.0
+	next_indicator.visible = false
+
+	if text_tween:
+		text_tween.kill()
+	text_tween = create_tween()
+	text_tween.tween_property(text_label, "visible_ratio", 1.0, full_text.length() * 0.05)
+	text_tween.finished.connect(func(): next_indicator.visible = true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_active:
+		return
+	var tapped: bool = (
+		(event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
+		or event.is_action_pressed("ui_accept")
+	)
+	if not tapped:
+		return
+
+	get_viewport().set_input_as_handled()
+	if text_label.visible_ratio < 1.0:
+		if text_tween:
+			text_tween.kill()
+		text_label.visible_ratio = 1.0
+		next_indicator.visible = true
+		return
+
+	current_index += 1
+	if current_index < lines.size():
+		_show_line(current_index)
+	else:
+		is_active = false
+		visible = false
+		dialogue_finished.emit()

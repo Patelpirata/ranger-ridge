@@ -1,0 +1,281 @@
+[gd_scene format=4 uid="uid://bhth5kfa6yc2x"]
+
+[ext_resource type="Script" uid="uid://bmlyxpa1gq7s8" path="res://scripts/kathmandu_plaza.gd" id="1_d7wee"]
+[ext_resource type="Texture2D" uid="uid://ckvlu7mikpamm" path="res://assets/tiles/kathmandu_skyline.png" id="1_ltlxd"]
+[ext_resource type="Texture2D" uid="uid://2hqfhgap4qyv" path="res://assets/sprites/props_sheet.png" id="2_d7wee"]
+[ext_resource type="Texture2D" uid="uid://bgse7ta0ltl75" path="res://assets/tiles/kathmandu_plaza_tiles.png" id="2_mp421"]
+[ext_resource type="Texture2D" uid="uid://0aflqob3jlyn" path="res://assets/sprites/kathmandu/market_stall.png" id="3_mp421"]
+[ext_resource type="Texture2D" uid="uid://cl43gtk2cdq7b" path="res://assets/tiles/kathmandu_sky.png" id="3_w28ft"]
+[ext_resource type="Texture2D" uid="uid://dwhg2qwi52ei3" path="res://assets/sprites/kathmandu/pharmacy_front.png" id="4_w4ugu"]
+[ext_resource type="PackedScene" uid="uid://c3kkqmjt0yddb" path="res://scenes/player.tscn" id="5_g5p4x"]
+[ext_resource type="Texture2D" uid="uid://chybwq4uld2xo" path="res://assets/tiles/kathmandu_right.png" id="5_j7so8"]
+[ext_resource type="Texture2D" uid="uid://dvcc7sjq8l0nt" path="res://assets/tiles/kathmandu_left.png" id="6_8wjxv"]
+[ext_resource type="Texture2D" uid="uid://2pwsf54rlyr3" path="res://assets/sprites/kathmandu/kathmandu_npc_sheet.png" id="6_w28ft"]
+[ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="7_j7so8"]
+[ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="8_8wjxv"]
+[ext_resource type="PackedScene" uid="uid://dscgh46t7rs7s" path="res://scenes/item_toast.tscn" id="9_nddge"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w4ugu"]
+texture = ExtResource("2_mp421")
+texture_region_size = Vector2i(256, 256)
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+6:2/0 = 0
+5:2/0 = 0
+4:2/0 = 0
+3:2/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_d22o8"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_w4ugu")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g5p4x"]
+texture = ExtResource("2_mp421")
+texture_region_size = Vector2i(256, 256)
+7:4/0 = 0
+6:4/0 = 0
+5:4/0 = 0
+4:4/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+7:2/0 = 0
+6:2/0 = 0
+5:2/0 = 0
+4:2/0 = 0
+3:2/0 = 0
+2:2/0 = 0
+1:2/0 = 0
+0:2/0 = 0
+1:1/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+0:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:0/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+7:6/0 = 0
+6:6/0 = 0
+5:6/0 = 0
+4:6/0 = 0
+3:6/0 = 0
+2:6/0 = 0
+1:6/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mp421"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_g5p4x")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
+size = Vector2(32, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7y2a"]
+size = Vector2(8, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujyrb"]
+size = Vector2(8, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1asa"]
+size = Vector2(9, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
+size = Vector2(7, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enj1u"]
+size = Vector2(8, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5k7s8"]
+size = Vector2(10, 5)
+
+[node name="KathmanduPlaza" type="Node2D" unique_id=372353638]
+script = ExtResource("1_d7wee")
+pharmacy_door_pos = Vector2(129, 114)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=519168204]
+scale = Vector2(0.063, 0.063)
+tile_map_data = PackedByteArray("AAAPAAoAAAADAAIAAAAPAAsAAAADAAIAAAAAAAYAAAAEAAIAAAAAAAcAAAAEAAIAAAAAAAgAAAAEAAIAAAAAAAkAAAAEAAIAAAAAAAoAAAAEAAIAAAAAAAsAAAAEAAIAAAAAAAwAAAAEAAIAAAAAAA0AAAAEAAIAAAABAA0AAAADAAIAAAACAA0AAAAEAAIAAAADAAwAAAADAAIAAAAEAAwAAAAEAAIAAAAFAAwAAAADAAIAAAAGAAwAAAAEAAIAAAAHAAwAAAADAAIAAAAIAAwAAAAEAAIAAAAJAAwAAAADAAIAAAAKAAwAAAAEAAIAAAALAAwAAAADAAIAAAAMAAwAAAAEAAIAAAANAAwAAAADAAIAAAAOAAwAAAAEAAIAAAAPAAwAAAADAAIAAAAPAA0AAAADAAIAAAANAA0AAAADAAIAAAAOAA0AAAAEAAIAAAALAA0AAAADAAIAAAAMAA0AAAAEAAIAAAAJAA0AAAADAAIAAAAKAA0AAAAEAAIAAAADAA0AAAADAAIAAAAEAA0AAAAEAAIAAAA=")
+tile_set = SubResource("TileSet_d22o8")
+
+[node name="Sky" type="Sprite2D" parent="." unique_id=697655158]
+position = Vector2(147, -33)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_w28ft")
+
+[node name="GroundLayer" type="Sprite2D" parent="." unique_id=1255478867]
+position = Vector2(122.99999, 80.99999)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_ltlxd")
+
+[node name="Right" type="Sprite2D" parent="." unique_id=432352677]
+position = Vector2(342.00003, 83.00001)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_j7so8")
+
+[node name="Left" type="Sprite2D" parent="." unique_id=1318722212]
+position = Vector2(-109, 82)
+scale = Vector2(0.089, 0.089)
+texture = ExtResource("6_8wjxv")
+
+[node name="PropsLayer" type="TileMapLayer" parent="." unique_id=174338331]
+scale = Vector2(0.063, 0.063)
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAEAAAABAAoAAAAAAAEAAAACAAoAAAAAAAEAAAADAAoAAAAAAAEAAAAEAAoAAAAAAAEAAAAFAAoAAAAAAAEAAAAGAAoAAAAAAAEAAAAHAAoAAAAAAAEAAAAIAAoAAAAAAAEAAAAJAAoAAAAAAAEAAAAKAAoAAAAAAAEAAAALAAoAAAAAAAEAAAAMAAoAAAAAAAEAAAANAAoAAAAAAAEAAAAOAAoAAAAAAAEAAAAPAAoAAAAAAAEAAAAAAAsAAAAAAAIAAAABAAsAAAAAAAIAAAACAAsAAAAAAAIAAAADAAsAAAAAAAIAAAAEAAsAAAAAAAIAAAAFAAsAAAAAAAIAAAAGAAsAAAAAAAIAAAAHAAsAAAAAAAIAAAAIAAsAAAAAAAIAAAAJAAsAAAAAAAIAAAAKAAsAAAAAAAIAAAALAAsAAAAAAAIAAAAMAAsAAAAAAAIAAAANAAsAAAAAAAIAAAAOAAsAAAAAAAIAAAAAAAwAAAAAAAIAAAABAAwAAAAAAAIAAAACAAwAAAAAAAIAAAADAAwAAAAAAAIAAAAEAAwAAAAAAAIAAAAFAAwAAAAAAAIAAAAGAAwAAAAAAAIAAAAHAAwAAAAAAAIAAAAIAAwAAAAAAAIAAAAAAA0AAAAAAAIAAAABAA0AAAAAAAIAAAACAA0AAAAAAAIAAAADAA0AAAAAAAIAAAAEAA0AAAAAAAIAAAAFAA0AAAAAAAIAAAAGAA0AAAAAAAIAAAAHAA0AAAAAAAIAAAAIAA0AAAAAAAIAAAAJAA0AAAAAAAIAAAAKAA0AAAAAAAIAAAALAA0AAAAAAAIAAAAMAA0AAAAAAAIAAAANAA0AAAAAAAIAAAAOAA0AAAAAAAIAAAAPAA0AAAAAAAIAAAAPAAwAAAAAAAIAAAAPAAsAAAAAAAIAAAAOAAwAAAAAAAIAAAANAAwAAAAAAAIAAAAMAAwAAAAAAAIAAAALAAwAAAAAAAIAAAAKAAwAAAAAAAIAAAAJAAwAAAAAAAIAAAAAAA4AAAAAAAIAAAABAA4AAAAAAAIAAAACAA4AAAAAAAIAAAADAA4AAAAAAAIAAAAEAA4AAAAAAAIAAAAFAA4AAAAAAAIAAAAGAA4AAAAAAAIAAAAHAA4AAAAAAAIAAAAIAA4AAAAAAAIAAAAJAA4AAAAAAAIAAAAKAA4AAAAAAAIAAAALAA4AAAAAAAIAAAAMAA4AAAAAAAIAAAANAA4AAAAAAAIAAAAOAA4AAAAAAAIAAAAPAA4AAAAAAAIAAAA=")
+tile_set = SubResource("TileSet_mp421")
+
+[node name="WorldObjects" type="Node2D" parent="." unique_id=544987945]
+
+[node name="Jeep" type="Area2D" parent="WorldObjects" unique_id=132007295]
+position = Vector2(88, 104)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Jeep" unique_id=509399032]
+position = Vector2(-54, 1)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_d7wee")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Jeep" unique_id=764873366]
+position = Vector2(-54, 13)
+shape = SubResource("RectangleShape2D_d22o8")
+
+[node name="MarketStall" type="Sprite2D" parent="WorldObjects" unique_id=567686242]
+position = Vector2(219, 105)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("3_mp421")
+
+[node name="Pharmacy" type="Sprite2D" parent="WorldObjects" unique_id=1154845693]
+position = Vector2(129, 95)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("4_w4ugu")
+
+[node name="Player" parent="WorldObjects" unique_id=1813383528 instance=ExtResource("5_g5p4x")]
+position = Vector2(62, 122)
+
+[node name="Camera2D" type="Camera2D" parent="WorldObjects/Player" unique_id=2063562922]
+zoom = Vector2(1.5, 1.5)
+
+[node name="Krishna" type="Area2D" parent="WorldObjects" unique_id=1929091766]
+position = Vector2(201, 107)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Krishna" unique_id=962227169]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_w28ft")
+hframes = 8
+vframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Krishna" unique_id=405839504]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_r7y2a")
+
+[node name="Sabitri" type="Area2D" parent="WorldObjects" unique_id=1134015267]
+position = Vector2(170, 103)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Sabitri" unique_id=168572944]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_w28ft")
+hframes = 8
+vframes = 5
+frame = 24
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Sabitri" unique_id=979851431]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ujyrb")
+
+[node name="HariBaba" type="Area2D" parent="WorldObjects" unique_id=1972455579]
+position = Vector2(72, 94)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/HariBaba" unique_id=147440590]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_w28ft")
+hframes = 8
+vframes = 5
+frame = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/HariBaba" unique_id=1258808048]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_l1asa")
+
+[node name="Asha" type="Area2D" parent="WorldObjects" unique_id=1016911796]
+position = Vector2(99, 141)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Asha" unique_id=151934029]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_w28ft")
+hframes = 8
+vframes = 5
+frame = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Asha" unique_id=4107435]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_b8l2g")
+
+[node name="Bikash" type="Area2D" parent="WorldObjects" unique_id=960153389]
+position = Vector2(116, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Bikash" unique_id=12358037]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_w28ft")
+hframes = 8
+vframes = 5
+frame = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Bikash" unique_id=892500038]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_enj1u")
+
+[node name="PharmacyDoor" type="Area2D" parent="WorldObjects" unique_id=722964175]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/PharmacyDoor" unique_id=789748479]
+position = Vector2(129, 114.5)
+shape = SubResource("RectangleShape2D_5k7s8")
+
+[node name="FieldLogbookUI" parent="." unique_id=1953074778 instance=ExtResource("7_j7so8")]
+
+[node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("8_8wjxv")]
+
+[node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("9_nddge")]

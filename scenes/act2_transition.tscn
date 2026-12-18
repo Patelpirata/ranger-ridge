@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dc1w2w0so0h4n"]
+
+[ext_resource type="Script" uid="uid://clulk6iiy0sg6" path="res://scripts/act_transistion_night.gd" id="1_ssl4y"]
+
+[node name="ActTransistionNight" type="Node2D" unique_id=1477575972]
+script = ExtResource("1_ssl4y")
+title_text = "ACT II COMPLETE"
+subtitle_text = "Dawn breaks over the Sanctuary. Sora rests beside Kanchen and Snowdrop... but high above, at Glacier Pass, the Frost Syndicate waits for Chomolung."
+tint_color = Color(0.5019608, 0.41960785, 0.5803922, 1)
+tint_color_end = Color(1, 0.85882354, 0.72156864, 1)

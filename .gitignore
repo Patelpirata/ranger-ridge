@@ -1,0 +1,22 @@
+# Godot cache (rebuilt automatically, never commit)
+.godot/
+
+# Exports and builds
+/builds/
+/export/
+*.apk
+*.aab
+*.AppImage
+*.x86_64
+*.pck
+*.wasm
+
+# Android custom build template
+/android/
+
+# Synology NAS metadata folders
+@eaDir/
+
+# OS clutter
+.DS_Store
+Thumbs.db

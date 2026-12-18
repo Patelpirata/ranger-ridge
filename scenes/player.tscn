@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c3kkqmjt0yddb"]
+
+[ext_resource type="Script" uid="uid://bxis6152yowux" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="2_qhqgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
+size = Vector2(6, 3)
+
+[node name="Player" type="CharacterBody2D" unique_id=1813383528]
+script = ExtResource("1_g2els")
+move_speed = 55.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=748214922]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_qhqgy")
+hframes = 8
+vframes = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=138488611]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_d22o8")

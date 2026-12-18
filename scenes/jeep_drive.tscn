@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://6w2mp3kxex75"]
+
+[ext_resource type="Script" uid="uid://uwg5hmw0hncm" path="res://scripts/jeep_drive.gd" id="1_32qam"]
+
+[node name="jeep_drive" type="Node2D" unique_id=811766733]
+script = ExtResource("1_32qam")

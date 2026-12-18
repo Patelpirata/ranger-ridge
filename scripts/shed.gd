@@ -1,0 +1,114 @@
+extends Node2D
+
+# Adjust in the Inspector to sit just below/in front of the Supply Shed door in sanctuary.tscn
+@export var shed_exit_pos: Vector2 = Vector2(347, 113)
+@export var interact_distance: float = 56.0
+
+@onready var dialogue_box = get_node_or_null("DialogueBox")
+@onready var item_toast = get_node_or_null("ItemToast")
+@onready var player: CharacterBody2D = get_node_or_null("WorldObjects/Player")
+@onready var pemba_npc: Area2D = get_node_or_null("WorldObjects/PembaNPC")
+@onready var pemba_sprite: Sprite2D = get_node_or_null("WorldObjects/PembaNPC/Sprite2D")
+@onready var exit_door: Area2D = get_node_or_null("ExitDoor")
+
+var is_exiting: bool = false
+var pending_toast_text: String = ""
+var pending_toast_frame: int = 5
+
+
+func _ready() -> void:
+	if pemba_sprite:
+		pemba_sprite.frame = 32 # Pemba idle facing down (Row 4 * 8)
+
+	if player and "rory_row" in GameState:
+		if "facing_col" in player:
+			player.facing_col = 2 # Face Up into the shed away from the exit door
+		if "facing_offset" in player:
+			player.facing_offset = 2 # Face Up into the shed away from the exit door
+		var p_sprite: Sprite2D = player.get_node_or_null("Sprite2D")
+		if p_sprite == null:
+			p_sprite = player.get_node_or_null("PlayerSprite")
+		if p_sprite:
+			p_sprite.frame = (GameState.rory_row * 8) + 2
+
+	if exit_door:
+		exit_door.body_entered.connect(_on_exit_door_body_entered)
+
+	if pemba_npc:
+		pemba_npc.input_event.connect(_on_pemba_input_event)
+
+	if dialogue_box:
+		if dialogue_box.has_signal("event_triggered") and not dialogue_box.event_triggered.is_connected(_on_dialogue_event):
+			dialogue_box.event_triggered.connect(_on_dialogue_event)
+		if dialogue_box.has_signal("dialogue_finished") and not dialogue_box.dialogue_finished.is_connected(_on_dialogue_finished):
+			dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
+
+
+func _on_exit_door_body_entered(body: Node) -> void:
+	if is_exiting or (dialogue_box and dialogue_box.is_active):
+		return
+	if body == player or body.name == "Player":
+		is_exiting = true
+		if "next_spawn_pos" in GameState:
+			GameState.next_spawn_pos = shed_exit_pos
+		if "next_facing_offset" in GameState:
+			GameState.next_facing_offset = 0 # Face Down away from the shed door
+		if not is_inside_tree():
+			return
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
+
+
+func _on_pemba_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if is_exiting:
+		return
+	if dialogue_box and dialogue_box.is_active:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if player and pemba_npc and player.global_position.distance_to(pemba_npc.global_position) <= interact_distance:
+			if "has_tap_target" in player:
+				player.has_tap_target = false
+			if "is_moving_to_tap" in player:
+				player.is_moving_to_tap = false
+			_face_pemba_toward_player()
+			var quest_id := _get_current_pemba_assignment_id()
+			if dialogue_box:
+				dialogue_box.start_dialogue(DialogueLoader.get_conversation(quest_id))
+
+
+func _face_pemba_toward_player() -> void:
+	if not pemba_sprite or not player or not pemba_npc:
+		return
+	if player.global_position.x < pemba_npc.global_position.x - 4.0:
+		pemba_sprite.frame = 36 # Face Left (Row 4 + 4)
+	elif player.global_position.x > pemba_npc.global_position.x + 4.0:
+		pemba_sprite.frame = 38 # Face Right (Row 4 + 6)
+	else:
+		pemba_sprite.frame = 32 # Face Down (Row 4 + 0)
+
+
+func _get_current_pemba_assignment_id() -> String:
+	var intro_done := "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
+	if not intro_done:
+		return "greet_pemba_maya_looking"
+
+	if "met_pemba_greeting" in GameState and not GameState.met_pemba_greeting:
+		GameState.met_pemba_greeting = true
+		return "act1_intro_pemba"
+
+	return "act1_meet_pemba"
+
+
+func _on_dialogue_event(event_name: String) -> void:
+	match event_name:
+		"give_bait", "refill_bait":
+			if "alpine_bait_count" in GameState:
+				GameState.alpine_bait_count = 3
+			pending_toast_text = "Got Alpine Bait (x3)!"
+			pending_toast_frame = 5
+
+
+func _on_dialogue_finished() -> void:
+	if pending_toast_text != "" and item_toast:
+		var msg := pending_toast_text
+		pending_toast_text = ""
+		item_toast.show_item(msg, pending_toast_frame, 2.6)
