@@ -676,5 +676,118 @@
 	  "speaker": "Pemba:",
 	  "text": "I'll keep Sora warm and watch her vitals. Take the Jeep to Kathmandu, <player>. Dr. Tenzin is waiting!"
 	}
+  ],
+  "act3_bakhra_cutscene": [
+	{
+	  "speaker": "Boss (Radio):",
+	  "text": "Vex. Lina. The old leopard—Chomolung—is denned below the summit. Bring him in before the blizzard hits."
+	},
+	{
+	  "speaker": "Scout Vex:",
+	  "text": "Easy. Lina, hand me the map. His den's somewhere along this cliff."
+	},
+	{
+	  "speaker": "Scout Lina:",
+	  "text": "About the map, Vex... the goat ate it."
+	},
+	{
+	  "speaker": "",
+	  "text": "Bakhra chews thoughtfully. A soggy corner of paper pokes out of his mouth."
+	},
+	{
+	  "speaker": "Scout Vex:",
+	  "event": "bakhra_spins",
+	  "text": "BAKHRA! Grab him, Lina!"
+	},
+	{
+	  "speaker": "",
+	  "text": "Bakhra spins in a full circle as Vex and Lina lunge from both sides—BONK!"
+	},
+	{
+	  "speaker": "Scout Lina:",
+	  "text": "Ow! Not again!"
+	},
+	{
+	  "speaker": "Scout Vex:",
+	  "text": "Forget the map. See those fresh tracks? That cave is the den. Quiet now..."
+	},
+	{
+	  "speaker": "",
+	  "event": "syndicate_enter_den",
+	  "text": "Vex and Lina tiptoe into the cave. Bakhra trots in right behind them."
+	},
+	{
+	  "speaker": "Bakhra:",
+	  "event": "bakhra_bleats",
+	  "text": "MEEEEEHHH!"
+	},
+	{
+	  "speaker": "",
+	  "event": "den_roar",
+	  "text": "From deep inside the cave: a startled, thundering ROAR."
+	},
+	{
+	  "speaker": "Scout Lina:",
+	  "event": "syndicate_run_out",
+	  "text": "RUUUN!"
+	},
+	{
+	  "speaker": "",
+	  "text": "Vex and Lina tear out of the den and scramble up the mountain. Somewhere behind the cliff, a big grey shape bolts into the rising storm."
+	},
+	{
+	  "speaker": "",
+	  "text": "A moment later, Bakhra strolls out of the cave. Still chewing."
+	},
+	{
+	  "speaker": "Boss (Radio):",
+	  "text": "...Vex? Lina? Report."
+	},
+	{
+	  "speaker": "Scout Vex:",
+	  "text": "Change... of plans... Boss. Heading... back to camp."
+	}
+  ],
+  "act3_pass_after_cutscene": [
+	{
+	  "speaker": "<player>:",
+	  "text": "Was that a goat bleating... and then a snow leopard's roar? It echoed all the way down the pass."
+	},
+	{
+	  "speaker": "<player>:",
+	  "text": "Whatever happened up there, the Frost Syndicate camp must be close. I'll keep heading north."
+	}
+  ],
+  "act3_blizzard_blocked": [
+	{
+	  "speaker": "<player>:",
+	  "text": "It's a total whiteout up here! I can't go any farther without Pemba's Thermal Goggles."
+	}
+  ],
+  "act3_chomolung_found": [
+	{
+	  "speaker": "<player>:",
+	  "text": "(Whispering) There he is—Chomolung! He's favoring his front paw... and he won't let me anywhere near him."
+	},
+	{
+	  "speaker": "<player>:",
+	  "text": "(Whispering) I'll set the Alpine Bait by the carrier, then stay hidden behind that boulder."
+	}
+  ],
+  "act3_chomolung_rescued": [
+	{
+	  "speaker": "",
+	  "event": "capture_chomolung",
+	  "text": "Chomolung limps out of the snow, sniffs the Alpine Bait, and steps calmly into the padded carrier."
+	},
+	{
+	  "speaker": "<player>:",
+	  "text": "Easy, big guy. Dr. Maya will take care of that paw."
+	},
+	{
+	  "speaker": "",
+	  "event": "blizzard_clears",
+	  "text": "The wind drops. Through the thinning snow, the trail back down the mountain appears."
+	}
   ]
 }

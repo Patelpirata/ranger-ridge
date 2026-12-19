@@ -55,6 +55,10 @@ var player_name: String = "Rory"
 var next_spawn_pos: Vector2 = Vector2.ZERO
 var next_facing_offset: int = -1
 
+# Act III progression flags
+var act3_bakhra_cutscene_done: bool = false
+var summit_camp_cleared: bool = false
+
 # Stateful inventory: { "item_id": count }
 var inventory: Dictionary = {}
 
@@ -100,7 +104,6 @@ var sora_rescued: bool = false
 var sora_healed: bool = false
 var act3_intro_seen: bool = false
 # Act III progression flags
-var summit_camp_cleared: bool = false
 var chomolung_rescued: bool = false
 var leopards_released: bool = false
 
@@ -210,7 +213,8 @@ func reset_to_defaults() -> void:
 	summit_camp_cleared = false
 	chomolung_rescued = false
 	leopards_released = false
-
+	act3_bakhra_cutscene_done = false
+	summit_camp_cleared = false
 
 func clear_save() -> bool:
 	var deleted := true
@@ -246,6 +250,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"sora_rescued": sora_rescued,
 		"sora_healed": sora_healed,
 		"act3_intro_seen": act3_intro_seen,
+		"act3_bakhra_cutscene_done": act3_bakhra_cutscene_done,
 		"summit_camp_cleared": summit_camp_cleared,
 		"chomolung_rescued": chomolung_rescued,
 		"leopards_released": leopards_released,
@@ -309,6 +314,7 @@ func load_game() -> bool:
 	sora_rescued = bool(parsed.get("sora_rescued", false))
 	sora_healed = bool(parsed.get("sora_healed", false))
 	act3_intro_seen = bool(parsed.get("act3_intro_seen", false))
+	act3_bakhra_cutscene_done = bool(parsed.get("act3_bakhra_cutscene_done", false))
 	summit_camp_cleared = bool(parsed.get("summit_camp_cleared", false))
 	chomolung_rescued = bool(parsed.get("chomolung_rescued", false))
 	leopards_released = bool(parsed.get("leopards_released", false))
