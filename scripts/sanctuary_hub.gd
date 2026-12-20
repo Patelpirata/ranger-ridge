@@ -14,9 +14,35 @@ extends Node2D
 @onready var snowdrop_enclosure: Node2D = get_node_or_null("WorldObjects/SnowdropEnclosure")
 @onready var kanchen_enclosure: Node2D = get_node_or_null("WorldObjects/KanchenEnclosure")
 @onready var sora_enclosure: Node2D = get_node_or_null("WorldObjects/SoraEnclosure")
+@onready var chomolung_enclosure: Node2D = get_node_or_null("WorldObjects/ChomolungEnclosure")
+
+# --- Release finale (Act III) ---
+## Marker2D just inside the north gate where the team gathers. Optional.
+@onready var release_gather: Node2D = get_node_or_null("WorldObjects/ReleaseGather")
+## Marker2D up the trail past the gate, where the leopards run off to. Optional.
+@onready var release_point: Node2D = get_node_or_null("WorldObjects/ReleasePoint")
+## Dr. Maya for the release (Area2D or Sprite2D, NPC sheet row 2). Optional, hidden at other times.
+@onready var maya_release: Node2D = get_node_or_null("WorldObjects/MayaNPC")
+## Bakhra for the final gag (Sprite2D, goat row 12). Optional, hidden until he trots in.
+@onready var bakhra_release: Node2D = get_node_or_null("WorldObjects/BakhraRelease")
+@export var epilogue_scene_path: String = "res://scenes/epilogue.tscn"
+@export var release_maya_offset: Vector2 = Vector2(-26, 10)
+@export var release_pemba_offset: Vector2 = Vector2(26, 10)
+@export var release_dorje_offset: Vector2 = Vector2(-44, 18)
+@export var release_nima_offset: Vector2 = Vector2(44, 18)
+## Where the four leopards wait, relative to the gather point (a row, facing the gate).
+@export var release_leopards_offset: Vector2 = Vector2(0, -12)
+@export var release_leopard_spacing: float = 18.0
+var _release_active: bool = false
+var _release_leopards: Dictionary = {} # "snowdrop" -> Sprite2D
+var _release_fade: ColorRect
 @export var interact_distance: float = 48.0
 @export var transition_delay: float = 0.08
 @onready var jeep: CollisionObject2D = get_node_or_null("WorldObjects/Jeep")
+## Gap between the front row (Snowdrop, Sora) and the back row (Kanchen, Chomolung).
+@export var release_row_gap: float = 10.0
+## The release starts when Rory walks this close to the group.
+@export var release_trigger_distance: float = 40.0
 
 var is_transitioning: bool = false
 var gate_reminder_cooldown: bool = false
@@ -52,14 +78,19 @@ func _ready() -> void:
 			GameState.next_facing_offset = -1
 			GameState.next_spawn_pos = Vector2.ZERO
 
+	# Leopards stay in their enclosures from their rescue until the release finale.
+	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
 	if snowdrop_enclosure:
 		snowdrop_enclosure.global_position = Vector2(400, 208)
 		var is_captured: bool = "snowdrop_rescued" in GameState and bool(GameState.snowdrop_rescued)
-		snowdrop_enclosure.visible = is_captured
+		snowdrop_enclosure.visible = is_captured and not released
 	if kanchen_enclosure:
-		kanchen_enclosure.visible = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
+		kanchen_enclosure.visible = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued) and not released
 	if sora_enclosure:
-		sora_enclosure.visible = "sora_healed" in GameState and bool(GameState.sora_healed)
+		sora_enclosure.visible = "sora_healed" in GameState and bool(GameState.sora_healed) and not released
+	if chomolung_enclosure == null:
+		chomolung_enclosure = get_node_or_null("WorldObjects/Chomolung")
+	_update_chomolung_enclosure()
 
 	if dialogue_box:
 		if dialogue_box.has_signal("event_triggered") and not dialogue_box.event_triggered.is_connected(_on_dialogue_event):
@@ -67,7 +98,7 @@ func _ready() -> void:
 		if dialogue_box.has_signal("dialogue_finished") and not dialogue_box.dialogue_finished.is_connected(_on_dialogue_finished):
 			dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
 
-		_setup_npc(pemba_npc, Vector2(189, 154), 4, _on_pemba_interacted)
+	_setup_npc(pemba_npc, Vector2(189, 154), 4, _on_pemba_interacted)
 	_setup_npc(nima_npc, Vector2(364, 121), 5, _on_nima_interacted)
 	_setup_npc(dorje_npc, Vector2(76, 44), 3, _on_dorje_interacted)
 	_update_act2_npc_visibility()
@@ -84,6 +115,38 @@ func _ready() -> void:
 	if jeep:
 		jeep.input_pickable = true # Static bodies ignore taps unless this is on
 		jeep.input_event.connect(_on_jeep_input_event)
+
+	if _is_release_time():
+		_stage_release()
+
+
+# --- Chomolung in the Sanctuary (rescued in the blizzard, until the release finale) ---
+
+func _update_chomolung_enclosure() -> void:
+	if chomolung_enclosure == null:
+		return
+	var rescued: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
+	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
+	var here := rescued and not released
+	chomolung_enclosure.visible = here
+	chomolung_enclosure.modulate = Color.WHITE # Clears any blizzard glow or fade copied from the pass
+	if chomolung_enclosure is Area2D:
+		var area := chomolung_enclosure as Area2D
+		area.input_pickable = here
+		if here and not area.input_event.is_connected(_on_chomolung_tapped):
+			area.input_event.connect(_on_chomolung_tapped)
+
+
+func _on_chomolung_tapped(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if is_transitioning or (dialogue_box and dialogue_box.is_active):
+		return
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if player == null or player.global_position.distance_to(chomolung_enclosure.global_position) > interact_distance:
+		return
+	get_viewport().set_input_as_handled()
+	if item_toast:
+		item_toast.show_item("Chomolung rests his injured paw. Dr. Maya wants to talk in the Clinic.", 5, 3.0)
 
 
 func _update_act2_npc_visibility() -> void:
@@ -147,6 +210,7 @@ func _setup_npc(npc: Area2D, default_pos: Vector2, sheet_row: int, on_interact: 
 	)
 
 
+
 func _face_npc_toward_player(npc: Area2D, sheet_row: int) -> void:
 	var sprite: Sprite2D = npc.get_node_or_null("Sprite2D")
 	if sprite == null or player == null:
@@ -199,6 +263,11 @@ func _on_north_gate_entered(body: Node) -> void:
 	if is_transitioning or gate_reminder_cooldown or (dialogue_box and dialogue_box.is_active):
 		return
 	if body != player and body.name != "Player":
+		return
+
+	# Act III finale: the gate becomes the release instead of the way to the Foothills.
+	if _is_release_time():
+		_start_release()
 		return
 
 	if not _is_first_assignment_satisfied():
@@ -368,6 +437,9 @@ func _on_door_entered(body: Node, target_scene: String) -> void:
 
 
 func _on_dialogue_event(event_name: String) -> void:
+	if _release_active:
+		_on_release_event(event_name)
+		return
 	match event_name:
 		"give_logbook":
 			GameState.add_item("field_logbook", 1)
@@ -386,7 +458,28 @@ func _on_dialogue_event(event_name: String) -> void:
 			pending_toast_frame = 6
 
 
+func _on_release_event(event_name: String) -> void:
+	match event_name:
+		"release_snowdrop":
+			_release_leopard("snowdrop")
+		"release_kanchen":
+			_release_leopard("kanchen")
+		"release_sora":
+			_release_leopard("sora")
+		"release_chomolung":
+			_release_leopard("chomolung")
+		"bakhra_arrives":
+			_bakhra_arrives()
+		"leopards_released":
+			if "leopards_released" in GameState:
+				GameState.leopards_released = true
+
+
 func _on_dialogue_finished() -> void:
+	if _release_active:
+		_release_active = false
+		_finish_release()
+		return
 	if active_npc:
 		var sprite: Sprite2D = active_npc.get_node_or_null("Sprite2D")
 		if sprite:
@@ -397,3 +490,198 @@ func _on_dialogue_finished() -> void:
 		var msg: String = pending_toast_text
 		pending_toast_text = ""
 		item_toast.show_item(msg, pending_toast_frame, 2.6)
+
+
+# --- Act III: release finale at the north gate ---
+
+func _is_release_time() -> bool:
+	var debated: bool = "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
+	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
+	return debated and not released
+
+
+func _gather_point() -> Vector2:
+	if release_gather:
+		return release_gather.global_position
+	if north_gate_exit:
+		return north_gate_exit.global_position + Vector2(0, 36)
+	return Vector2.ZERO
+
+
+func _trail_point() -> Vector2:
+	if release_point:
+		return release_point.global_position
+	if north_gate_exit:
+		return north_gate_exit.global_position + Vector2(0, -90)
+	return _gather_point() + Vector2(0, -120)
+
+
+## Sets a sprite's frame on the shared sheet (row * 8 + col), or on its own one-row sheet.
+func _set_sheet_frame(spr: Sprite2D, row: int, col: int) -> void:
+	if spr == null:
+		return
+	var f := (row * 8) + col
+	spr.frame = f if f < spr.hframes * spr.vframes else col
+
+
+func _sprite_of(node: Node) -> Sprite2D:
+	if node == null:
+		return null
+	if node is Sprite2D:
+		return node as Sprite2D
+	var direct := node.get_node_or_null("Sprite2D") as Sprite2D
+	if direct:
+		return direct
+	var found := node.find_children("*", "Sprite2D", true, false)
+	return found[0] as Sprite2D if found.size() > 0 else null
+
+
+func _stage_release() -> void:
+	var gather := _gather_point()
+
+	# The team waits by the gate, facing Rory as he walks up.
+	for info in [[maya_release, release_maya_offset, 2], [pemba_npc, release_pemba_offset, 4],
+			[dorje_npc, release_dorje_offset, 3], [nima_npc, release_nima_offset, 5]]:
+		var npc: Node2D = info[0]
+		if npc == null:
+			continue
+		npc.visible = true
+		npc.global_position = gather + info[1]
+		if npc is Area2D:
+			(npc as Area2D).input_pickable = false # No chatting mid-finale
+		_set_sheet_frame(_sprite_of(npc), info[2], 0)
+
+	# The pens are empty: all four leopards wait in a row by the gate, facing the trail.
+	var lineup := [["snowdrop", snowdrop_enclosure, 8], ["kanchen", kanchen_enclosure, 9],
+			["sora", sora_enclosure, 10], ["chomolung", chomolung_enclosure, 11]]
+	var world := get_node_or_null("WorldObjects")
+	var start_x := -release_leopard_spacing * 1.5
+	for i in lineup.size():
+		var key: String = lineup[i][0]
+		var pen: Node2D = lineup[i][1]
+		var row: int = lineup[i][2]
+		var src := _sprite_of(pen)
+		print("Release lineup: ", key, " | pen: ", pen, " | sprite: ", src)
+		if pen:
+			pen.visible = false
+		if src == null or world == null:
+			continue
+		var cat := Sprite2D.new()
+		cat.texture = src.texture
+		cat.hframes = src.hframes
+		cat.vframes = src.vframes
+		cat.scale = src.global_scale
+				# Two staggered rows: Snowdrop and Sora in front, Kanchen and Chomolung behind.
+		var s := release_leopard_spacing
+		var spots := [Vector2(-s * 0.5, 0), Vector2(-s, -release_row_gap), Vector2(s * 0.5, 0), Vector2(s, -release_row_gap)]
+		cat.global_position = gather + release_leopards_offset + spots[i]
+		_set_sheet_frame(cat, row, 2) # Facing up, toward the gate
+		cat.set_meta("row", row)
+		world.add_child(cat)
+		_release_leopards[key] = cat
+
+	if bakhra_release:
+		bakhra_release.visible = false
+	if item_toast:
+		item_toast.call_deferred("show_item", "Everyone's waiting at the north gate. Walk up to say goodbye.", 3, 3.0)
+
+func _start_release() -> void:
+	if _release_active:
+		return
+	_release_active = true
+	if player:
+		if "has_tap_target" in player:
+			player.has_tap_target = false
+		if "is_moving_to_tap" in player:
+			player.is_moving_to_tap = false
+		if "target_position" in player:
+			player.target_position = player.global_position
+		if "facing_col" in player:
+			player.facing_col = 2 # Facing up, toward the gate
+		if "is_frozen" in player:
+			player.is_frozen = true
+	_start_formatted_dialogue("act3_release")
+	if dialogue_box and not dialogue_box.is_active:
+		# Dialogue missing from dialogue.json: don't leave the player stuck.
+		push_warning("act3_release not found in dialogue.json")
+		_release_active = false
+		if player and "is_frozen" in player:
+			player.is_frozen = false
+
+
+func _release_leopard(key: String) -> void:
+	var cat: Sprite2D = _release_leopards.get(key)
+	if cat == null:
+		return
+	var row: int = int(cat.get_meta("row", 8))
+	var gate := north_gate_exit.global_position if north_gate_exit else cat.global_position + Vector2(0, -40)
+	var trail := _trail_point()
+	var t := create_tween()
+	# Walk to the gate, then up the trail, using the up-facing walk frames.
+	for target in [gate, trail]:
+		var from := cat.global_position if target == gate else gate
+		var secs := clampf(from.distance_to(target) / 45.0, 0.6, 3.0)
+		t.tween_method(func(p: float) -> void:
+			cat.global_position = from.lerp(target, p)
+			_set_sheet_frame(cat, row, 2 + (int(p * secs / 0.2) % 2)), 0.0, 1.0, secs)
+	t.tween_property(cat, "modulate:a", 0.0, 0.5)
+	t.tween_callback(func(): cat.visible = false)
+
+func _process(_delta: float) -> void:
+	# Start the release as soon as Rory walks up to the group.
+	if _release_active or not _is_release_time() or player == null:
+		return
+	if dialogue_box and dialogue_box.is_active:
+		return
+	if player.global_position.distance_to(_gather_point()) <= release_trigger_distance:
+		_start_release()
+
+func _bakhra_arrives() -> void:
+	var spr := _sprite_of(bakhra_release)
+	if bakhra_release == null or spr == null:
+		return
+	var from := _trail_point()
+	var to := _gather_point() + Vector2(0, -26)
+	bakhra_release.global_position = from
+	bakhra_release.visible = true
+	var secs := clampf(from.distance_to(to) / 50.0, 1.0, 3.0)
+	var t := create_tween()
+	t.tween_method(func(p: float) -> void:
+		bakhra_release.global_position = from.lerp(to, p)
+		_set_sheet_frame(spr, 12, int(p * secs / 0.2) % 2), 0.0, 1.0, secs) # Trotting down (cols 0-1)
+	t.tween_callback(_set_sheet_frame.bind(spr, 12, 0))
+
+
+func _finish_release() -> void:
+	if "leopards_released" in GameState:
+		GameState.leopards_released = true
+
+	# Fade to black, then the epilogue.
+	var layer := CanvasLayer.new()
+	layer.layer = 30
+	add_child(layer)
+	_release_fade = ColorRect.new()
+	_release_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_release_fade.color = Color(0.03, 0.05, 0.10, 0.0)
+	_release_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_release_fade)
+	var t := create_tween()
+	t.tween_interval(0.6)
+	t.tween_property(_release_fade, "color:a", 1.0, 1.6)
+	await t.finished
+	if not is_inside_tree():
+		return
+
+	if ResourceLoader.exists(epilogue_scene_path):
+		is_transitioning = true
+		get_tree().call_deferred("change_scene_to_file", epilogue_scene_path)
+		return
+
+	# No epilogue scene yet: fade back in and let the player wander.
+	push_warning("Epilogue scene not found at " + epilogue_scene_path)
+	var back := create_tween()
+	back.tween_property(_release_fade, "color:a", 0.0, 1.0)
+	if player and "is_frozen" in player:
+		player.is_frozen = false
+	if item_toast:
+		item_toast.show_item("All four snow leopards are free! (Epilogue coming soon)", 3, 3.5)

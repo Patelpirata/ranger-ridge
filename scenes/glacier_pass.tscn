@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="4_5w6hk"]
 [ext_resource type="Texture2D" uid="uid://dqlt8okptpr0" path="res://assets/sprites/goat.png" id="5_o577v"]
 [ext_resource type="Texture2D" uid="uid://2hqfhgap4qyv" path="res://assets/sprites/props_sheet.png" id="6_acxkd"]
+[ext_resource type="Script" uid="uid://bm8l2rfsmiyu8" path="res://scripts/snowdrop_patrol.gd" id="6_o577v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
 size = Vector2(25, 7)
@@ -38,6 +39,8 @@ size = Vector2(5, 6)
 
 [node name="GlacierPass" type="Node2D" unique_id=1752738623]
 script = ExtResource("1_2l61v")
+ridge_return_pos = Vector2(280, 20)
+camp_entry_pos = Vector2(104, 235)
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=322362752]
 scale = Vector2(0.063, 0.063)
@@ -147,6 +150,11 @@ shape = SubResource("RectangleShape2D_r7y2a")
 
 [node name="Chomolung" type="Area2D" parent="WorldObjects/ChomolungDen" unique_id=1993847767]
 position = Vector2(11, 17)
+script = ExtResource("6_o577v")
+character_row = 11
+patrol_distance = 24.0
+move_speed = 10.0
+pause_duration = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/ChomolungDen/Chomolung" unique_id=62117175]
 scale = Vector2(0.08, 0.08)
@@ -181,7 +189,6 @@ shape = SubResource("RectangleShape2D_ujyrb")
 shape = SubResource("RectangleShape2D_5k7s8")
 
 [node name="Weather" type="CanvasLayer" parent="." unique_id=1972234175]
-visible = false
 
 [node name="BlizzardFar" type="TextureRect" parent="Weather" unique_id=837436458]
 offset_right = 40.0
@@ -211,10 +218,7 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("2_2l61v")]
-visible = false
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("3_r7pb3")]
-visible = false
 
 [node name="FieldLogbookUI" parent="." unique_id=1953074778 instance=ExtResource("4_4vhx8")]
-visible = false

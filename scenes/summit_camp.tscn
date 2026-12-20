@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="5_7fx44"]
 [ext_resource type="Texture2D" uid="uid://c4nwp7kd4v8dj" path="res://assets/tiles/camp_objects.png" id="5_ver77"]
 [ext_resource type="Texture2D" uid="uid://bgvgs3wk6dq48" path="res://assets/tiles/camp_tents.png" id="6_0injc"]
+[ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="8_7e7s4"]
+[ext_resource type="Texture2D" uid="uid://dqlt8okptpr0" path="res://assets/sprites/goat.png" id="9_ver77"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y8cvd"]
 texture = ExtResource("2_7vlqb")
@@ -204,15 +206,22 @@ size = Vector2(13, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jffpj"]
 size = Vector2(17, 9)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7e7s4"]
+size = Vector2(10, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ver77"]
+size = Vector2(22, 9)
+
 [node name="SummitCamp" type="Node2D" unique_id=1057474923]
 script = ExtResource("1_7vlqb")
 pass_return_pos = Vector2(69, 55)
 cage_open_frame = 4
 snare_cut_frame = 3
 generator_off_frame = 5
-radio_off_frame = 8
+radio_off_frame = 7
 crate_empty_frame = 9
 banner_down_frame = 13
+cutscene_cam_pan_time = 1.0
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=1318423730]
 scale = Vector2(0.063, 0.063)
@@ -430,6 +439,57 @@ y_sort_enabled = true
 y_sort_enabled = true
 position = Vector2(-3, 13.5)
 shape = SubResource("RectangleShape2D_jffpj")
+
+[node name="ReturnCutscene" type="Node2D" parent="WorldObjects" unique_id=1637155725]
+y_sort_enabled = true
+position = Vector2(19, -29)
+
+[node name="VexNPC" type="Sprite2D" parent="WorldObjects/ReturnCutscene" unique_id=302722347]
+position = Vector2(209, 141)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("8_7e7s4")
+hframes = 8
+vframes = 12
+frame = 49
+
+[node name="LinaNPC" type="Sprite2D" parent="WorldObjects/ReturnCutscene" unique_id=598102202]
+position = Vector2(235, 131)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("8_7e7s4")
+hframes = 8
+vframes = 12
+frame = 56
+
+[node name="Bakhra" type="Sprite2D" parent="WorldObjects/ReturnCutscene" unique_id=306131107]
+position = Vector2(227, 146)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("9_ver77")
+hframes = 8
+
+[node name="CutsceneCamera" type="Camera2D" parent="WorldObjects/ReturnCutscene" unique_id=440837008]
+position = Vector2(122, 176)
+zoom = Vector2(1.5, 1.5)
+
+[node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=1825270429]
+position = Vector2(116, 219)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=1378640750]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("8_7e7s4")
+hframes = 8
+vframes = 12
+frame = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/PembaNPC" unique_id=76700721]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_7e7s4")
+
+[node name="FrostTrigger" type="Area2D" parent="WorldObjects" unique_id=1828683647]
+y_sort_enabled = true
+position = Vector2(106, 187)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FrostTrigger" unique_id=1709798432]
+shape = SubResource("RectangleShape2D_ver77")
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("3_hs87j")]
 visible = false

@@ -11,10 +11,31 @@ var lines: Array = []
 var current_index: int = 0
 var is_active: bool = false
 var text_tween: Tween
+## Narration (lines with no speaker) is shown slanted, like italics.
+@export var narration_slant: float = 0.2
+## Optional tint for narration, as an extra cue. Leave white for no change.
+@export var narration_color: Color = Color.WHITE
+var _normal_font: Font
+var _italic_font: FontVariation
+var _normal_color: Color
+
 
 func _ready() -> void:
 	if not is_active:
 		visible = false
+	_setup_narration_font()
+	var bold := FontVariation.new()
+	bold.base_font = speaker_label.get_theme_font("font")
+	bold.variation_embolden = 0.6
+	speaker_label.add_theme_font_override("font", bold)
+
+func _setup_narration_font() -> void:
+	# Keep whatever font the label already uses, and make a slanted copy of it.
+	_normal_font = text_label.get_theme_font("font")
+	_normal_color = text_label.get_theme_color("font_color")
+	_italic_font = FontVariation.new()
+	_italic_font.base_font = _normal_font
+	_italic_font.variation_transform = Transform2D(Vector2(1.0, narration_slant), Vector2(0.0, 1.0), Vector2.ZERO)
 
 func start_dialogue(dialogue_lines: Array) -> void:
 	if dialogue_lines.is_empty():
@@ -35,6 +56,9 @@ func _show_line(index: int) -> void:
 	var speaker: String = entry.get("speaker", "")
 	speaker_label.text = speaker
 	speaker_label.visible = speaker != ""
+	var is_narration := speaker == ""
+	text_label.add_theme_font_override("font", _italic_font if is_narration else _normal_font)
+	text_label.add_theme_color_override("font_color", narration_color if is_narration and narration_color != Color.WHITE else _normal_color)
 
 	if entry.has("event") and entry["event"] != "":
 		event_triggered.emit(entry["event"])

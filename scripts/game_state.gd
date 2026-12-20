@@ -73,10 +73,6 @@ var player_name: String = "Rory"
 var next_spawn_pos: Vector2 = Vector2.ZERO
 var next_facing_offset: int = -1
 
-# Act III progression flags
-var act3_bakhra_cutscene_done: bool = false
-var summit_camp_cleared: bool = false
-var summit_camp_progress: Dictionary = {}
 # Stateful inventory: { "item_id": count }
 var inventory: Dictionary = {}
 
@@ -120,11 +116,15 @@ var tainted_bait_collected: bool = false
 var kathmandu_unlocked: bool = false
 var sora_rescued: bool = false
 var sora_healed: bool = false
-var act3_intro_seen: bool = false
-# Act III progression flags
-var chomolung_rescued: bool = false
-var leopards_released: bool = false
 
+# Act III progression flags
+var act3_intro_seen: bool = false # Act II -> III transition screen shown
+var act3_bakhra_cutscene_done: bool = false
+var summit_camp_cleared: bool = false
+var summit_camp_progress: Dictionary = {} # { task_key: true } for the summit camp tasks
+var chomolung_rescued: bool = false
+var act3_debate_done: bool = false
+var leopards_released: bool = false
 
 func _ready() -> void:
 	reset_to_defaults()
@@ -227,13 +227,15 @@ func reset_to_defaults() -> void:
 	kathmandu_unlocked = false
 	sora_rescued = false
 	sora_healed = false
+
 	act3_intro_seen = false
-	summit_camp_cleared = false
-	chomolung_rescued = false
-	leopards_released = false
 	act3_bakhra_cutscene_done = false
 	summit_camp_cleared = false
 	summit_camp_progress = {}
+	chomolung_rescued = false
+	act3_debate_done = false
+	leopards_released = false
+
 
 func clear_save() -> bool:
 	var deleted := true
@@ -271,8 +273,9 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"act3_intro_seen": act3_intro_seen,
 		"act3_bakhra_cutscene_done": act3_bakhra_cutscene_done,
 		"summit_camp_cleared": summit_camp_cleared,
+		"summit_camp_progress": summit_camp_progress.duplicate(true),
 		"chomolung_rescued": chomolung_rescued,
-		"summit_camp_progress": summit_camp_progress.duplicate(),
+		"act3_debate_done": act3_debate_done,
 		"leopards_released": leopards_released,
 		"scene_path": current_scene_path,
 		"player_x": player_pos.x,
@@ -297,8 +300,7 @@ func load_game() -> bool:
 	var parsed = JSON.parse_string(raw)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return false
-	var saved_camp = parsed.get("summit_camp_progress", {})
-	summit_camp_progress=saved_camp if typeof(saved_camp) == TYPE_DICTIONARY else {}
+
 	rory_row = int(parsed.get("rory_row", 0))
 	var loaded_name := str(parsed.get("player_name", "Rory")).strip_edges()
 	player_name = loaded_name if not loaded_name.is_empty() else "Rory"
@@ -334,10 +336,14 @@ func load_game() -> bool:
 	kathmandu_unlocked = bool(parsed.get("kathmandu_unlocked", false))
 	sora_rescued = bool(parsed.get("sora_rescued", false))
 	sora_healed = bool(parsed.get("sora_healed", false))
+
 	act3_intro_seen = bool(parsed.get("act3_intro_seen", false))
 	act3_bakhra_cutscene_done = bool(parsed.get("act3_bakhra_cutscene_done", false))
 	summit_camp_cleared = bool(parsed.get("summit_camp_cleared", false))
+	var saved_camp = parsed.get("summit_camp_progress", {})
+	summit_camp_progress = saved_camp if typeof(saved_camp) == TYPE_DICTIONARY else {}
 	chomolung_rescued = bool(parsed.get("chomolung_rescued", false))
+	act3_debate_done = bool(parsed.get("act3_debate_done", false))
 	leopards_released = bool(parsed.get("leopards_released", false))
 
 	var saved_scene: String = str(parsed.get("scene_path", ""))

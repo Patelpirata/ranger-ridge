@@ -37,6 +37,10 @@ enum BaitState { IDLE, LURING, RESOLVING }
 
 # Set this in the Inspector to a spot just south of NorthRidgeExit in foothills.tscn
 @export var foothills_return_pos: Vector2 = Vector2.ZERO
+# Where Rory appears in glacier_pass.tscn (just above its SouthExit)
+@export var glacier_pass_entry_pos: Vector2 = Vector2(225, 335)
+@export var glacier_pass_scene_path: String = "res://scenes/glacier_pass.tscn"
+@export var spawn_grace_seconds: float = 0.5
 @export var whiteout_density: float = 0.88
 @export var goggles_density: float = 0.18
 @export var clear_radius: float = 30.0
@@ -54,6 +58,7 @@ enum BaitState { IDLE, LURING, RESOLVING }
 @onready var player: CharacterBody2D = get_node_or_null("WorldObjects/Player")
 @onready var camera: Camera2D = get_node_or_null("WorldObjects/Player/Camera2D")
 @onready var south_exit: Area2D = get_node_or_null("WorldObjects/SouthFoothillsExit")
+@onready var north_pass: Area2D = get_node_or_null("WorldObjects/NorthPass")
 @onready var kanchen: Area2D = get_node_or_null("WorldObjects/KanchenLeopard")
 @onready var kanchen_sprite: Sprite2D = get_node_or_null("WorldObjects/KanchenLeopard/Sprite2D")
 @onready var bait_spot: Area2D = get_node_or_null("WorldObjects/KanchenBaitSpot")
@@ -81,9 +86,11 @@ var marker_tween: Tween
 var marker_ring: Line2D
 var active_conversation_id: String = ""
 var sora_found: bool = false
+var _spawn_grace: float = 0.0
 
 func _ready() -> void:
 	_setup_camera_limits()
+	_apply_spawn()
 	
 	var logbook_ui := get_node_or_null("FieldLogbookUI")
 	if logbook_ui:
@@ -120,6 +127,8 @@ func _ready() -> void:
 
 	if south_exit:
 		south_exit.body_entered.connect(_on_south_exit_entered)
+	if north_pass:
+		north_pass.body_entered.connect(_on_north_pass_entered)
 	if bait_spot:
 		bait_spot.input_event.connect(_on_bait_spot_clicked)
 	if kanchen:
@@ -216,7 +225,9 @@ func _build_goggles_button() -> void:
 	hud_layer.add_child(goggles_button)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _spawn_grace > 0.0:
+		_spawn_grace -= delta
 	if whiteout_material == null or player == null:
 		return
 	var vp := get_viewport()
@@ -562,3 +573,45 @@ func _on_south_exit_entered(body: Node) -> void:
 		if "next_facing_offset" in GameState:
 			GameState.next_facing_offset = 0 # Face Down, walking back south
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/foothills.tscn")
+
+
+# --- Glacier Pass (Act III) ---
+
+# Places Rory when arriving from another scene (e.g. walking back down from Glacier Pass).
+func _apply_spawn() -> void:
+	_spawn_grace = spawn_grace_seconds
+	if player == null or not ("next_spawn_pos" in GameState):
+		return
+	if GameState.next_spawn_pos != Vector2.ZERO:
+		player.global_position = GameState.next_spawn_pos
+		var facing: int = int(GameState.next_facing_offset)
+		if facing >= 0 and "facing_col" in player:
+			player.facing_col = facing
+			var spr := player.get_node_or_null("Sprite2D") as Sprite2D
+			if spr:
+				spr.frame = (int(GameState.rory_row) * 8) + facing
+	GameState.next_spawn_pos = Vector2.ZERO
+	GameState.next_facing_offset = -1
+
+
+func _on_north_pass_entered(body: Node) -> void:
+	if is_transitioning or _spawn_grace > 0.0 or (dialogue_box and dialogue_box.is_active):
+		return
+	if body != player and body.name != "Player":
+		return
+
+	# Glacier Pass opens in Act III, once Sora has been healed.
+	var act3_open: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
+	if not act3_open:
+		_stop_player_walk()
+		player.global_position.y += 12.0
+		if item_toast:
+			item_toast.show_item("The pass is too dangerous right now. Finish helping Sora first.", 3, 2.6)
+		return
+
+	is_transitioning = true
+	if "next_spawn_pos" in GameState:
+		GameState.next_spawn_pos = glacier_pass_entry_pos
+	if "next_facing_offset" in GameState:
+		GameState.next_facing_offset = 2 # Face Up, heading into the pass
+	get_tree().call_deferred("change_scene_to_file", glacier_pass_scene_path)

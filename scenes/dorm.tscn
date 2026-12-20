@@ -1,10 +1,25 @@
 [gd_scene format=3 uid="uid://byjp4g0e38p8s"]
 
+[ext_resource type="Texture2D" uid="uid://cryq76feduesy" path="res://assets/tiles/dorm.png" id="1_jskv1"]
+[ext_resource type="Texture2D" uid="uid://g4aqtbvunexp" path="res://assets/tiles/dorm_tiles.png" id="2_teq5m"]
+
 [node name="Node2D" type="Node2D" unique_id=1169852148]
 
-[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=545340514]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1565436806]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="PropsLayer" type="TileMapLayer" parent="." unique_id=249063330]
+[node name="TextureRect" type="Sprite2D" parent="." unique_id=798161783]
+position = Vector2(87, 156)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("1_jskv1")
+
+[node name="PropsLayer" type="Sprite2D" parent="." unique_id=290865753]
+visible = false
+texture = ExtResource("2_teq5m")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=830003685]
 

@@ -250,6 +250,9 @@ height = 10.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujyrb"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
+size = Vector2(53, 13)
+
 [node name="Ridge" type="Node2D" unique_id=1077426932]
 script = ExtResource("1_6hxsq")
 foothills_return_pos = Vector2(540, 12)
@@ -383,6 +386,13 @@ position = Vector2(64, 225)
 
 [node name="VexStop" type="Marker2D" parent="WorldObjects/PlantingCutscene" unique_id=718341806]
 position = Vector2(74, 199)
+
+[node name="NorthPass" type="Area2D" parent="WorldObjects" unique_id=1654689642]
+position = Vector2(280, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/NorthPass" unique_id=628136777]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="ThermalOverlay" type="CanvasLayer" parent="." unique_id=1792689765]
 

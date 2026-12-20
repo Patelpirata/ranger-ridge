@@ -61,7 +61,7 @@ func _ready() -> void:
 	add_child(ground)
 
 	_add_layer(_load_tex("drive_road.png"), 1.0, road_top, road_height, vp)
-	_build_jeep(Vector2(vp.x * 0.5, road_top + road_height * 0.55))
+	_build_jeep(Vector2(vp.x * 0.5, road_top + road_height * 0.35))
 	_add_layer(_load_tex("drive_front.png"), 1.35, front_top, front_height, vp)
 
 	if going_home:

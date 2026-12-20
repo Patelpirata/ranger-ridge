@@ -1,4 +1,39 @@
 extends Node2D
+
+# Same drifting whiteout as the Ridge, with a second faster noise layer for wind-blown streaks.
+const WHITEOUT_SHADER_CODE := """
+shader_type canvas_item;
+
+uniform vec2 rect_size = vec2(180.0, 320.0);
+uniform vec2 center = vec2(90.0, 160.0);
+uniform float radius = 26.0;
+uniform float feather = 30.0;
+uniform float density : hint_range(0.0, 1.0) = 0.94;
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float value_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(
+		mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+		mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+		f.y);
+}
+
+void fragment() {
+	vec2 px = UV * rect_size;
+	float dist = distance(px, center);
+	float open_up = smoothstep(radius, radius + feather, dist);
+	float drift = value_noise(px * 0.05 + vec2(TIME * 1.4, TIME * 0.5));
+	float streak = value_noise(vec2(px.x * 0.02 + TIME * 3.0, px.y * 0.12 - TIME * 1.2));
+	float a = density * open_up * (0.72 + 0.18 * drift + 0.10 * streak);
+	COLOR = vec4(0.93, 0.96, 1.0, a);
+}
+"""
 ## Act III: Glacier Pass
 ##
 ## Visit states (set in _init_visuals):
@@ -57,13 +92,26 @@ extends Node2D
 @export var vex_sheet_row: int = 6
 @export var lina_sheet_row: int = 7
 @export var bakhra_sheet_row: int = 12
-## Chomolung's row on the leopard sheet. Set this once his sprite row is added.
-@export var chomolung_sheet_row: int = 10
+## Chomolung's row on the leopard sheet (11, per snowdrop_patrol.gd).
+@export var chomolung_sheet_row: int = 11
 
 @export var spawn_grace_seconds: float = 0.5
 @export var blizzard_far_velocity: Vector2 = Vector2(-18, 32)
 @export var blizzard_near_velocity: Vector2 = Vector2(-60, 95)
 @export var thermal_tint: Color = Color(0.12, 0.0, 0.28, 0.35)
+
+# Blizzard thickness (0 = clear, 1 = solid white outside Rory's clear circle)
+@export var blizzard_density: float = 0.94
+@export var blizzard_goggles_density: float = 0.6
+@export var blizzard_clear_radius: float = 26.0
+## How much wider the clear circle gets with the goggles on.
+@export var goggles_radius_mult: float = 2.2
+@export var goggles_button_position: Vector2 = Vector2(4, 4)
+## Goggle markers drawn above the fog: bait spot ring, "hide here" ring, Chomolung's heat silhouette.
+@export var bait_ring_color: Color = Color(1.0, 0.85, 0.35, 1.0)
+@export var cover_ring_color: Color = Color(0.6, 0.9, 1.0, 1.0)
+@export var bait_ring_radius: float = 9.0
+@export var cover_ring_radius: float = 14.0
 @export var heat_signature_modulate: Color = Color(1.7, 0.8, 0.35, 1.0)
 
 var is_transitioning: bool = false
@@ -77,6 +125,22 @@ var bait_marker_tween: Tween
 var _spawn_grace: float = 0.0
 
 var _fade_layer: CanvasLayer
+var _whiteout_layer: CanvasLayer
+var _whiteout_rect: ColorRect
+var _whiteout_material: ShaderMaterial
+var _goggles_layer: CanvasLayer
+var _goggles_button: Button
+var goggles_on: bool = false
+var _goggles_tween: Tween
+var _thermal_layer: CanvasLayer
+var _bait_ring: Line2D
+var _cover_ring: Line2D
+var _chomo_ghost: Sprite2D
+var _pulse_time: float = 0.0
+var _chomo_walking: bool = false
+var _chomo_walk_col: int = 6
+var _chomo_step_timer: float = 0.0
+var _chomo_step: int = 0
 var _fade_rect: ColorRect
 var _fade_label: Label
 
@@ -86,6 +150,8 @@ func _ready() -> void:
 	_apply_spawn()
 	_sync_state_from_gamestate()
 	_build_fade_overlay()
+	_build_blizzard_overlay()
+	_build_thermal_markers()
 	_init_visuals()
 	_connect_signals()
 	_stop_player_walk()
@@ -96,6 +162,14 @@ func _process(delta: float) -> void:
 	if blizzard_active:
 		_scroll_layer(blizzard_far, blizzard_far_velocity, delta)
 		_scroll_layer(blizzard_near, blizzard_near_velocity, delta)
+	_update_thermal_markers(delta)
+	_animate_chomolung_walk(delta)
+	# Keep the whiteout's clear circle centred on Rory.
+	if _whiteout_material and _whiteout_rect and _whiteout_rect.visible and player:
+		var vp := get_viewport()
+		var screen_pos: Vector2 = vp.get_canvas_transform() * (player.global_position + Vector2(0, -8))
+		_whiteout_material.set_shader_parameter("center", screen_pos)
+		_whiteout_material.set_shader_parameter("rect_size", vp.get_visible_rect().size)
 
 
 # --- Setup ---
@@ -207,40 +281,264 @@ func _has_goggles() -> bool:
 	return _flag("has_thermal_goggles")
 
 
+func _build_blizzard_overlay() -> void:
+	# Layers, bottom to top: whiteout fog (3), scrolling snow (4), goggles button (9), then the UI (10+).
+	var ui_layer_value: int = 10
+	for node_name: String in ["FieldLogbookUI", "ItemToast", "DialogueBox"]:
+		var ui_node := get_node_or_null(node_name) as CanvasLayer
+		if ui_node:
+			ui_node.layer = ui_layer_value
+			ui_layer_value += 1
+	if weather_layer:
+		weather_layer.layer = 4
+
+	var shader := Shader.new()
+	shader.code = WHITEOUT_SHADER_CODE
+	_whiteout_material = ShaderMaterial.new()
+	_whiteout_material.shader = shader
+
+	_whiteout_layer = CanvasLayer.new()
+	_whiteout_layer.layer = 3
+	add_child(_whiteout_layer)
+	_whiteout_rect = ColorRect.new()
+	_whiteout_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_whiteout_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_whiteout_rect.color = Color.WHITE
+	_whiteout_rect.material = _whiteout_material
+	_whiteout_rect.visible = false
+	_whiteout_layer.add_child(_whiteout_rect)
+
+	# GOGGLES button, styled like the Ridge's.
+	_goggles_layer = CanvasLayer.new()
+	_goggles_layer.layer = 9
+	add_child(_goggles_layer)
+	_goggles_button = Button.new()
+	_goggles_button.text = "GOGGLES"
+	_goggles_button.focus_mode = Control.FOCUS_NONE
+	_goggles_button.position = goggles_button_position
+	_goggles_button.custom_minimum_size = Vector2(48, 18)
+	_goggles_button.add_theme_font_size_override("font_size", 8)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#344B3A")
+	normal.set_corner_radius_all(6)
+	normal.set_content_margin_all(2)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("#526D50")
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color("#26382D")
+	_goggles_button.add_theme_stylebox_override("normal", normal)
+	_goggles_button.add_theme_stylebox_override("hover", hover)
+	_goggles_button.add_theme_stylebox_override("pressed", pressed)
+	_goggles_button.add_theme_color_override("font_color", Color("#F5EBD5"))
+	_goggles_button.pressed.connect(_toggle_goggles)
+	_goggles_button.visible = false
+	_goggles_layer.add_child(_goggles_button)
+
+
 func _set_weather(active: bool, animate: bool) -> void:
 	blizzard_active = active
 	if blizzard_blocker:
 		blizzard_blocker.monitoring = active and not _has_goggles()
-	if not weather_layer:
-		return
+	if _goggles_button:
+		_goggles_button.visible = active
 
-	var goggles_on := active and _has_goggles()
 	for rect in [blizzard_far, blizzard_near]:
 		if rect and rect.texture:
 			rect.stretch_mode = TextureRect.STRETCH_TILE
 			rect.set_anchors_preset(Control.PRESET_TOP_LEFT)
 			rect.size = get_viewport_rect().size + rect.texture.get_size()
+
+	if active:
+		goggles_on = false
+		if _whiteout_rect:
+			_whiteout_rect.visible = true
+		if weather_layer:
+			weather_layer.visible = true
+			for child in weather_layer.get_children():
+				if child is CanvasItem:
+					child.modulate.a = 1.0
+		_apply_goggles(false)
+		if not animate:
+			call_deferred("_show_blizzard_hint")
+		return
+
+	# Clearing: goggles off, fog and snow fade away.
+	goggles_on = false
+	if thermal_overlay:
+		thermal_overlay.visible = false
+	if chomolung:
+		chomolung.modulate = Color.WHITE
+	if not animate:
+		if _whiteout_rect:
+			_whiteout_rect.visible = false
+		if weather_layer:
+			weather_layer.visible = false
+		return
+	if _goggles_tween:
+		_goggles_tween.kill()
+	var fade := create_tween().set_parallel(true)
+	if _whiteout_material:
+		var cur := float(_whiteout_material.get_shader_parameter("density"))
+		fade.tween_method(func(v: float) -> void:
+			_whiteout_material.set_shader_parameter("density", v), cur, 0.0, 2.0)
+	if weather_layer:
+		for child in weather_layer.get_children():
+			if child is CanvasItem:
+				fade.tween_property(child, "modulate:a", 0.0, 2.0)
+	await fade.finished
+	if _whiteout_rect:
+		_whiteout_rect.visible = false
+	if weather_layer:
+		weather_layer.visible = false
+
+
+func _make_ring(radius: float, color: Color) -> Line2D:
+	var ring := Line2D.new()
+	ring.width = 1.5
+	ring.default_color = color
+	ring.closed = true
+	var pts := PackedVector2Array()
+	for i in 24:
+		var a: float = TAU * float(i) / 24.0
+		pts.append(Vector2(cos(a), sin(a)) * radius)
+	ring.points = pts
+	ring.visible = false
+	return ring
+
+
+func _build_thermal_markers() -> void:
+	# Screen-space layer above the fog (3) and snow (4), below the GOGGLES button (9).
+	_thermal_layer = CanvasLayer.new()
+	_thermal_layer.layer = 5
+	add_child(_thermal_layer)
+
+	_bait_ring = _make_ring(bait_ring_radius, bait_ring_color)
+	_thermal_layer.add_child(_bait_ring)
+	_cover_ring = _make_ring(cover_ring_radius, cover_ring_color)
+	_thermal_layer.add_child(_cover_ring)
+
+	# A glowing copy of Chomolung's sprite that follows him, so he shows through the storm.
+	var src: Sprite2D = null
+	if chomolung:
+		src = chomolung.get_node_or_null("Sprite2D") as Sprite2D
+	if src:
+		_chomo_ghost = Sprite2D.new()
+		_chomo_ghost.texture = src.texture
+		_chomo_ghost.hframes = src.hframes
+		_chomo_ghost.vframes = src.vframes
+		_chomo_ghost.centered = src.centered
+		_chomo_ghost.offset = src.offset
+		_chomo_ghost.modulate = heat_signature_modulate
+		_chomo_ghost.visible = false
+		_thermal_layer.add_child(_chomo_ghost)
+
+
+func _update_thermal_markers(delta: float) -> void:
+	var show_markers := blizzard_active and goggles_on and not chomolung_rescued
+	if _bait_ring:
+		_bait_ring.visible = show_markers and not bait_placed and dropped_bait != null
+	if _cover_ring:
+		_cover_ring.visible = show_markers and bait_placed and not chomolung_lured and boulder_cover != null
+	if _chomo_ghost:
+		_chomo_ghost.visible = show_markers and chomolung != null and chomolung.visible
+	if not show_markers:
+		return
+
+	_pulse_time += delta
+	var pulse := 0.55 + 0.45 * sin(_pulse_time * 4.0)
+	var xf := get_viewport().get_canvas_transform()
+	var zoom := xf.get_scale()
+
+	if _bait_ring and _bait_ring.visible:
+		_bait_ring.position = xf * dropped_bait.global_position
+		_bait_ring.scale = zoom
+		_bait_ring.modulate.a = pulse
+	if _cover_ring and _cover_ring.visible:
+		var cover_shape := boulder_cover.get_node_or_null("CollisionShape2D") as Node2D
+		var cover_pos := cover_shape.global_position if cover_shape else boulder_cover.global_position
+		_cover_ring.position = xf * cover_pos
+		_cover_ring.scale = zoom
+		_cover_ring.modulate.a = pulse
+	if _chomo_ghost and _chomo_ghost.visible:
+		var src := chomolung.get_node_or_null("Sprite2D") as Sprite2D
+		if src:
+			_chomo_ghost.position = xf * src.global_position
+			_chomo_ghost.scale = src.global_scale * zoom
+			_chomo_ghost.frame = src.frame
+			_chomo_ghost.flip_h = src.flip_h
+
+
+## Alternates Chomolung's stand and step frames while the lure walks him to the bait.
+func _animate_chomolung_walk(delta: float) -> void:
+	if not _chomo_walking or chomolung == null:
+		return
+	_chomo_step_timer += delta
+	if _chomo_step_timer >= 0.2:
+		_chomo_step_timer = 0.0
+		_chomo_step = 1 - _chomo_step
+	_set_facing(chomolung, chomolung_sheet_row, _chomo_walk_col + _chomo_step)
+
+
+func _set_chomo_walking(walking: bool) -> void:
+	_chomo_walking = walking
+	_chomo_step = 0
+	_chomo_step_timer = 0.0
+	_set_facing(chomolung, chomolung_sheet_row, _chomo_walk_col)
+
+
+func _show_blizzard_hint() -> void:
+	if item_toast and blizzard_active:
+		item_toast.show_item("Blizzard! Tap GOGGLES to spot Chomolung's heat signature.", 7, 3.0)
+
+
+func _toggle_goggles() -> void:
+	if not blizzard_active or (dialogue_box and dialogue_box.is_active):
+		return
+	if not _has_goggles():
+		if item_toast:
+			item_toast.show_item("You need Pemba's Thermal Goggles!", 7, 2.4)
+		return
+	goggles_on = not goggles_on
+	_apply_goggles(true)
+
+
+func _apply_goggles(animate: bool) -> void:
+	var target_density := blizzard_goggles_density if goggles_on else blizzard_density
+	var target_radius := blizzard_clear_radius * (goggles_radius_mult if goggles_on else 1.0)
+	# Chomolung is invisible in the storm until the goggles pick up his heat.
+	# (Transparent rather than hidden, so a patrol script on him keeps walking.)
+	var heat := heat_signature_modulate if goggles_on else Color(1, 1, 1, 0)
+
+	if _goggles_button:
+		_goggles_button.text = "GOGGLES: ON" if goggles_on else "GOGGLES"
 	if thermal_overlay:
 		thermal_overlay.color = thermal_tint
 		thermal_overlay.visible = goggles_on
 	if whiteout_vignette:
 		whiteout_vignette.modulate.a = 0.45 if goggles_on else 1.0
-	if chomolung:
-		chomolung.modulate = heat_signature_modulate if goggles_on else Color.WHITE
+	# Chomolung can only be spotted (and tapped) through the goggles.
+	if chomolung and not chomolung_rescued:
+		chomolung.input_pickable = goggles_on
 
-	if not animate:
-		weather_layer.visible = active
+	if _goggles_tween:
+		_goggles_tween.kill()
+	if not animate or _whiteout_material == null:
+		if _whiteout_material:
+			_whiteout_material.set_shader_parameter("density", target_density)
+			_whiteout_material.set_shader_parameter("radius", target_radius)
+		if chomolung:
+			chomolung.modulate = heat
 		return
-	if active:
-		weather_layer.visible = true
-	var target_a := 1.0 if active else 0.0
-	var tween := create_tween().set_parallel(true)
-	for child in weather_layer.get_children():
-		if child is CanvasItem:
-			tween.tween_property(child, "modulate:a", target_a, 2.0)
-	if not active:
-		await tween.finished
-		weather_layer.visible = false
+
+	var cur_density := float(_whiteout_material.get_shader_parameter("density"))
+	var cur_radius := float(_whiteout_material.get_shader_parameter("radius"))
+	_goggles_tween = create_tween().set_parallel(true)
+	_goggles_tween.tween_method(func(v: float) -> void:
+		_whiteout_material.set_shader_parameter("density", v), cur_density, target_density, 0.5)
+	_goggles_tween.tween_method(func(v: float) -> void:
+		_whiteout_material.set_shader_parameter("radius", v), cur_radius, target_radius, 0.5)
+	if chomolung:
+		_goggles_tween.tween_property(chomolung, "modulate", heat, 0.5)
 
 
 func _scroll_layer(rect: TextureRect, velocity: Vector2, delta: float) -> void:
@@ -500,13 +798,19 @@ func _try_lure_chomolung() -> void:
 	if not chomolung or not dropped_bait:
 		return
 	chomolung_lured = true
+	# Stop any patrol script on Chomolung (e.g. snowdrop_patrol.gd) so it doesn't fight the lure.
+	chomolung.set_process(false)
+	_chomo_walk_col = 6 if dropped_bait.global_position.x > chomolung.global_position.x else 4
+	_set_facing(chomolung, chomolung_sheet_row, _chomo_walk_col)
 	var tween := create_tween()
 	tween.tween_interval(1.0)
-	# Slow, limping approach: short steps with pauses.
+	# Slow, limping approach: short walking bursts with pauses, using his walk frames.
 	var start := chomolung.global_position
 	var end := dropped_bait.global_position + Vector2(0, -10)
 	for i in range(1, 4):
+		tween.tween_callback(_set_chomo_walking.bind(true))
 		tween.tween_property(chomolung, "global_position", start.lerp(end, i / 3.0), 0.6)
+		tween.tween_callback(_set_chomo_walking.bind(false))
 		tween.tween_interval(0.35)
 
 
