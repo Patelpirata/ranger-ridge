@@ -45,4 +45,10 @@ dialogue.json All dialogue, organized by conversation ID
 
 ## Credits
 
+## Credits
+
+Created by [elpirata.dev](https://elpirata.dev). Built with [Godot](https://godotengine.org).
+
+Music and sound effects are from OpenGameArt.org artists, plus an original score composed with Claude (Anthropic). See [CREDITS.md](CREDITS.md) for full attribution and licences.
+
 Elpirata.dev
