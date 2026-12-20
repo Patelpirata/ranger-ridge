@@ -41,9 +41,7 @@ dialogue.json All dialogue, organized by conversation ID
 
 ## Status
 
- In development
-
-## Credits
+In development
 
 ## Credits
 
