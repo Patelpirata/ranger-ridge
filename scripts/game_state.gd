@@ -47,6 +47,24 @@ const ITEM_CATALOG := {
 		"category": "medicine",
 		"icon_frame": 3,
 		"description": "Chilled Himalayan antitoxin vial from Dr. Tenzin."
+	},
+	"poacher_ledger": {
+		"name": "Poacher Ledger",
+		"category": "evidence",
+		"icon_frame": 3,
+		"description": "Frost Syndicate records: supply drops, payments and leopard sightings."
+	},
+	"cage_keys": {
+		"name": "Cage Keys",
+		"category": "key",
+		"icon_frame": 4,
+		"description": "Iron key ring for the Syndicate's cages."
+	},
+	"radio_log": {
+		"name": "Radio Log",
+		"category": "evidence",
+		"icon_frame": 3,
+		"description": "The Boss's orders: capture Chomolung before the storm."
 	}
 }
 
@@ -58,7 +76,7 @@ var next_facing_offset: int = -1
 # Act III progression flags
 var act3_bakhra_cutscene_done: bool = false
 var summit_camp_cleared: bool = false
-
+var summit_camp_progress: Dictionary = {}
 # Stateful inventory: { "item_id": count }
 var inventory: Dictionary = {}
 
@@ -215,6 +233,7 @@ func reset_to_defaults() -> void:
 	leopards_released = false
 	act3_bakhra_cutscene_done = false
 	summit_camp_cleared = false
+	summit_camp_progress = {}
 
 func clear_save() -> bool:
 	var deleted := true
@@ -253,6 +272,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"act3_bakhra_cutscene_done": act3_bakhra_cutscene_done,
 		"summit_camp_cleared": summit_camp_cleared,
 		"chomolung_rescued": chomolung_rescued,
+		"summit_camp_progress": summit_camp_progress.duplicate(),
 		"leopards_released": leopards_released,
 		"scene_path": current_scene_path,
 		"player_x": player_pos.x,
@@ -277,7 +297,8 @@ func load_game() -> bool:
 	var parsed = JSON.parse_string(raw)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return false
-
+	var saved_camp = parsed.get("summit_camp_progress", {})
+	summit_camp_progress=saved_camp if typeof(saved_camp) == TYPE_DICTIONARY else {}
 	rory_row = int(parsed.get("rory_row", 0))
 	var loaded_name := str(parsed.get("player_name", "Rory")).strip_edges()
 	player_name = loaded_name if not loaded_name.is_empty() else "Rory"

@@ -82,10 +82,9 @@ y_sort_enabled = true
 
 [node name="BakhraCutsceneTrigger" type="Area2D" parent="WorldObjects" unique_id=20113917]
 y_sort_enabled = true
-position = Vector2(186, 248)
+position = Vector2(186, 258)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/BakhraCutsceneTrigger" unique_id=220847905]
-position = Vector2(1, 5.5)
 shape = SubResource("RectangleShape2D_7fyud")
 
 [node name="BakhraCutscene" type="Node2D" parent="WorldObjects" unique_id=1205933852]
@@ -212,7 +211,10 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("2_2l61v")]
+visible = false
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("3_r7pb3")]
+visible = false
 
 [node name="FieldLogbookUI" parent="." unique_id=1953074778 instance=ExtResource("4_4vhx8")]
+visible = false

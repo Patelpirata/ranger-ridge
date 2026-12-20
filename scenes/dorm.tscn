@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://byjp4g0e38p8s"]
+
+[node name="Node2D" type="Node2D" unique_id=1169852148]
+
+[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=545340514]
+
+[node name="PropsLayer" type="TileMapLayer" parent="." unique_id=249063330]
+
+[node name="WorldObjects" type="Node2D" parent="." unique_id=830003685]
+
+[node name="PlayerB" type="Sprite2D" parent="WorldObjects" unique_id=2098415137]
+
+[node name="Dog" type="Sprite2D" parent="WorldObjects" unique_id=965487077]
+
+[node name="PlayerG" type="Sprite2D" parent="WorldObjects" unique_id=713886867]

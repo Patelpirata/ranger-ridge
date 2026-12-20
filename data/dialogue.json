@@ -789,5 +789,23 @@
 	  "event": "blizzard_clears",
 	  "text": "The wind drops. Through the thinning snow, the trail back down the mountain appears."
 	}
-  ]
+  ],
+	"poacher_ledger": {
+		"name": "Poacher Ledger",
+		"category": "evidence",
+		"icon_frame": 3,
+		"description": "Frost Syndicate records: supply drops, payments and leopard sightings."
+	},
+	"cage_keys": {
+		"name": "Cage Keys",
+		"category": "key",
+		"icon_frame": 4,
+		"description": "Iron key ring for the Syndicate's cages."
+	},
+	"radio_log": {
+		"name": "Radio Log",
+		"category": "evidence",
+		"icon_frame": 3,
+		"description": "The Boss's orders: capture Chomolung before the storm."
+	}
 }
