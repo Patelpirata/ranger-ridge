@@ -561,7 +561,6 @@ func _stage_release() -> void:
 		var pen: Node2D = lineup[i][1]
 		var row: int = lineup[i][2]
 		var src := _sprite_of(pen)
-		print("Release lineup: ", key, " | pen: ", pen, " | sprite: ", src)
 		if pen:
 			pen.visible = false
 		if src == null or world == null:

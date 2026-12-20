@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*uid://dgk40s4grgny4"
+MusicManager="*uid://bm8d3ukpnxa0u"
 
 [display]
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://n8h4ioxmtbcx"]
+
+[ext_resource type="Script" uid="uid://v0fjaetnc8fu" path="res://scripts/credits.gd" id="1_0bpdh"]
+[ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="2_0ctdu"]
+[ext_resource type="Texture2D" uid="uid://dqlt8okptpr0" path="res://assets/sprites/goat.png" id="3_2fbfq"]
+
+[node name="Credits" type="Node2D" unique_id=1279248541]
+script = ExtResource("1_0bpdh")
+scroll_speed = 16.0
+end_hold_seconds = 5.0
+snow_amount = 80
+leopard_sheet = ExtResource("2_0ctdu")
+leopard_vframes = 12
+bakhra_sheet = ExtResource("3_2fbfq")
+bakhra_vframes = 1
+bakhra_row = 0
+bakhra_scale = 0.06

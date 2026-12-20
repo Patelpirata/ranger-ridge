@@ -18,6 +18,8 @@ func _ready() -> void:
 		panel.modulate.a = 0.0
 
 func show_item(message: String, prop_frame: int = 3, duration: float = 3.0) -> void:
+	if message.begins_with("Got "):
+		MusicManager.play_stinger("sting_item")
 	toast_id += 1
 	var current_id := toast_id
 

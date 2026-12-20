@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://davuxaeid6rqt"]
+
+[ext_resource type="Script" uid="uid://bbh1axnpae17" path="res://scripts/epilogue.gd" id="1_1s7hj"]
+[ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="2_4lg0s"]
+[ext_resource type="Texture2D" uid="uid://cqaphx4dcq3ll" path="res://assets/sprites/rory_boy.png" id="2_b3d07"]
+[ext_resource type="Texture2D" uid="uid://daidc3ikw1quf" path="res://assets/sprites/rory_girl.png" id="3_4lg0s"]
+
+[node name="Epilogue" type="Node2D" unique_id=1107773619]
+script = ExtResource("1_1s7hj")
+character_sheet = ExtResource("2_4lg0s")
+rory_boy_texture = ExtResource("2_b3d07")
+rory_girl_texture = ExtResource("3_4lg0s")
+rory_typing_frame = 11
+rory_end_frame = -1

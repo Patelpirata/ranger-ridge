@@ -62,6 +62,10 @@ func _show_line(index: int) -> void:
 
 	if entry.has("event") and entry["event"] != "":
 		event_triggered.emit(entry["event"])
+	if entry.has("music") and str(entry["music"]) != "":
+		MusicManager.play(str(entry["music"]))
+	if entry.has("stinger") and str(entry["stinger"]) != "":
+		MusicManager.play_stinger(str(entry["stinger"]))
 
 	var full_text: String = entry.get("text", "")
 	text_label.text = full_text

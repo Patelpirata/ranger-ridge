@@ -155,6 +155,7 @@ func _ready() -> void:
 	_init_visuals()
 	_connect_signals()
 	_stop_player_walk()
+	if GameState.summit_camp_cleared and not GameState.chomolung_rescued: MusicManager.play("blizzard")
 
 func _process(delta: float) -> void:
 	if _spawn_grace > 0.0:

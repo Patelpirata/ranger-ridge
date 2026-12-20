@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://byjp4g0e38p8s"]
 
 [ext_resource type="Texture2D" uid="uid://cryq76feduesy" path="res://assets/tiles/dorm.png" id="1_jskv1"]
-[ext_resource type="Texture2D" uid="uid://g4aqtbvunexp" path="res://assets/tiles/dorm_tiles.png" id="2_teq5m"]
+[ext_resource type="Texture2D" uid="uid://bqb5ou2o6b4c1" path="res://assets/sprites/koda.png" id="2_jskv1"]
+[ext_resource type="Texture2D" uid="uid://daidc3ikw1quf" path="res://assets/sprites/rory_girl.png" id="3_teq5m"]
 
-[node name="Node2D" type="Node2D" unique_id=1169852148]
+[node name="Dorm" type="Node2D" unique_id=1169852148]
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1565436806]
 anchors_preset = 15
@@ -17,14 +18,23 @@ position = Vector2(87, 156)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("1_jskv1")
 
-[node name="PropsLayer" type="Sprite2D" parent="." unique_id=290865753]
-visible = false
-texture = ExtResource("2_teq5m")
-
 [node name="WorldObjects" type="Node2D" parent="." unique_id=830003685]
 
 [node name="PlayerB" type="Sprite2D" parent="WorldObjects" unique_id=2098415137]
 
 [node name="Dog" type="Sprite2D" parent="WorldObjects" unique_id=965487077]
+position = Vector2(62, 178.99998)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("2_jskv1")
+hframes = 5
+vframes = 3
+frame = 14
 
 [node name="PlayerG" type="Sprite2D" parent="WorldObjects" unique_id=713886867]
+visible = false
+position = Vector2(87, 183.99998)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_teq5m")
+hframes = 4
+vframes = 4
+frame = 11

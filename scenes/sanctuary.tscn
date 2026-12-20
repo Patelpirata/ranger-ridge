@@ -147,6 +147,7 @@ size = Vector2(8.5, 15)
 
 [node name="Sanctuary" type="Node2D" unique_id=1363698817]
 script = ExtResource("1_60ahm")
+epilogue_scene_path = "res://scenes/credits.tscn"
 release_pemba_offset = Vector2(16, 10)
 release_nima_offset = Vector2(30, 18)
 release_leopard_spacing = 12.0

@@ -399,6 +399,7 @@ func _on_kanchen_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) ->
 
 func _start_bait_sequence() -> void:
 	bait_state = BaitState.LURING
+	MusicManager.play("stealth")
 	_stop_bait_marker()
 	if bait_sprite:
 		bait_sprite.visible = true
@@ -425,6 +426,7 @@ func _start_bait_sequence() -> void:
 
 
 func _kanchen_missed() -> void:
+	MusicManager.play("ridge")
 	if bait_sprite:
 		bait_sprite.visible = false
 	_walk_kanchen(kanchen_home, 1.4) # Runs while the dialogue plays

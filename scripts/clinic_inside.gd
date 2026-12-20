@@ -53,6 +53,7 @@ var _sora_breath_tween: Tween
 var _sora_tilt: ShaderMaterial
  
 func _ready() -> void:
+	
 	if exit_door == null:
 		exit_door = get_node_or_null("ExitDoor")
  
@@ -133,6 +134,7 @@ func _should_play_planting_cutscene() -> bool:
  
  
 func _start_planting_cutscene() -> void:
+	MusicManager.play("syndicate")
 	_set_player_frozen(true)
 	cutscene = PLANTING_CUTSCENE.new()
 	add_child(cutscene)
@@ -157,6 +159,7 @@ func _finish_planting_cutscene() -> void:
 	if not is_inside_tree():
 		return
 	_play_formatted_dialogue("act2_clinic_pemba_bait_report")
+	MusicManager.play("indoors")
 	
 func _is_crew_in_clinic() -> bool:
 	var act1_done := "act1_complete" in GameState and bool(GameState.act1_complete)
@@ -201,11 +204,15 @@ func _on_exit_door_body_entered(body: Node) -> void:
 		GameState.next_facing_offset = 0 # Face Down away from the Clinic door
 	if not is_inside_tree():
 		return
- 
+
 	var sora_done: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
 	var act3_seen: bool = "act3_intro_seen" in GameState and bool(GameState.act3_intro_seen)
-	print("Clinic exit | sora_healed: ", sora_done, " | act3_intro_seen: ", act3_seen, " | scene exists: ", ResourceLoader.exists(act2_transition_scene))
- 
+	# Once Chomolung is rescued, Act III is well underway: never replay the Act II -> III intro.
+	var act3_underway: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
+	if act3_underway and not act3_seen:
+		GameState.act3_intro_seen = true
+		act3_seen = true
+
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
 		get_tree().call_deferred("change_scene_to_file", _resolve_night_transition_scene())
@@ -218,7 +225,7 @@ func _on_exit_door_body_entered(body: Node) -> void:
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
 	else:
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
- 
+
 func _on_maya_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if is_exiting or (dialogue_box and dialogue_box.is_active):
 		return
@@ -279,7 +286,6 @@ func _play_formatted_dialogue(quest_id: String) -> void:
  
  
 func _on_dialogue_event(event_name: String) -> void:
-	print("clinic got: ", event_name, " | active: ", active_conversation_id, " | cutscene: ", cutscene)
 	if cutscene and active_conversation_id == "act2_ridge_planting_cutscene":
 		cutscene.handle_event(event_name)
 		return
@@ -524,6 +530,7 @@ func _stage_debate() -> void:
 
 
 func _start_debate() -> void:
+	MusicManager.play("debate")
 	_set_player_frozen(true)
 	await get_tree().create_timer(0.4).timeout
 	if not is_inside_tree():
