@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1xgiqfnu7ypl"
-path="res://.godot/imported/drive_road.png-f34ee56c5bf8b66bbe41f07f562eaa1c.ctex"
+path.s3tc="res://.godot/imported/drive_road.png-f34ee56c5bf8b66bbe41f07f562eaa1c.s3tc.ctex"
+path.etc2="res://.godot/imported/drive_road.png-f34ee56c5bf8b66bbe41f07f562eaa1c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/drive/drive_road.png"
-dest_files=["res://.godot/imported/drive_road.png-f34ee56c5bf8b66bbe41f07f562eaa1c.ctex"]
+dest_files=["res://.godot/imported/drive_road.png-f34ee56c5bf8b66bbe41f07f562eaa1c.s3tc.ctex", "res://.godot/imported/drive_road.png-f34ee56c5bf8b66bbe41f07f562eaa1c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

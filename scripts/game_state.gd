@@ -186,6 +186,29 @@ func get_item_icon_frame(item_id: String) -> int:
 	return 3
 
 
+# Tight square crops of each icon in props_sheet.png (frames 0-7), so icons fill their box
+# instead of sitting small in a mostly empty 576 x 864 frame.
+const PROPS_SHEET_PATH := "res://assets/sprites/props_sheet.png"
+const PROP_ICON_REGIONS := [
+	Rect2(70, 372, 437, 437),    # 0 plane
+	Rect2(646, 365, 436, 436),   # 1 jeep
+	Rect2(1300, 443, 281, 281),  # 2 letter
+	Rect2(1891, 451, 265, 265),  # 3 field logbook
+	Rect2(147, 1011, 297, 297),  # 4 snare / wire cutters
+	Rect2(716, 1011, 297, 297),  # 5 bait pouch
+	Rect2(1276, 996, 327, 327),  # 6 trail camera
+	Rect2(1860, 1003, 313, 313), # 7 thermal goggles
+]
+
+
+## A square icon texture for a props_sheet frame (the ITEM_CATALOG icon_frame).
+func get_prop_icon(frame: int) -> AtlasTexture:
+	var texture := AtlasTexture.new()
+	texture.atlas = load(PROPS_SHEET_PATH)
+	texture.region = PROP_ICON_REGIONS[clampi(frame, 0, PROP_ICON_REGIONS.size() - 1)]
+	return texture
+
+
 func get_owned_items() -> Array[Dictionary]:
 	var items: Array[Dictionary] = []
 	for item_id in ITEM_CATALOG.keys():

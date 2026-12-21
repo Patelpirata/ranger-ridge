@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://daidc3ikw1quf"
-path="res://.godot/imported/rory_girl.png-94127eb84878dcc99fa5c01de7620e52.ctex"
+path.s3tc="res://.godot/imported/rory_girl.png-94127eb84878dcc99fa5c01de7620e52.s3tc.ctex"
+path.etc2="res://.godot/imported/rory_girl.png-94127eb84878dcc99fa5c01de7620e52.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/rory_girl.png"
-dest_files=["res://.godot/imported/rory_girl.png-94127eb84878dcc99fa5c01de7620e52.ctex"]
+dest_files=["res://.godot/imported/rory_girl.png-94127eb84878dcc99fa5c01de7620e52.s3tc.ctex", "res://.godot/imported/rory_girl.png-94127eb84878dcc99fa5c01de7620e52.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

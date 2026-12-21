@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccgw7bqbrgnad"
-path="res://.godot/imported/jeep_wheel.png-18e127f0997cac8b0f620cb1c07084ad.ctex"
+path.s3tc="res://.godot/imported/jeep_wheel.png-18e127f0997cac8b0f620cb1c07084ad.s3tc.ctex"
+path.etc2="res://.godot/imported/jeep_wheel.png-18e127f0997cac8b0f620cb1c07084ad.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/drive/jeep_wheel.png"
-dest_files=["res://.godot/imported/jeep_wheel.png-18e127f0997cac8b0f620cb1c07084ad.ctex"]
+dest_files=["res://.godot/imported/jeep_wheel.png-18e127f0997cac8b0f620cb1c07084ad.s3tc.ctex", "res://.godot/imported/jeep_wheel.png-18e127f0997cac8b0f620cb1c07084ad.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

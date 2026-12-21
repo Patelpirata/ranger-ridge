@@ -1,0 +1,290 @@
+{
+	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name.",
+	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
+	"counter_released_suffix": ". Best number ever.",
+	"status_names": {
+		"not_found": "Not found yet",
+		"seen": "Spotted",
+		"in_care": "In the sanctuary",
+		"released": "Home on the mountain"
+	},
+	"objectives": [
+		{
+			"title": "Meet Dr. Maya in the Clinic",
+			"done": "maya_clinic_intro_done",
+			"hint": "The building with the white cross on the door."
+		},
+		{
+			"title": "Meet the sanctuary crew",
+			"done": "met_pemba_greeting&met_nima_greeting&met_dorje_greeting",
+			"hint": "Then take the north trail to the Pine Foothills.",
+			"steps": [
+				{ "text": "Pemba", "done": "met_pemba_greeting" },
+				{ "text": "Nima", "done": "met_nima_greeting" },
+				{ "text": "Elder Dorje", "done": "met_dorje_greeting" }
+			]
+		},
+		{
+			"title": "Find out what's happening in the Pine Foothills",
+			"done": "snowdrop_rescued",
+			"hint": "Heel, roll, toe. Toss the bait near fresh tracks, duck behind a boulder, and wait.",
+			"steps": [
+				{ "text": "Check the trail camera", "done": "foothills_camera_checked" },
+				{ "text": "Disarm the wire snare and rescue the young leopard", "done": "snowdrop_rescued" }
+			]
+		},
+		{
+			"title": "Bring Snowdrop to Dr. Maya",
+			"done": "act1_complete"
+		},
+		{
+			"title": "Patrol the Pine Foothills",
+			"done": "act2_foothills_cutscene_done",
+			"hint": "Someone is cutting the camera wires again."
+		},
+		{
+			"title": "Debrief in the Clinic",
+			"done": "has_thermal_goggles|act2_clinic_debrief_done",
+			"hint": "Dr. Maya, Pemba and Elder Dorje are waiting."
+		},
+		{
+			"title": "Check the night-vision monitor in Ranger HQ",
+			"done": "hq_footage_checked|kanchen_rescued"
+		},
+		{
+			"title": "Find Kanchen on Rhododendron Ridge",
+			"done": "kanchen_rescued",
+			"hint": "Goggles on in the whiteout. If he steals the bait, set it deeper and try again."
+		},
+		{
+			"title": "Dr. Maya radioed: come straight back to the Clinic",
+			"done": "act2_planting_cutscene_done|tainted_bait_collected"
+		},
+		{
+			"title": "Find Sora on the Ridge",
+			"done": "tainted_bait_collected|sora_healed",
+			"hint": "Pemba's camera last saw her on the middle ledge, near the lone pine.",
+			"steps": [
+				{ "text": "Find Sora", "done": "tainted_bait_collected|sora_healed" },
+				{ "text": "Bag a sample of the purple bait", "done": "tainted_bait_collected|sora_healed" }
+			]
+		},
+		{
+			"title": "Rush Sora to Dr. Maya",
+			"done": "kathmandu_unlocked|sora_healed"
+		},
+		{
+			"title": "Drive to Kathmandu for the antitoxin",
+			"done": "item:sora_antidote|sora_healed",
+			"hint": "Dr. Tenzin's pharmacy is across the plaza."
+		},
+		{
+			"title": "Bring the antitoxin back to Sora",
+			"done": "sora_healed",
+			"hint": "Keep the cooler upright."
+		},
+		{
+			"title": "Climb to Glacier Pass",
+			"done": "act3_bakhra_cutscene_done|summit_camp_cleared",
+			"hint": "North from Rhododendron Ridge."
+		},
+		{
+			"title": "Shut down the Frost Syndicate camp",
+			"done": "summit_camp_cleared",
+			"steps": [
+				{ "text": "Take the ledger and cage keys", "done": "camp:ledger" },
+				{ "text": "Grab the radio log", "done": "camp:radio" },
+				{ "text": "Switch off the generator", "done": "camp:generator" },
+				{ "text": "Open the cages", "count": "Cage", "total": 2 },
+				{ "text": "Disarm the snares", "count": "Snare", "total": 2 },
+				{ "text": "Take down the Syndicate banner", "done": "camp:banner", "optional": true }
+			]
+		},
+		{
+			"title": "Find Chomolung in the blizzard",
+			"done": "chomolung_rescued",
+			"hint": "Goggles on. Set the bait by the carrier, hide behind the boulder, and wait as long as it takes."
+		},
+		{
+			"title": "Meet Dr. Maya, Pemba and Elder Dorje in the Clinic",
+			"done": "act3_debate_done"
+		},
+		{
+			"title": "Meet everyone at the north gate",
+			"done": "leopards_released",
+			"hint": "It's time to send the leopards home."
+		}
+	],
+	"leopards": [
+		{
+			"name": "Snowdrop",
+			"seen_name": "A young leopard",
+			"row": 8,
+			"seen": "foothills_camera_checked",
+			"in_care": "snowdrop_rescued",
+			"notes": {
+				"not_found": "",
+				"seen": "Small fresh tracks in the Pine Foothills, heading toward the snare.",
+				"in_care": "Bruised front left paw from the snare. Paces the fence and sniffs the gate.",
+				"released": "Bounded up the trail without looking back."
+			}
+		},
+		{
+			"name": "Kanchen",
+			"row": 9,
+			"seen": "hq_footage_checked",
+			"in_care": "kanchen_rescued",
+			"notes": {
+				"not_found": "",
+				"seen": "King of the Ridge. Camera 3, upper ledges above the lone pine.",
+				"in_care": "Stole my first bait. Climbs the tallest rock and stares at the Ridge.",
+				"released": "Waited on a rock for Sora."
+			}
+		},
+		{
+			"name": "Sora",
+			"row": 10,
+			"seen": "act2_planting_cutscene_done",
+			"in_care": "tainted_bait_collected",
+			"notes": {
+				"not_found": "",
+				"seen": "Ate the purple bait on the Ridge and wandered off, wobbly.",
+				"in_care": "Poisoned by the purple bait, saved by Dr. Tenzin's antitoxin. Stays close to Kanchen.",
+				"released": "Touched noses with Kanchen and climbed on beside him."
+			}
+		},
+		{
+			"name": "Chomolung",
+			"row": 11,
+			"seen": "act3_bakhra_cutscene_done",
+			"in_care": "chomolung_rescued",
+			"notes": {
+				"not_found": "",
+				"seen": "The oldest cat on the mountain. His roar echoed all the way down Glacier Pass.",
+				"in_care": "Sprained front right paw. Notched left ear. Gray as the rocks.",
+				"released": "Walked out of the gate like he owns the mountain."
+			}
+		}
+	],
+	"journal": [
+		{
+			"unlock": "",
+			"title": "Day 1",
+			"lines": [
+				"Sagarmatha Valley Sanctuary.",
+				"Snow leopards in the sanctuary: 0.",
+				"(For now.)"
+			]
+		},
+		{
+			"unlock": "met_pemba_greeting&met_nima_greeting&met_dorje_greeting",
+			"title": "Day 1, night",
+			"lines": [
+				"Pemba: cameras, gadgets, talks fast. Gave me Alpine Bait. (Smells terrible.)",
+				"Nima: tea, blankets, knows everything. \"A calm ranger notices what others miss.\"",
+				"Elder Dorje: forty winters on the mountain. Warned me about the Frost Syndicate.",
+				"North trail cameras: all dead. Why??"
+			]
+		},
+		{
+			"unlock": "foothills_camera_checked",
+			"title": "Day 2, Pine Foothills",
+			"lines": [
+				"Dorje's lesson: heel, roll, toe.",
+				"Trail camera cable: cut clean. NOT an animal.",
+				"Something is afoot on this mountain."
+			]
+		},
+		{
+			"unlock": "snowdrop_rescued",
+			"title": "Day 2, night",
+			"lines": [
+				"Snow leopards in the sanctuary: 1.",
+				"Her name is Snowdrop.",
+				"Nima was right. The calm ranger notices.",
+				"More leopards are sick up on Rhododendron Ridge."
+			]
+		},
+		{
+			"unlock": "act2_foothills_cutscene_done",
+			"title": "Day 3",
+			"lines": [
+				"Met the Frost Syndicate: Vex and Lina. They BONKED.",
+				"They ran to Rhododendron Ridge, where the sick leopards are.",
+				"Next: find Kanchen."
+			]
+		},
+		{
+			"unlock": "kanchen_rescued",
+			"title": "Day 4, night",
+			"lines": [
+				"Kanchen: king of the Ridge. Fast. Smart. Stole my first bait.",
+				"Second try: CLICK.",
+				"Snow leopards in the sanctuary: 2."
+			]
+		},
+		{
+			"unlock": "tainted_bait_collected",
+			"title": "Day 5",
+			"lines": [
+				"Found Sora on the middle ledge. She's barely awake.",
+				"Purple bait = sedative. Way too strong.",
+				"Bag tag says GLACIER PASS. Hidden camp.",
+				"Also: there is a goat."
+			]
+		},
+		{
+			"unlock": "sora_healed",
+			"title": "Day 6",
+			"lines": [
+				"Kathmandu: temples, tea, kids in the plaza.",
+				"The old man said: walk with a calm heart.",
+				"Sora woke up and growled at us. Best sound ever.",
+				"Snow leopards in the sanctuary: 3.",
+				"Pemba says safe isn't the same as happy. Is he right?"
+			]
+		},
+		{
+			"unlock": "summit_camp_cleared",
+			"title": "Day 8, Summit Camp",
+			"lines": [
+				"Cages: OPEN. (Zero leopards. One yak.)",
+				"Got the ledger. Got the Boss's orders.",
+				"Vex and Lina: BONK. Bakhra: hero.",
+				"Chomolung is out there, limping. Blizzard coming."
+			]
+		},
+		{
+			"unlock": "chomolung_rescued",
+			"title": "Day 8, night",
+			"lines": [
+				"Found Chomolung under a ledge in the storm. Notched ear. Gray as the rocks.",
+				"He growled. I waited.",
+				"He walked in like a king.",
+				"Snow leopards in the sanctuary: 4.",
+				"Should he stay? I don't know."
+			]
+		},
+		{
+			"unlock": "act3_debate_done",
+			"title": "Day 9, night",
+			"lines": [
+				"I asked the wrong question on my first day.",
+				"A fence protects one leopard.",
+				"Stopping the hunters protects all of them.",
+				"Tomorrow: the north gate."
+			]
+		},
+		{
+			"unlock": "leopards_released",
+			"title": "Day 10",
+			"lines": [
+				"The Frost Syndicate: ARRESTED.",
+				"Snowdrop, Kanchen, Sora and Chomolung: HOME.",
+				"Snow leopards in the sanctuary: 0.",
+				"Best number ever.",
+				"Goats in the sanctuary: 1."
+			]
+		}
+	]
+}

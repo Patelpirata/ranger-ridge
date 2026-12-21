@@ -21,14 +21,17 @@ config/icon="res://icon.svg"
 
 GameState="*uid://dgk40s4grgny4"
 MusicManager="*uid://bm8d3ukpnxa0u"
+ScreenManager="*uid://dml5hb3x03qo"
 
 [display]
 
 window/size/viewport_width=180
 window/size/viewport_height=320
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
-window/handheld/orientation=1
+window/handheld/orientation=6
 
 [input_devices]
 
@@ -44,4 +47,5 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.0627451, 0.078431375, 0.09411765, 1)
 2d/snap/snap_2d_transforms_to_pixel=true

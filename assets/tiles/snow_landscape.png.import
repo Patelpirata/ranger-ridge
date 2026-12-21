@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du04qe5pg4kxa"
-path="res://.godot/imported/snow_landscape.png-6602b205fac025f9418b08cb75a46699.ctex"
+path.s3tc="res://.godot/imported/snow_landscape.png-6602b205fac025f9418b08cb75a46699.s3tc.ctex"
+path.etc2="res://.godot/imported/snow_landscape.png-6602b205fac025f9418b08cb75a46699.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tiles/snow_landscape.png"
-dest_files=["res://.godot/imported/snow_landscape.png-6602b205fac025f9418b08cb75a46699.ctex"]
+dest_files=["res://.godot/imported/snow_landscape.png-6602b205fac025f9418b08cb75a46699.s3tc.ctex", "res://.godot/imported/snow_landscape.png-6602b205fac025f9418b08cb75a46699.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

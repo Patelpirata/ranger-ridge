@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8ck3w1t06ot2"
-path="res://.godot/imported/paw_prints.png-c2c960690da4855e8c7d9e82202b62d3.ctex"
+path.s3tc="res://.godot/imported/paw_prints.png-c2c960690da4855e8c7d9e82202b62d3.s3tc.ctex"
+path.etc2="res://.godot/imported/paw_prints.png-c2c960690da4855e8c7d9e82202b62d3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tiles/paw_prints.png"
-dest_files=["res://.godot/imported/paw_prints.png-c2c960690da4855e8c7d9e82202b62d3.ctex"]
+dest_files=["res://.godot/imported/paw_prints.png-c2c960690da4855e8c7d9e82202b62d3.s3tc.ctex", "res://.godot/imported/paw_prints.png-c2c960690da4855e8c7d9e82202b62d3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

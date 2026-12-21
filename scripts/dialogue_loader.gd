@@ -1,34 +1,99 @@
 class_name DialogueLoader
 extends RefCounted
+## Serves conversations from res://data/dialogue.json.
+##
+## The file is read and parsed once, the first time anyone speaks, then kept in memory.
+## (Before, the whole file was read and parsed again for every conversation.)
+##
+## Tokens replaced in speaker names and text:
+##   <player>          the player's name
+##   <g:girl|boy>      first word for a girl, second for a boy (GameState.rory_row),
+##                     e.g. "Hello, sweet <g:girl|boy>!"  or  "<g:She|He> walked in."
 
 const DIALOGUE_PATH := "res://data/dialogue.json"
+const DEFAULT_NAME := "Rory"
+
+static var _conversations: Dictionary = {}
+static var _loaded := false
+static var _gender_token: RegEx
 
 
+## Returns a copy of the conversation's lines, with tokens filled in.
 static func get_conversation(conversation_id: String) -> Array[Dictionary]:
-	if not FileAccess.file_exists(DIALOGUE_PATH):
-		push_error("Missing dialogue file at: " + DIALOGUE_PATH)
-		return []
-
-	var raw_text := FileAccess.get_file_as_string(DIALOGUE_PATH)
-	var parsed = JSON.parse_string(raw_text)
-	if typeof(parsed) != TYPE_DICTIONARY or not parsed.has(conversation_id):
-		push_warning("Conversation ID not found: " + conversation_id)
-		return []
-
-	var active_name := "Rory"
-	var tree := Engine.get_main_loop() as SceneTree
-	if tree and tree.root.has_node("GameState"):
-		var gs := tree.root.get_node("GameState")
-		if "player_name" in gs and not str(gs.player_name).strip_edges().is_empty():
-			active_name = str(gs.player_name).strip_edges()
-
+	_ensure_loaded()
 	var result: Array[Dictionary] = []
-	for entry in parsed[conversation_id]:
+	if not _conversations.has(conversation_id):
+		push_warning("Conversation ID not found: " + conversation_id)
+		return result
+
+	var player_name := _player_name()
+	var is_girl := _is_girl()
+	for entry in _conversations[conversation_id]:
 		var line: Dictionary = entry.duplicate(true)
 		if line.has("speaker"):
-			line["speaker"] = str(line["speaker"]).replace("<player>", active_name)
+			line["speaker"] = fill_tokens(str(line["speaker"]), player_name, is_girl)
 		if line.has("text"):
-			line["text"] = str(line["text"]).replace("<player>", active_name)
+			line["text"] = fill_tokens(str(line["text"]), player_name, is_girl)
 		result.append(line)
-
 	return result
+
+
+static func has_conversation(conversation_id: String) -> bool:
+	_ensure_loaded()
+	return _conversations.has(conversation_id)
+
+
+## Fills <player> and <g:girl|boy> in any text (other scripts can use it for their own text).
+static func fill_tokens(text: String, player_name: String = "", is_girl: Variant = null) -> String:
+	if player_name.is_empty():
+		player_name = _player_name()
+	var girl: bool = _is_girl() if is_girl == null else bool(is_girl)
+	var out := text.replace("<player>", player_name)
+	if out.contains("<g:"):
+		if _gender_token == null:
+			_gender_token = RegEx.create_from_string("<g:([^|>]*)\\|([^>]*)>")
+		out = _gender_token.sub(out, "$1" if girl else "$2", true)
+	return out
+
+
+## Reads the file again (only needed if dialogue.json changes while the game is running).
+static func reload() -> void:
+	_loaded = false
+	_ensure_loaded()
+
+
+static func _ensure_loaded() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	_conversations = {}
+	if not FileAccess.file_exists(DIALOGUE_PATH):
+		push_error("Missing dialogue file at: " + DIALOGUE_PATH)
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(DIALOGUE_PATH))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("dialogue.json could not be read. Check it for JSON syntax errors.")
+		return
+	_conversations = parsed
+
+
+static func _game_state() -> Node:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree and tree.root.has_node("GameState"):
+		return tree.root.get_node("GameState")
+	return null
+
+
+static func _player_name() -> String:
+	var gs := _game_state()
+	if gs and "player_name" in gs:
+		var player_name := str(gs.player_name).strip_edges()
+		if not player_name.is_empty():
+			return player_name
+	return DEFAULT_NAME
+
+
+## GameState.rory_row: 0 = Boy, 1 = Girl.
+static func _is_girl() -> bool:
+	var gs := _game_state()
+	return gs != null and "rory_row" in gs and int(gs.rory_row) == 1

@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgse7ta0ltl75"
-path="res://.godot/imported/kathmandu_plaza_tiles.png-11c4376af7662170eb099ec660fe9b28.ctex"
+path.s3tc="res://.godot/imported/kathmandu_plaza_tiles.png-11c4376af7662170eb099ec660fe9b28.s3tc.ctex"
+path.etc2="res://.godot/imported/kathmandu_plaza_tiles.png-11c4376af7662170eb099ec660fe9b28.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/tiles/kathmandu_plaza_tiles.png"
-dest_files=["res://.godot/imported/kathmandu_plaza_tiles.png-11c4376af7662170eb099ec660fe9b28.ctex"]
+dest_files=["res://.godot/imported/kathmandu_plaza_tiles.png-11c4376af7662170eb099ec660fe9b28.s3tc.ctex", "res://.godot/imported/kathmandu_plaza_tiles.png-11c4376af7662170eb099ec660fe9b28.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
