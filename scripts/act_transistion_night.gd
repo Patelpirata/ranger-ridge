@@ -1,6 +1,7 @@
 extends Node2D
 
 const SANCTUARY_SCENE := preload("res://scenes/sanctuary.tscn")
+const SANCTUARY_HUB := preload("res://scripts/sanctuary_hub.gd")
 
 @export var next_scene_path: String = "res://scenes/sanctuary.tscn"
 @export var title_text: String = "ACT I COMPLETE"
@@ -39,8 +40,12 @@ func _ready() -> void:
 		if old_cam:
 			old_cam.enabled = false
 
-	# Hide Nima, Pemba, and Dorje so the courtyard is empty at night
-	for npc_name: String in ["NimaNPC", "PembaNPC", "DorjeNPC"]:
+	# Show only the leopards (and goat) the story has in the sanctuary by now.
+	# The backdrop's own script is removed above, so its rules are applied here.
+	SANCTUARY_HUB.apply_story_visibility(sanctuary_bg)
+
+	# Hide everyone so the courtyard is empty at night
+	for npc_name: String in ["NimaNPC", "PembaNPC", "DorjeNPC", "MayaNPC"]:
 		var npc_node: Node2D = sanctuary_bg.get_node_or_null("WorldObjects/" + npc_name)
 		if npc_node:
 			npc_node.visible = false

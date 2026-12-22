@@ -79,13 +79,14 @@ func _init_visuals() -> void:
 	var ambush_done := "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done)
 	var show_act2_ambush := act1_done and not ambush_done
 
-	# Elder Dorje is in the Foothills during Act I, and at the Clinic in Act II
+	# Elder Dorje waits on the trail in Act I (GameState.where_is decides when).
 	if dorje_npc:
 		var dorje_spr := dorje_npc.get_node_or_null("Sprite2D") as Sprite2D
 		if dorje_spr:
 			dorje_spr.frame = 3 * 8
-		dorje_npc.visible = not act1_done
-		dorje_npc.input_pickable = not act1_done
+		var dorje_here := GameState.is_here("dorje", "foothills")
+		dorje_npc.visible = dorje_here
+		dorje_npc.input_pickable = dorje_here
 
 	if snowdrop_leopard:
 		var snowdrop_spr := snowdrop_leopard.get_node_or_null("Sprite2D") as Sprite2D

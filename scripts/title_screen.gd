@@ -79,7 +79,7 @@ func _update_bg_frame(frame_idx: int) -> void:
 	var cell_w: float = float(bg_sheet.get_width()) / float(cols)
 	var cell_h: float = float(bg_sheet.get_height()) / float(rows)
 	var col: int = frame_idx % cols
-	var row: int = int(frame_idx / cols)
+	var row: int = floori(float(frame_idx) / cols)
 	_bg_atlas.region = Rect2(col * cell_w, row * cell_h, cell_w, cell_h)
 
 

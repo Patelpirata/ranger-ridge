@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://6246rwqs5ui5" path="res://assets/tiles/building_interior.png" id="2_g3ypq"]
 [ext_resource type="Texture2D" uid="uid://du04qe5pg4kxa" path="res://assets/tiles/snow_landscape.png" id="3_brqwc"]
 [ext_resource type="PackedScene" uid="uid://c3kkqmjt0yddb" path="res://scenes/player.tscn" id="4_gmi87"]
+[ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="5_brqwc"]
 [ext_resource type="PackedScene" uid="uid://dscgh46t7rs7s" path="res://scenes/item_toast.tscn" id="5_ying0"]
 [ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="6_05t2h"]
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="7_g3ypq"]
@@ -175,6 +176,9 @@ sources/1 = SubResource("TileSetAtlasSource_002bp")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
 size = Vector2(6, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmi87"]
+size = Vector2(10, 13)
+
 [node name="rangerhq" type="Node2D" unique_id=749048912]
 script = ExtResource("1_m2k34")
 
@@ -187,12 +191,12 @@ shape = SubResource("RectangleShape2D_b8l2g")
 debug_color = Color(0.9764325, 0, 0.4154896, 0.41960785)
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=1967514296]
-scale = Vector2(0.063, 0.063)
+scale = Vector2(0.0625, 0.0625)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAACAAAAAAABAAMAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAACAAAAAAADAAMAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAACAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="PropsLayer" type="TileMapLayer" parent="." unique_id=621835752]
-scale = Vector2(0.063, 0.063)
+scale = Vector2(0.0625, 0.0625)
 tile_map_data = PackedByteArray("AAADAAAAAAAAAAEAAAAEAAAAAAABAAEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAABAAEAAAAEAAEAAAABAAUAAAAAAAEAAAAHAAYAAAADAAEAAAAAAAUAAAACAAEAAAACAAQAAAAEAAIAAAAFAAcAAAAAAAIAAAAGAAYAAAABAAEAAAADAAcAAAAAAAMAAAAEAAcAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
@@ -213,8 +217,22 @@ position = Vector2(64, 27)
 position = Vector2(7, -6)
 shape = SubResource("RectangleShape2D_d22o8")
 
+[node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=1620829471]
+position = Vector2(41, 35)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=991952885]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("5_brqwc")
+hframes = 8
+vframes = 12
+frame = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/PembaNPC" unique_id=1930229304]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_gmi87")
+
 [node name="PropsLayer2" type="TileMapLayer" parent="." unique_id=15430214]
-scale = Vector2(0.063, 0.063)
+scale = Vector2(0.0625, 0.0625)
 tile_map_data = PackedByteArray("AAABAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAADAAMAAAAAAAQAAAADAAMAABAFAAQAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAEAAEAAGABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD//wQAAQAAAAAAAAD//wMAAQAAAAAAAAD//wIAAQAAAAAAAAD//wEAAQAAAAAAAAD//wAAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAACAAQAAAACAAMAAAADAAAAAAAGAAcAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 

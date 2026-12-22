@@ -114,12 +114,20 @@ func _build_snow() -> void:
 	_layer(1).add_child(snow)
 
 
+## Width of the text column: the screen minus a margin, but no wider than
+## MAX_COLUMN_WIDTH, so lines stay readable on wide (landscape) screens.
+const MAX_COLUMN_WIDTH := 260.0
+
+func _column_width() -> float:
+	return minf(_vp.x - 24.0, MAX_COLUMN_WIDTH)
+
+
 func _make_label(text: String, size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size.x = _vp.x - 24
+	label.custom_minimum_size.x = _column_width()
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -162,7 +170,7 @@ func _build_roll() -> void:
 					_roll.add_child(_make_label(body, body_font_size, fact_color if style == "fact" else body_color))
 		_roll.add_child(_spacer(14))
 
-	_roll.position = Vector2(12, _vp.y)
+	_roll.position = Vector2((_vp.x - _column_width()) * 0.5, _vp.y)
 
 
 func _build_parade() -> void:

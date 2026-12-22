@@ -25,6 +25,14 @@ const WIDE_SCENES := [
 	"res://scenes/summit_camp.tscn",
 	"res://scenes/kathmandu_plaza.tscn",
 	"res://scenes/pharmacy_inside.tscn",
+	# Full-screen scenes checked for wide screens (Q2)
+	"res://scenes/splash_screen.tscn",
+	"res://scenes/act_transition_night.tscn",
+	"res://scenes/act2_transition.tscn",
+	"res://scenes/jeep_drive.tscn",
+	"res://scenes/credits.tscn",
+	# Still portrait until their art or layout is reworked:
+	# title_screen, name_entry_ui, prologue (portrait backgrounds), epilogue (slide framing).
 ]
 
 ## The zoom every scene camera is set to in the editor.
@@ -40,7 +48,10 @@ const TOAST_MAX_WIDTH := 160.0 # About its natural width, so it stays centred
 var is_wide := false
 var visible_size := Vector2(180, 320)
 
-var _last_scene: Node = null
+## Testing aid (debug runs only): F9 cycles Auto -> Portrait -> Landscape,
+## so layouts can be checked without resizing the window.
+enum Force { AUTO, PORTRAIT, LANDSCAPE }
+var _force: int = Force.AUTO
 var _pending := false
 
 
@@ -49,6 +60,16 @@ func _ready() -> void:
 	get_tree().root.size_changed.connect(_schedule)
 	get_tree().node_added.connect(_on_node_added)
 	_schedule()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
+	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F9:
+		_force = (_force + 1) % 3
+		print("ScreenManager: test mode = ", Force.keys()[_force])
+		_schedule()
+		get_viewport().set_input_as_handled()
 
 
 func _on_node_added(node: Node) -> void:
@@ -78,12 +99,18 @@ func _apply() -> void:
 	_fit_cameras(scene)
 	_fit_panel(scene.get_node_or_null("DialogueBox/DialoguePanel"), DIALOGUE_MAX_WIDTH)
 	_fit_panel(scene.get_node_or_null("ItemToast/ToastPanel"), TOAST_MAX_WIDTH)
+	if OS.is_debug_build():
+		print("ScreenManager: window %s, wide=%s, visible %s, scene %s" % [get_tree().root.size, is_wide, visible_size, scene.scene_file_path.get_file()])
 	layout_changed.emit(is_wide, visible_size)
 
 
 func _set_aspect_for(scene: Node) -> void:
 	var window := get_tree().root
 	var landscape := window.size.x > window.size.y
+	if _force == Force.PORTRAIT:
+		landscape = false
+	elif _force == Force.LANDSCAPE:
+		landscape = true
 	is_wide = landscape and WIDE_SCENES.has(scene.scene_file_path)
 	var aspect := Window.CONTENT_SCALE_ASPECT_EXPAND if is_wide else Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
 	if window.content_scale_aspect != aspect:

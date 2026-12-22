@@ -79,15 +79,7 @@ func _ready() -> void:
 			GameState.next_spawn_pos = Vector2.ZERO
 
 	# Leopards stay in their enclosures from their rescue until the release finale.
-	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
-	if snowdrop_enclosure:
-		snowdrop_enclosure.global_position = Vector2(400, 208)
-		var is_captured: bool = "snowdrop_rescued" in GameState and bool(GameState.snowdrop_rescued)
-		snowdrop_enclosure.visible = is_captured and not released
-	if kanchen_enclosure:
-		kanchen_enclosure.visible = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued) and not released
-	if sora_enclosure:
-		sora_enclosure.visible = "sora_healed" in GameState and bool(GameState.sora_healed) and not released
+	apply_story_visibility(self)
 	if chomolung_enclosure == null:
 		chomolung_enclosure = get_node_or_null("WorldObjects/Chomolung")
 	_update_chomolung_enclosure()
@@ -150,24 +142,44 @@ func _on_chomolung_tapped(_viewport: Node, event: InputEvent, _shape_idx: int) -
 
 
 func _update_act2_npc_visibility() -> void:
-	var act1_done: bool = "act1_complete" in GameState and bool(GameState.act1_complete)
-	var syndicate_seen: bool = "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done)
-	var debrief_done: bool = "act2_clinic_debrief_done" in GameState and bool(GameState.act2_clinic_debrief_done)
-	var kanchen_saved: bool = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
-	var tainted_found: bool = "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
-	var sora_done: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
-	var crew_in_clinic := act1_done and syndicate_seen and not debrief_done and not kanchen_saved
-	var pemba_in_clinic := crew_in_clinic or (kanchen_saved and not sora_done)
+	apply_story_visibility(self)
 
-	for info in [[dorje_npc, crew_in_clinic], [pemba_npc, pemba_in_clinic]]:
-		var npc: Area2D = info[0]
-		var away: bool = info[1]
-		if npc:
-			npc.visible = not away
-			npc.input_pickable = not away
-			var col := npc.get_node_or_null("CollisionShape2D") as CollisionShape2D
-			if col:
-				col.disabled = away
+
+## Shows only the leopards and characters the story puts in the sanctuary right now:
+## leopards in their pens from rescue until the release, and people by GameState.where_is().
+## Static, so scenes that draw the sanctuary as a backdrop (the night transitions)
+## get the same picture: SANCTUARY_HUB.apply_story_visibility(their_copy).
+static func apply_story_visibility(root: Node) -> void:
+	var released: bool = GameState.leopards_released
+	var pens := [
+		["SnowdropEnclosure", GameState.snowdrop_rescued],
+		["KanchenEnclosure", GameState.kanchen_rescued],
+		["SoraEnclosure", GameState.sora_healed],
+		["ChomolungEnclosure", GameState.chomolung_rescued],
+	]
+	for pen_info in pens:
+		var pen := root.get_node_or_null("WorldObjects/" + str(pen_info[0])) as CanvasItem
+		if pen:
+			pen.visible = bool(pen_info[1]) and not released
+	var snowdrop := root.get_node_or_null("WorldObjects/SnowdropEnclosure") as Node2D
+	if snowdrop:
+		snowdrop.global_position = Vector2(400, 208)
+
+	# People, by the shared where_is() rule.
+	for npc_info in [["PembaNPC", "pemba"], ["DorjeNPC", "dorje"], ["NimaNPC", "nima"], ["MayaNPC", "maya"]]:
+		var npc := root.get_node_or_null("WorldObjects/" + str(npc_info[0])) as Node2D
+		if npc == null:
+			continue
+		var here := GameState.is_here(str(npc_info[1]), "sanctuary")
+		npc.visible = here
+		if npc is CollisionObject2D:
+			(npc as CollisionObject2D).input_pickable = here
+		var col := npc.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if col:
+			col.disabled = not here
+	var goat := root.get_node_or_null("WorldObjects/BakhraRelease") as CanvasItem
+	if goat:
+		goat.visible = GameState.is_here("bakhra", "sanctuary")
 
 func _is_act1_locked() -> bool:
 	if "act1_complete" in GameState and bool(GameState.act1_complete):
@@ -326,6 +338,10 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/jeep_drive.tscn")
 
 func _on_pemba_interacted() -> void:
+	if _is_act3_sendoff():
+		_start_formatted_dialogue("act3_sendoff_pemba")
+		return
+
 	if "has_thermal_goggles" in GameState and bool(GameState.has_thermal_goggles) \
 		and not ("kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)):
 		_start_formatted_dialogue("act2_check_hq_footage")
@@ -348,6 +364,10 @@ func _on_pemba_interacted() -> void:
 
 
 func _on_nima_interacted() -> void:
+	if _is_act3_sendoff():
+		_start_formatted_dialogue("act3_sendoff_nima")
+		return
+
 	if _is_act1_locked():
 		_start_formatted_dialogue("act2_sanctuary_nima")
 		return
@@ -361,6 +381,10 @@ func _on_nima_interacted() -> void:
 
 
 func _on_dorje_interacted() -> void:
+	if _is_act3_sendoff():
+		_start_formatted_dialogue("act3_sendoff_dorje")
+		return
+
 	if _is_act1_locked():
 		_start_formatted_dialogue("act2_sanctuary_dorje")
 		return
@@ -371,6 +395,12 @@ func _on_dorje_interacted() -> void:
 		"act1_intro_dorje",
 		"act1_intro_dorje"
 	)
+
+
+## Act III, from Sora's recovery until Chomolung is found: the crew's north-gate
+## send-off from the novella (Chapter 11), including Dorje's Chomolung briefing.
+func _is_act3_sendoff() -> bool:
+	return GameState.sora_healed and not GameState.chomolung_rescued
 
 
 func _talk_to_npc_with_greeting(
@@ -555,7 +585,6 @@ func _stage_release() -> void:
 	var lineup := [["snowdrop", snowdrop_enclosure, 8], ["kanchen", kanchen_enclosure, 9],
 			["sora", sora_enclosure, 10], ["chomolung", chomolung_enclosure, 11]]
 	var world := get_node_or_null("WorldObjects")
-	var start_x := -release_leopard_spacing * 1.5
 	for i in lineup.size():
 		var key: String = lineup[i][0]
 		var pen: Node2D = lineup[i][1]

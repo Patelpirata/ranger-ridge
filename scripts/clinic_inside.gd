@@ -103,10 +103,10 @@ func _ready() -> void:
  
  
 func _update_clinic_crew_state() -> void:
-	var show_crew := _is_crew_in_clinic()
-	_set_npc_present(dorje_npc, show_crew)
-	_set_npc_present(pemba_npc, show_crew or _is_pemba_in_clinic())
- 
+	# Who is in the clinic comes from GameState.where_is(), shared by every scene.
+	_set_npc_present(maya_npc, GameState.is_here("maya", "clinic"))
+	_set_npc_present(dorje_npc, GameState.is_here("dorje", "clinic"))
+	_set_npc_present(pemba_npc, GameState.is_here("pemba", "clinic"))
  
 func _set_npc_present(npc: Area2D, present: bool) -> void:
 	if npc == null:
@@ -543,7 +543,7 @@ func _debate_step(npc: Area2D) -> void:
 
 
 func _crew_heads_to_gate() -> void:
-	for npc in [pemba_npc, dorje_npc]:
+	for npc in [pemba_npc, dorje_npc, maya_npc]: # Maya goes too: she meets Rory at the gate
 		if npc == null or not npc.visible:
 			continue
 		var t := create_tween()

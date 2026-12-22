@@ -36,6 +36,13 @@ func _ready() -> void:
 
 	if pemba_npc:
 		pemba_npc.input_event.connect(_on_pemba_input_event)
+		# Pemba stands in the courtyard, not the shed (GameState.where_is).
+		var pemba_here := GameState.is_here("pemba", "shed")
+		pemba_npc.visible = pemba_here
+		pemba_npc.input_pickable = pemba_here
+		var pemba_col := pemba_npc.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if pemba_col:
+			pemba_col.disabled = not pemba_here
 
 	if dialogue_box:
 		if dialogue_box.has_signal("event_triggered") and not dialogue_box.event_triggered.is_connected(_on_dialogue_event):

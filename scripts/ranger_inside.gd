@@ -10,6 +10,8 @@ const NIGHT_VISION_MONITOR := preload("res://scripts/night_vision_monitor.gd")
 @onready var player: CharacterBody2D = get_node_or_null("WorldObjects/Player")
 @onready var exit_door: Area2D = get_node_or_null("ExitDoor")
 @onready var computer: Area2D = get_node_or_null("WorldObjects/ComputerMonitor")
+## Pemba at the monitor while Rory looks for Kanchen: the PembaNPC node in this scene.
+@onready var pemba_npc: Area2D = (get_node_or_null("WorldObjects/PembaNPC") if has_node("WorldObjects/PembaNPC") else find_child("PembaNPC", true, false)) as Area2D
 
 var is_exiting: bool = false
 var monitor: CanvasLayer = null
@@ -40,6 +42,19 @@ func _ready() -> void:
 	if computer:
 		computer.input_event.connect(_on_computer_input_event)
 
+	# Pemba runs the monitor during the search for Kanchen (GameState.where_is).
+	if pemba_npc:
+		var pemba_here := GameState.is_here("pemba", "ranger_hq")
+		pemba_npc.visible = pemba_here
+		pemba_npc.input_pickable = pemba_here
+		var pemba_col := pemba_npc.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if pemba_col:
+			pemba_col.disabled = not pemba_here
+		var pemba_spr := pemba_npc.get_node_or_null("Sprite2D") as Sprite2D
+		if pemba_spr:
+			pemba_spr.frame = 4 * 8 # Pemba's row, facing down
+		pemba_npc.input_event.connect(_on_pemba_input_event)
+
 
 func _on_exit_door_body_entered(body: Node) -> void:
 	if is_exiting or (dialogue_box and dialogue_box.is_active):
@@ -62,7 +77,21 @@ func _on_computer_input_event(_viewport: Node, event: InputEvent, _shape_idx: in
 		return
 	if player == null or computer == null or player.global_position.distance_to(computer.global_position) > 56.0:
 		return
+	_check_monitor()
 
+
+## Tapping Pemba starts the same camera check as tapping the monitor.
+func _on_pemba_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if is_exiting or (dialogue_box and dialogue_box.is_active):
+		return
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if player == null or pemba_npc == null or not pemba_npc.visible or player.global_position.distance_to(pemba_npc.global_position) > 56.0:
+		return
+	_check_monitor()
+
+
+func _check_monitor() -> void:
 	if "has_tap_target" in player:
 		player.has_tap_target = false
 	if "is_moving_to_tap" in player:

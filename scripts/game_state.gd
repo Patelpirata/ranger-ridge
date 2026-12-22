@@ -209,6 +209,60 @@ func get_prop_icon(frame: int) -> AtlasTexture:
 	return texture
 
 
+# --- Where each character is (one rule for every scene) ---
+
+## Where a story character is right now, worked out from the story flags.
+## Every scene shows a character only when this names that scene, so nobody
+## appears in two places at once. Places: "sanctuary" (courtyard and north gate),
+## "clinic", "ranger_hq", "foothills", "summit_camp", or "away" (not shown).
+## Characters: "maya", "pemba", "dorje", "nima", "bakhra".
+func where_is(who: String) -> String:
+	match who:
+		"maya":
+			if act3_debate_done and not leopards_released:
+				return "sanctuary" # Waiting at the north gate for the release
+			return "clinic"
+		"pemba":
+			if not act1_complete:
+				return "sanctuary"
+			if not act2_foothills_cutscene_done:
+				return "foothills" # On patrol with Rory
+			if not act2_clinic_debrief_done:
+				return "clinic" # Debrief
+			if not kanchen_rescued:
+				return "ranger_hq" # Running the night-vision monitor
+			if not sora_healed:
+				return "clinic" # Watching over Sora
+			if not act3_bakhra_cutscene_done:
+				return "sanctuary"
+			if not chomolung_rescued:
+				return "summit_camp" # Followed Rory up to the camp
+			if not act3_debate_done:
+				return "clinic" # The debate
+			return "sanctuary"
+		"dorje":
+			if not maya_clinic_intro_done or not met_dorje_greeting:
+				return "sanctuary"
+			if not snowdrop_rescued:
+				return "foothills" # Waiting on the trail
+			if act2_foothills_cutscene_done and not act2_clinic_debrief_done:
+				return "clinic" # Debrief
+			if chomolung_rescued and not act3_debate_done:
+				return "clinic" # The debate
+			return "sanctuary"
+		"nima":
+			return "sanctuary"
+		"bakhra":
+			# Glacier Pass and the summit camp run Bakhra in their own cutscenes.
+			return "sanctuary" if leopards_released else "away"
+	return "away"
+
+
+## True if the character should be shown in the given place.
+func is_here(who: String, place: String) -> bool:
+	return where_is(who) == place
+
+
 func get_owned_items() -> Array[Dictionary]:
 	var items: Array[Dictionary] = []
 	for item_id in ITEM_CATALOG.keys():
