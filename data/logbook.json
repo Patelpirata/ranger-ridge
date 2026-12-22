@@ -19,9 +19,18 @@
 			"done": "met_pemba_greeting&met_nima_greeting&met_dorje_greeting",
 			"hint": "Then take the north trail to the Pine Foothills.",
 			"steps": [
-				{ "text": "Pemba", "done": "met_pemba_greeting" },
-				{ "text": "Nima", "done": "met_nima_greeting" },
-				{ "text": "Elder Dorje", "done": "met_dorje_greeting" }
+				{
+					"text": "Pemba",
+					"done": "met_pemba_greeting"
+				},
+				{
+					"text": "Nima",
+					"done": "met_nima_greeting"
+				},
+				{
+					"text": "Elder Dorje",
+					"done": "met_dorje_greeting"
+				}
 			]
 		},
 		{
@@ -29,8 +38,14 @@
 			"done": "snowdrop_rescued",
 			"hint": "Heel, roll, toe. Toss the bait near fresh tracks, duck behind a boulder, and wait.",
 			"steps": [
-				{ "text": "Check the trail camera", "done": "foothills_camera_checked" },
-				{ "text": "Disarm the wire snare and rescue the young leopard", "done": "snowdrop_rescued" }
+				{
+					"text": "Check the trail camera",
+					"done": "foothills_camera_checked"
+				},
+				{
+					"text": "Disarm the wire snare and rescue the young leopard",
+					"done": "snowdrop_rescued"
+				}
 			]
 		},
 		{
@@ -65,8 +80,14 @@
 			"done": "tainted_bait_collected|sora_healed",
 			"hint": "Pemba's camera last saw her on the middle ledge, near the lone pine.",
 			"steps": [
-				{ "text": "Find Sora", "done": "tainted_bait_collected|sora_healed" },
-				{ "text": "Bag a sample of the purple bait", "done": "tainted_bait_collected|sora_healed" }
+				{
+					"text": "Find Sora",
+					"done": "tainted_bait_collected|sora_healed"
+				},
+				{
+					"text": "Bag a sample of the purple bait",
+					"done": "tainted_bait_collected|sora_healed"
+				}
 			]
 		},
 		{
@@ -92,18 +113,44 @@
 			"title": "Shut down the Frost Syndicate camp",
 			"done": "summit_camp_cleared",
 			"steps": [
-				{ "text": "Take the ledger and cage keys", "done": "camp:ledger" },
-				{ "text": "Grab the radio log", "done": "camp:radio" },
-				{ "text": "Switch off the generator", "done": "camp:generator" },
-				{ "text": "Open the cages", "count": "Cage", "total": 2 },
-				{ "text": "Disarm the snares", "count": "Snare", "total": 2 },
-				{ "text": "Take down the Syndicate banner", "done": "camp:banner", "optional": true }
+				{
+					"text": "Take the ledger and cage keys",
+					"done": "camp:ledger"
+				},
+				{
+					"text": "Grab the radio log",
+					"done": "camp:radio"
+				},
+				{
+					"text": "Switch off the generator",
+					"done": "camp:generator"
+				},
+				{
+					"text": "Open the cages",
+					"count": "Cage",
+					"total": 2
+				},
+				{
+					"text": "Disarm the snares",
+					"count": "Snare",
+					"total": 2
+				},
+				{
+					"text": "Take down the Syndicate banner",
+					"done": "camp:banner",
+					"optional": true
+				}
 			]
 		},
 		{
 			"title": "Find Chomolung in the blizzard",
 			"done": "chomolung_rescued",
 			"hint": "Goggles on. Set the bait by the carrier, hide behind the boulder, and wait as long as it takes."
+		},
+		{
+			"title": "Check on Chomolung's pen",
+			"done": "chomolung_pen_visited|act3_debate_done",
+			"hint": "It's late and everyone's asleep. Walk over to his enclosure."
 		},
 		{
 			"title": "Meet Dr. Maya, Pemba and Elder Dorje in the Clinic",
@@ -263,6 +310,15 @@
 				"He walked in like a king.",
 				"Snow leopards in the sanctuary: 4.",
 				"Should he stay? I don't know."
+			]
+		},
+		{
+			"unlock": "chomolung_pen_visited",
+			"title": "Day 8, late",
+			"lines": [
+				"Every pen has a leopard in it now.",
+				"Chomolung is safe behind the fence. Nobody can reach him.",
+				"So why does it feel so wrong?"
 			]
 		},
 		{

@@ -990,6 +990,50 @@
 			"text": "The wind drops. Through the thinning snow, the trail back down the mountain appears."
 		}
 	],
+	"act3_night_return": [
+		{
+			"speaker": "",
+			"text": "It's dark by the time <player> and Pemba haul the sled through the gate. The whole sanctuary is asleep."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "I can't sleep yet. I want to check on Chomolung first."
+		}
+	],
+	"act3_pen_visit": [
+		{
+			"speaker": "",
+			"text": "Frost covers the fence wire like sugar. For the first time, every enclosure behind the clinic has a snow leopard in it."
+		},
+		{
+			"speaker": "",
+			"text": "Snowdrop walks the fence line, back and forth. At the gate she stops and presses her nose to the wire."
+		},
+		{
+			"speaker": "",
+			"text": "Kanchen sits up on his rock, staring at the dark Ridge. Sora lies as close to him as she can get, watching the same thing."
+		},
+		{
+			"speaker": "",
+			"text": "In the last pen, Chomolung lies in the straw with his bandaged paw stretched out. The notched ear. The white whiskers. He looks very old."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "The snare. The purple bait. A cage at the summit with your name on it. They came for you twice."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "You're safe in there. Nobody can reach you behind this fence."
+		},
+		{
+			"speaker": "",
+			"text": "Chomolung opens one pale eye. He doesn't look at <player>. He looks past <g:her|him>, up at the mountains."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "So why does it feel so wrong?"
+		}
+	],
 	"act3_camp_arrival": [
 		{
 			"speaker": "Pemba:",

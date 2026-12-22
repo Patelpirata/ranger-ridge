@@ -2,7 +2,26 @@ extends Node
 
 signal inventory_changed(item_id: String, new_count: int)
 
+## The old single save. Moved into slot 1 the first time the game runs with save slots.
 const SAVE_PATH := "user://save_game.json"
+const SLOT_COUNT := 3
+## The save slot New Game, Load Game, autosave and the logbook's Save use (1 to 3).
+## Picked in Settings and remembered in settings.cfg.
+var current_slot: int = 1
+
+## Friendly names for the save slot list in Settings.
+const PLACE_NAMES := {
+	"res://scenes/sanctuary.tscn": "Sanctuary",
+	"res://scenes/clinic_inside.tscn": "Clinic",
+	"res://scenes/ranger_inside.tscn": "Ranger HQ",
+	"res://scenes/shed_inside.tscn": "Shed",
+	"res://scenes/foothills.tscn": "Pine Foothills",
+	"res://scenes/ridge.tscn": "Rhododendron Ridge",
+	"res://scenes/glacier_pass.tscn": "Glacier Pass",
+	"res://scenes/summit_camp.tscn": "Summit Camp",
+	"res://scenes/kathmandu_plaza.tscn": "Kathmandu",
+	"res://scenes/pharmacy_inside.tscn": "Pharmacy",
+}
 
 # Central item metadata (icon_frame matches props_sheet.png: Hframes=4, Vframes=2)
 const ITEM_CATALOG := {
@@ -65,6 +84,12 @@ const ITEM_CATALOG := {
 		"category": "evidence",
 		"icon_frame": 3,
 		"description": "The Boss's orders: capture Chomolung before the storm."
+	},
+	"prayer_flags": {
+		"name": "Prayer Flags",
+		"category": "keepsake",
+		"icon_frame": 2,
+		"description": "A gift from Sabitri Didi in Kathmandu. The wind carries their blessings into the mountains."
 	}
 }
 
@@ -125,9 +150,32 @@ var summit_camp_progress: Dictionary = {} # { task_key: true } for the summit ca
 var chomolung_rescued: bool = false
 var act3_debate_done: bool = false
 var leopards_released: bool = false
+var chomolung_pen_visited: bool = false # the night visit to Chomolung's pen (before the debate)
+var release_night_shown: bool = false # the "night before the release" transition has played
+
+## One-shot caption for the next night transition (title, subtitle); cleared once shown.
+var night_caption: Dictionary = {}
+
+## Map scenes that autosave when Rory arrives, and when the app is closed or sent to the background.
+const AUTOSAVE_SCENES := [
+	"res://scenes/sanctuary.tscn",
+	"res://scenes/clinic_inside.tscn",
+	"res://scenes/ranger_inside.tscn",
+	"res://scenes/shed_inside.tscn",
+	"res://scenes/foothills.tscn",
+	"res://scenes/ridge.tscn",
+	"res://scenes/glacier_pass.tscn",
+	"res://scenes/summit_camp.tscn",
+	"res://scenes/kathmandu_plaza.tscn",
+	"res://scenes/pharmacy_inside.tscn",
+]
+const AUTOSAVE_DELAY := 0.6 # seconds after arriving, so Rory is in place
 
 func _ready() -> void:
-	GameSettings.load_settings() # volumes and text speed from user://settings.cfg
+	get_tree().node_added.connect(_on_node_added)
+	_migrate_old_save()
+	GameSettings.load_settings() # volumes, text speed and save slot from user://settings.cfg
+	current_slot = clampi(GameSettings.save_slot, 1, SLOT_COUNT)
 	reset_to_defaults()
 
 
@@ -313,14 +361,78 @@ func reset_to_defaults() -> void:
 	chomolung_rescued = false
 	act3_debate_done = false
 	leopards_released = false
+	release_night_shown = false
+	chomolung_pen_visited = false
+	night_caption = {}
 
 
-func clear_save() -> bool:
+func clear_save(slot: int = -1) -> bool:
+	var path := slot_path(slot)
 	var deleted := true
-	if FileAccess.file_exists(SAVE_PATH):
-		deleted = (DirAccess.remove_absolute(SAVE_PATH) == OK)
-	reset_to_defaults()
+	if FileAccess.file_exists(path):
+		deleted = (DirAccess.remove_absolute(path) == OK)
+	if slot == -1 or slot == current_slot:
+		reset_to_defaults()
 	return deleted
+
+
+# --- Save slots ---
+
+## The file for a slot (-1 = the current slot).
+func slot_path(slot: int = -1) -> String:
+	var s := current_slot if slot == -1 else slot
+	return "user://save_slot_%d.json" % clampi(s, 1, SLOT_COUNT)
+
+
+func has_save(slot: int = -1) -> bool:
+	return FileAccess.file_exists(slot_path(slot))
+
+
+func set_current_slot(slot: int) -> void:
+	current_slot = clampi(slot, 1, SLOT_COUNT)
+	GameSettings.save_slot = current_slot
+	GameSettings.save_settings()
+
+
+## A short summary of a slot for the Settings list, read straight from its file.
+## { "empty": true } or { "empty": false, "name", "place", "chapter", "when" }.
+func slot_info(slot: int) -> Dictionary:
+	var path := slot_path(slot)
+	if not FileAccess.file_exists(path):
+		return {"empty": true}
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return {"empty": true}
+	var chapter := "Act I"
+	if bool(parsed.get("leopards_released", false)):
+		chapter = "Epilogue"
+	elif bool(parsed.get("sora_healed", false)):
+		chapter = "Act III"
+	elif bool(parsed.get("act1_complete", false)):
+		chapter = "Act II"
+	var when := ""
+	var stamp := int(parsed.get("saved_at", 0))
+	if stamp > 0:
+		var t := Time.get_datetime_dict_from_unix_time(stamp + _utc_offset_seconds())
+		var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+		when = "%s %d" % [months[int(t.month) - 1], int(t.day)]
+	return {
+		"empty": false,
+		"name": str(parsed.get("player_name", "Rory")),
+		"place": str(PLACE_NAMES.get(str(parsed.get("scene_path", "")), "")),
+		"chapter": chapter,
+		"when": when,
+	}
+
+
+func _utc_offset_seconds() -> int:
+	return int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+
+
+## The old single save file becomes slot 1, once.
+func _migrate_old_save() -> void:
+	if FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(slot_path(1)):
+		DirAccess.rename_absolute(SAVE_PATH, slot_path(1))
 
 
 func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZERO) -> bool:
@@ -355,14 +467,17 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"chomolung_rescued": chomolung_rescued,
 		"act3_debate_done": act3_debate_done,
 		"leopards_released": leopards_released,
+		"release_night_shown": release_night_shown,
+		"chomolung_pen_visited": chomolung_pen_visited,
+		"saved_at": int(Time.get_unix_time_from_system()),
 		"scene_path": current_scene_path,
 		"player_x": player_pos.x,
 		"player_y": player_pos.y
 	}
 
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(slot_path(), FileAccess.WRITE)
 	if file == null:
-		push_error("Failed to open save file for writing: " + SAVE_PATH)
+		push_error("Failed to open save file for writing: " + slot_path())
 		return false
 
 	file.store_string(JSON.stringify(data, "\t"))
@@ -371,10 +486,10 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 
 
 func load_game() -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(slot_path()):
 		return false
 
-	var raw := FileAccess.get_file_as_string(SAVE_PATH)
+	var raw := FileAccess.get_file_as_string(slot_path())
 	var parsed = JSON.parse_string(raw)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return false
@@ -423,6 +538,8 @@ func load_game() -> bool:
 	chomolung_rescued = bool(parsed.get("chomolung_rescued", false))
 	act3_debate_done = bool(parsed.get("act3_debate_done", false))
 	leopards_released = bool(parsed.get("leopards_released", false))
+	release_night_shown = bool(parsed.get("release_night_shown", false))
+	chomolung_pen_visited = bool(parsed.get("chomolung_pen_visited", false))
 
 	var saved_scene: String = str(parsed.get("scene_path", ""))
 	if saved_scene != "":
@@ -436,3 +553,33 @@ func load_game() -> bool:
 		get_tree().call_deferred("change_scene_to_file", saved_scene)
 
 	return true
+
+
+# --- Autosave (Q5) ---
+# Saves when Rory arrives in a map scene, and when the game is closed or sent to the
+# background on a phone, so closing the app never loses more than the current scene.
+
+func _on_node_added(node: Node) -> void:
+	if node.get_parent() != get_tree().root or not AUTOSAVE_SCENES.has(node.scene_file_path):
+		return
+	get_tree().create_timer(AUTOSAVE_DELAY).timeout.connect(autosave)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		autosave()
+
+
+## Saves the current map scene and Rory's spot. Does nothing outside map scenes
+## (title, prologue, cutscenes), so a save always loads somewhere Rory can walk.
+func autosave() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null or not AUTOSAVE_SCENES.has(scene.scene_file_path):
+		return false
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if player == null:
+		player = scene.get_node_or_null("WorldObjects/Player")
+	if player == null:
+		player = scene.find_child("Player", true, false)
+	var pos := (player as Node2D).global_position if player is Node2D else Vector2.ZERO
+	return save_game(scene.scene_file_path, pos)

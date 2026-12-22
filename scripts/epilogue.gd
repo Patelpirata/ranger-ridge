@@ -86,6 +86,20 @@ var _typing_tween: Tween
 var _advance_requested: bool = false
 
 
+## Wide screens: captions stay this wide at most; image slides leave this much room below.
+const CAPTION_MAX_WIDTH := 260.0
+const IMAGE_CAPTION_ROOM := 70.0
+
+
+## A slide's zoom is written for the portrait screen. On a wide screen it is scaled like
+## the map scenes (ScreenManager's LANDSCAPE_ZOOM / SCENE_ZOOM), so the view isn't too far out.
+func _slide_zoom(z: float) -> float:
+	var sm := get_node_or_null("/root/ScreenManager")
+	if sm and bool(sm.get("is_wide")):
+		return z * float(sm.LANDSCAPE_ZOOM) / float(sm.SCENE_ZOOM)
+	return z
+
+
 func _ready() -> void:
 	_build_night_background()
 
@@ -94,6 +108,7 @@ func _ready() -> void:
 
 	_cam = Camera2D.new()
 	_cam.enabled = true
+	_cam.set_meta("sm_ignore", true) # each slide sets its own zoom; see _slide_zoom()
 	add_child(_cam)
 	_cam.make_current()
 
@@ -234,8 +249,10 @@ func _place_caption(is_title_card: bool) -> void:
 		_caption_panel.offset_bottom = -20
 		_caption_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		_caption_panel.self_modulate.a = 1.0
-	_caption_panel.offset_left = 14
-	_caption_panel.offset_right = -14
+	# On wide screens the caption keeps a readable width, centred.
+	var margin := maxf(14.0, (get_viewport_rect().size.x - CAPTION_MAX_WIDTH) * 0.5)
+	_caption_panel.offset_left = margin
+	_caption_panel.offset_right = -margin
 
 
 func _show_slide(slide: Dictionary, is_last: bool) -> void:
@@ -316,7 +333,7 @@ func _set_backdrop(slide: Dictionary, backdrop_id: String) -> void:
 	_night_layer.visible = str(slide.get("background", "")) == "night"
 
 	_cam.position = _vec(slide.get("cam", [180, 200]), Vector2(180, 200))
-	var z := float(slide.get("zoom", 1.5))
+	var z := _slide_zoom(float(slide.get("zoom", 1.5)))
 	_cam.zoom = Vector2(z, z)
 
 	if backdrop_id == "black":
@@ -349,6 +366,8 @@ func _add_image_backdrop(path: String) -> void:
 	sprite.centered = true
 	var vp := get_viewport_rect().size
 	var s := (vp.x * image_fit_width) / float(tex.get_width())
+	# On a wide screen, fit the height too, leaving room for the caption box.
+	s = minf(s, (vp.y - IMAGE_CAPTION_ROOM) / float(tex.get_height()))
 	sprite.scale = Vector2(s, s)
 	_backdrop_root.add_child(sprite)
 	_cam.position = Vector2.ZERO

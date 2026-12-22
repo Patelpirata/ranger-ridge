@@ -199,8 +199,19 @@ func _on_exit_door_body_entered(body: Node) -> void:
 		GameState.act3_intro_seen = true
 		act3_seen = true
 
+	var debated: bool = "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
+	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
+
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
+		get_tree().call_deferred("change_scene_to_file", _resolve_night_transition_scene())
+	elif debated and not released and not GameState.release_night_shown:
+		# K7: one last night before the release; the crew meets at the north gate at sunrise.
+		GameState.release_night_shown = true
+		GameState.night_caption = {
+			"title": "THE LAST NIGHT",
+			"subtitle": "Snowdrop, Kanchen, Sora and Chomolung sleep in their pens one last time. At sunrise, they go home.",
+		}
 		get_tree().call_deferred("change_scene_to_file", _resolve_night_transition_scene())
 	elif sora_done and not act3_seen:
 		if ResourceLoader.exists(act2_transition_scene):
@@ -489,7 +500,8 @@ func _get_clinic_crew_debrief_id() -> String:
 func _is_debate_time() -> bool:
 	var rescued: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
 	var debated: bool = "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
-	return rescued and not debated
+	var visited: bool = "chomolung_pen_visited" in GameState and bool(GameState.chomolung_pen_visited)
+	return rescued and visited and not debated
 
 
 func _stage_debate() -> void:

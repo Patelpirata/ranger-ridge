@@ -19,14 +19,16 @@ const DRIVE_SCENE := "res://scenes/jeep_drive.tscn"
 @onready var dialogue_box = get_node_or_null("DialogueBox")
 @onready var item_toast = get_node_or_null("ItemToast")
 
-# Placeholder greetings until the plaza dialogue is written (see Open Notes)
-const NPC_LINES := {
-	"Krishna": ["Krishna Dai:", "Namaste! Welcome to the old square. Come back for a cup of tea when your work is done."],
-	"Sabitri": ["Sabitri Didi:", "Namaste. The prayer flags carry their blessings on the wind, high into the mountains."],
-	"HariBaba": ["Hari Baba:", "Namaste, child. Walk with a calm heart. The mountains keep their own time."],
-	"Asha": ["Asha:", "Namaste! Are you a real ranger? Have you ever seen a snow leopard?"],
-	"Bikash": ["Bikash:", "Namaste! Asha says snow leopards are the ghosts of the mountains!"],
+# Plaza NPCs: node name under WorldObjects -> conversation in dialogue.json.
+# What they say can change once Rory has the serum (see _npc_conversation).
+const NPC_CONVERSATIONS := {
+	"Krishna": "kathmandu_npc_krishna",
+	"Sabitri": "kathmandu_npc_sabitri",
+	"HariBaba": "kathmandu_npc_haribaba",
+	"Asha": "kathmandu_npc_asha",
+	"Bikash": "kathmandu_npc_bikash",
 }
+const KIDS_AFTER_SERUM := "kathmandu_npc_kids_after_serum"
 
 var is_transitioning: bool = false
 var door_area: Area2D
@@ -46,7 +48,7 @@ func _ready() -> void:
 		jeep.input_pickable = true
 		jeep.input_event.connect(_on_jeep_input_event)
 
-	for npc_name: String in NPC_LINES.keys():
+	for npc_name: String in NPC_CONVERSATIONS.keys():
 		var npc := get_node_or_null("WorldObjects/" + npc_name) as CollisionObject2D
 		if npc:
 			npc.input_pickable = true
@@ -54,6 +56,8 @@ func _ready() -> void:
 
 	if dialogue_box and dialogue_box.has_signal("dialogue_finished"):
 		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
+	if dialogue_box and dialogue_box.has_signal("event_triggered"):
+		dialogue_box.event_triggered.connect(_on_dialogue_event)
 
 	_fade_in(0.7)
 	# Fresh arrival by Jeep (not coming back out of the pharmacy, not already holding the serum)
@@ -167,8 +171,7 @@ func _on_pharmacy_door_entered(body: Node) -> void:
 	if body != player:
 		return
 	if not ResourceLoader.exists(PHARMACY_SCENE):
-		if item_toast:
-			item_toast.show_item("Dr. Tenzin's pharmacy (coming soon)", 3, 2.2)
+		push_warning("Kathmandu Plaza: pharmacy scene not found at " + PHARMACY_SCENE)
 		player.global_position.y += 10.0
 		_stop_player_walk()
 		return
@@ -196,8 +199,28 @@ func _on_npc_input_event(_viewport: Node, event: InputEvent, _shape_idx: int, np
 	if not _is_tap_in_range(event, npc, interact_distance):
 		return
 	_consume_click()
-	var line: Array = NPC_LINES[npc_name]
-	_play_lines([{"speaker": line[0], "text": line[1]}])
+	_play_lines(_npc_conversation(npc_name))
+
+
+## Follows the novella: the kids ask about the leopards once Rory has the serum, and
+## Sabitri gives the prayer flags on Rory's way back to the Jeep (only once).
+func _npc_conversation(npc_name: String) -> Array:
+	var has_serum: bool = GameState.has_item("sora_antidote")
+	if npc_name in ["Asha", "Bikash"] and has_serum:
+		return DialogueLoader.get_conversation(KIDS_AFTER_SERUM)
+	var lines := DialogueLoader.get_conversation(NPC_CONVERSATIONS[npc_name])
+	if npc_name == "Sabitri" and (not has_serum or GameState.has_item("prayer_flags")):
+		return lines.slice(0, 1) # just her greeting; the flags come after the pharmacy
+	return lines
+
+
+func _on_dialogue_event(event_name: String) -> void:
+	match event_name:
+		"give_prayer_flags":
+			if not GameState.has_item("prayer_flags"):
+				GameState.add_item("prayer_flags")
+				if item_toast:
+					item_toast.show_item("Got Prayer Flags!", GameState.get_item_icon_frame("prayer_flags"), 3.0)
 
 
 # --- Dialogue & helpers ---

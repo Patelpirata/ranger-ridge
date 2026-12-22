@@ -33,11 +33,13 @@ const WIDE_SCENES := [
 	"res://scenes/credits.tscn",
 	"res://scenes/title_screen.tscn", # centres the portrait art until title_bg_wide.png exists
 	"res://scenes/prologue.tscn", # column centred, sky and snow extended to the sides
-	# Still portrait until their art or layout is reworked:
-	# epilogue (slide framing).
+	"res://scenes/epilogue.tscn", # slides zoom like the maps; images fit the height; captions capped
+	# Every full-screen scene is now wide-ready (Q2 done Dec 22).
 ]
 
-## The zoom every scene camera is set to in the editor.
+## The zoom scene cameras were designed at (the editor value no longer matters:
+## _fit_cameras sets every camera to PORTRAIT_ZOOM or LANDSCAPE_ZOOM). Kept for scripts
+## that scale their own zoom by LANDSCAPE_ZOOM / SCENE_ZOOM, like the epilogue.
 const SCENE_ZOOM := 1.5
 ## Camera zoom on a landscape screen. Higher = closer.
 ## At 2.0, a 16:9 screen shows about 284 x 160 of the world and a 4:3 screen about 213 x 160.
@@ -129,11 +131,12 @@ func _fit_cameras(scene: Node) -> void:
 		var cam := node as Camera2D
 		if cam.get_viewport() != get_tree().root:
 			continue # Leave cameras inside SubViewports (e.g. the planting cutscene) alone
-		if not cam.has_meta("sm_base_zoom"):
-			cam.set_meta("sm_base_zoom", cam.zoom)
-		var base_zoom: Vector2 = cam.get_meta("sm_base_zoom")
+		if cam.has_meta("sm_ignore"):
+			continue # The scene sets this camera's zoom itself (e.g. the epilogue's slides)
+		# Every map camera gets the same zoom, whatever its editor value, so moving
+		# between scenes never jumps. Change PORTRAIT_ZOOM / LANDSCAPE_ZOOM to adjust.
 		var target: float = LANDSCAPE_ZOOM if is_wide else PORTRAIT_ZOOM
-		cam.zoom = base_zoom * (target / SCENE_ZOOM)
+		cam.zoom = Vector2(target, target)
 		_fit_limits(cam, scene)
 
 

@@ -145,6 +145,9 @@ size = Vector2(13, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wp30s"]
 size = Vector2(8.5, 15)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxot1"]
+size = Vector2(30, 9)
+
 [node name="Sanctuary" type="Node2D" unique_id=1363698817]
 script = ExtResource("1_60ahm")
 epilogue_scene_path = "res://scenes/credits.tscn"
@@ -465,6 +468,13 @@ frame = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/MayaNPC" unique_id=1321373340]
 shape = SubResource("RectangleShape2D_wp30s")
+
+[node name="ChomolungPenTrigger" type="Area2D" parent="WorldObjects" unique_id=1903739879]
+position = Vector2(338, 234)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/ChomolungPenTrigger" unique_id=43407697]
+position = Vector2(5, 5.5)
+shape = SubResource("RectangleShape2D_jxot1")
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("8_ftgxa")]
 

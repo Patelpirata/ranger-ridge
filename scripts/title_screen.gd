@@ -31,13 +31,15 @@ const WIDE_SHEET_PATH := "res://assets/tiles/title_bg_wide.png"
 # Settings overlay, built in code (the old SettingsPanel in the scene is removed at start).
 var settings_panel: Control        # full-screen overlay: dimmed backdrop + the panel
 var _settings_box: PanelContainer
-var clear_save_button: Button
-var confirm_label: Label
+var confirm_label: Label            # one line under the slots: "Slot 2 erased." etc.
+var _slot_buttons: Array[Button] = []
+var _slot_clear_buttons: Array[Button] = []
+var _armed_clear_slot: int = 0      # slot whose X was tapped once (0 = none)
+var _new_game_armed: bool = false
 var close_settings_button: Button
 var _music_value: Label
 var _sounds_value: Label
 var _speed_label: Label
-var _clear_armed: bool = false
 
 const UI_INK := Color(1.0, 0.96, 0.86)      # cream, like the title lettering
 const UI_DIM := Color(0.72, 0.8, 0.92)
@@ -261,14 +263,25 @@ func _style_compact_button(btn: Button, label_text: String) -> void:
 func _refresh_load_button() -> void:
 	if load_game_button == null:
 		return
-	var has_save: bool = false
-	if "SAVE_PATH" in GameState:
-		has_save = FileAccess.file_exists(GameState.SAVE_PATH)
+	var has_save: bool = GameState.has_save()
 	load_game_button.disabled = not has_save
 	load_game_button.text = "Load Game" if has_save else "No Save"
+	if new_game_button:
+		_new_game_armed = false
+		new_game_button.text = "New Game"
 
 
 func _on_new_game_pressed() -> void:
+	# The chosen slot already holds a game: ask once before it gets overwritten.
+	if GameState.has_save() and not _new_game_armed:
+		_new_game_armed = true
+		new_game_button.text = "Overwrite slot %d?" % GameState.current_slot
+		get_tree().create_timer(3.0).timeout.connect(func():
+			if _new_game_armed and is_instance_valid(new_game_button):
+				_new_game_armed = false
+				new_game_button.text = "New Game")
+		return
+	_new_game_armed = false
 	if GameState.has_method("reset_to_defaults"):
 		GameState.reset_to_defaults()
 	get_tree().change_scene_to_file(PROLOGUE_SCENE)
@@ -283,8 +296,7 @@ func _on_load_game_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	_clear_armed = false
-	clear_save_button.text = "Clear Save"
+	_armed_clear_slot = 0
 	confirm_label.text = ""
 	_refresh_settings()
 	settings_panel.visible = true
@@ -303,41 +315,67 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_close_settings_pressed()
 
 
-func _on_clear_save_pressed() -> void:
-	# First tap arms it, second tap within 3 seconds clears.
-	if not _clear_armed:
-		_clear_armed = true
-		clear_save_button.text = "Tap again to clear"
-		confirm_label.text = "Your saved game will be erased."
-		get_tree().create_timer(3.0).timeout.connect(func():
-			if _clear_armed and is_instance_valid(clear_save_button):
-				_clear_armed = false
-				clear_save_button.text = "Clear Save"
-				confirm_label.text = "")
-		return
-	_clear_armed = false
-	clear_save_button.text = "Clear Save"
+# --- Save slots ---
 
-	var existed: bool = false
-	if "SAVE_PATH" in GameState:
-		existed = FileAccess.file_exists(GameState.SAVE_PATH)
-
-	var ok: bool = false
-	if GameState.has_method("clear_save"):
-		ok = GameState.clear_save()
-	else:
-		ok = (DirAccess.remove_absolute(GameState.SAVE_PATH) == OK) if existed else true
-		if GameState.has_method("reset_to_defaults"):
-			GameState.reset_to_defaults()
-
+func _on_slot_pressed(slot: int) -> void:
+	GameState.set_current_slot(slot)
+	_armed_clear_slot = 0
+	confirm_label.text = "Playing in slot %d." % slot
+	_refresh_slots()
 	_refresh_load_button()
 
-	if not ok:
-		confirm_label.text = "Could not clear save."
-	elif existed:
-		confirm_label.text = "Save cleared!"
-	else:
-		confirm_label.text = "No save file found."
+
+## X erases a slot: the first tap asks, a second tap within 3 seconds erases.
+func _on_slot_clear_pressed(slot: int) -> void:
+	if not GameState.has_save(slot):
+		confirm_label.text = "Slot %d is already empty." % slot
+		return
+	if _armed_clear_slot != slot:
+		_armed_clear_slot = slot
+		confirm_label.text = "Tap X again to erase slot %d." % slot
+		_refresh_slots()
+		get_tree().create_timer(3.0).timeout.connect(func():
+			if _armed_clear_slot == slot and is_instance_valid(confirm_label):
+				_armed_clear_slot = 0
+				confirm_label.text = ""
+				_refresh_slots())
+		return
+	_armed_clear_slot = 0
+	var ok: bool = GameState.clear_save(slot)
+	confirm_label.text = ("Slot %d erased." % slot) if ok else "Could not erase that slot."
+	_refresh_slots()
+	_refresh_load_button()
+
+
+func _join_parts(parts: Array) -> String:
+	var kept := PackedStringArray()
+	for p in parts:
+		if str(p) != "":
+			kept.append(str(p))
+	return " · ".join(kept)
+
+
+func _refresh_slots() -> void:
+	for i in _slot_buttons.size():
+		var slot := i + 1
+		var info: Dictionary = GameState.slot_info(slot)
+		var text := "%d   Empty" % slot
+		if not bool(info.get("empty", true)):
+			var line1 := _join_parts([str(info.name), str(info.place)])
+			var line2 := _join_parts([str(info.chapter), str(info.when)])
+			text = "%d   %s\n     %s" % [slot, line1, line2]
+		var btn := _slot_buttons[i]
+		btn.text = text
+		var chosen := slot == GameState.current_slot
+		var base := Color(0.2, 0.3, 0.48) if chosen else Color(0.12, 0.16, 0.27)
+		var edge := UI_INK if chosen else Color(0.3, 0.38, 0.55)
+		btn.add_theme_stylebox_override("normal", _box_style(base, edge, 1, 3, 3))
+		btn.add_theme_stylebox_override("hover", _box_style(base.lightened(0.1), edge, 1, 3, 3))
+		btn.add_theme_stylebox_override("pressed", _box_style(base.darkened(0.15), edge, 1, 3, 3))
+		var clear_btn := _slot_clear_buttons[i]
+		clear_btn.disabled = bool(info.get("empty", true))
+		var red := UI_RED.lightened(0.2) if _armed_clear_slot == slot else UI_RED
+		clear_btn.add_theme_stylebox_override("normal", _box_style(red, red.lightened(0.35), 1, 3, 3))
 
 
 # --- Settings panel ---
@@ -397,9 +435,26 @@ func _build_settings() -> void:
 
 	col.add_child(_rule())
 
-	clear_save_button = _button("Clear Save", UI_RED)
-	clear_save_button.pressed.connect(_on_clear_save_pressed)
-	col.add_child(clear_save_button)
+	col.add_child(_label("Save slot", 8, UI_DIM))
+	_slot_buttons.clear()
+	_slot_clear_buttons.clear()
+	for slot in range(1, GameState.SLOT_COUNT + 1):
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 3)
+		col.add_child(row)
+		var slot_btn := _button("", Color(0.12, 0.16, 0.27))
+		slot_btn.custom_minimum_size = Vector2(0, 24)
+		slot_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slot_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		slot_btn.add_theme_font_size_override("font_size", 7)
+		slot_btn.pressed.connect(_on_slot_pressed.bind(slot))
+		row.add_child(slot_btn)
+		_slot_buttons.append(slot_btn)
+		var clear_btn := _button("X", UI_RED)
+		clear_btn.custom_minimum_size = Vector2(18, 24)
+		clear_btn.pressed.connect(_on_slot_clear_pressed.bind(slot))
+		row.add_child(clear_btn)
+		_slot_clear_buttons.append(clear_btn)
 
 	confirm_label = _label("", 8, UI_DIM)
 	confirm_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -423,6 +478,7 @@ func _center_settings_box() -> void:
 
 
 func _refresh_settings() -> void:
+	_refresh_slots()
 	_music_value.text = "%d%%" % roundi(GameSettings.music * 100.0)
 	_sounds_value.text = "%d%%" % roundi(GameSettings.sounds * 100.0)
 	_speed_label.text = GameSettings.text_speed_name()

@@ -19,6 +19,11 @@ var scene_tint: CanvasModulate
 
 
 func _ready() -> void:
+	# A caller can set GameState.night_caption for a one-off night (e.g. before the release).
+	if "night_caption" in GameState and not GameState.night_caption.is_empty():
+		title_text = str(GameState.night_caption.get("title", title_text))
+		subtitle_text = str(GameState.night_caption.get("subtitle", subtitle_text))
+		GameState.night_caption = {}
 	# 1. Instance the Sanctuary map as the visual backdrop
 	var sanctuary_bg: Node2D = SANCTUARY_SCENE.instantiate()
 	sanctuary_bg.set_script(null)

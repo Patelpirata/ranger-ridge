@@ -11,6 +11,7 @@ const TEXT_SPEEDS := [["Slow", 0.08], ["Normal", 0.05], ["Fast", 0.025], ["Insta
 static var music: float = 0.8   # 0.0 to 1.0
 static var sounds: float = 0.8  # 0.0 to 1.0
 static var text_speed: int = 1  # index into TEXT_SPEEDS
+static var save_slot: int = 1   # the save slot in use (1 to 3)
 static var _loaded: bool = false
 
 
@@ -23,6 +24,7 @@ static func load_settings() -> void:
 		music = clampf(float(cfg.get_value("audio", "music", music)), 0.0, 1.0)
 		sounds = clampf(float(cfg.get_value("audio", "sounds", sounds)), 0.0, 1.0)
 		text_speed = clampi(int(cfg.get_value("text", "speed", text_speed)), 0, TEXT_SPEEDS.size() - 1)
+		save_slot = clampi(int(cfg.get_value("save", "slot", save_slot)), 1, 3)
 	apply_audio()
 
 
@@ -31,6 +33,7 @@ static func save_settings() -> void:
 	cfg.set_value("audio", "music", music)
 	cfg.set_value("audio", "sounds", sounds)
 	cfg.set_value("text", "speed", text_speed)
+	cfg.set_value("save", "slot", save_slot)
 	cfg.save(PATH)
 
 

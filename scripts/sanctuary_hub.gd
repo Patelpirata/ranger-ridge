@@ -16,6 +16,15 @@ extends Node2D
 @onready var sora_enclosure: Node2D = get_node_or_null("WorldObjects/SoraEnclosure")
 @onready var chomolung_enclosure: Node2D = get_node_or_null("WorldObjects/ChomolungEnclosure")
 
+# --- Act III: the night visit to Chomolung's pen (between the rescue and the debate) ---
+## Area2D (with a CollisionShape2D) in front of Chomolung's pen. Walking into it plays the visit.
+@onready var pen_trigger: Area2D = get_node_or_null("WorldObjects/ChomolungPenTrigger")
+@export var pen_night_tint: Color = Color(0.42, 0.48, 0.74)
+var _pen_night: bool = false
+var _pen_scene_active: bool = false
+var _night_tint: CanvasModulate
+static var _night_intro_played: bool = false
+
 # --- Release finale (Act III) ---
 ## Marker2D just inside the north gate where the team gathers. Optional.
 @onready var release_gather: Node2D = get_node_or_null("WorldObjects/ReleaseGather")
@@ -110,6 +119,8 @@ func _ready() -> void:
 
 	if _is_release_time():
 		_stage_release()
+	elif _is_pen_night():
+		_start_pen_night() # last, so nothing above shows the sleeping crew again
 
 
 # --- Chomolung in the Sanctuary (rescued in the blizzard, until the release finale) ---
@@ -275,6 +286,10 @@ func _on_north_gate_entered(body: Node) -> void:
 	if is_transitioning or gate_reminder_cooldown or (dialogue_box and dialogue_box.is_active):
 		return
 	if body != player and body.name != "Player":
+		return
+
+	if _pen_night:
+		_night_turn_back("It's too dark for the trail. Check on Chomolung first.")
 		return
 
 	# Act III finale: the gate becomes the release instead of the way to the Foothills.
@@ -458,6 +473,9 @@ func _start_formatted_dialogue(conversation_id: String) -> void:
 func _on_door_entered(body: Node, target_scene: String) -> void:
 	if is_transitioning or (dialogue_box and dialogue_box.is_active):
 		return
+	if _pen_night and target_scene.ends_with("clinic_inside.tscn") and (body == player or body.name == "Player"):
+		_night_turn_back("Everyone's asleep. Check on Chomolung first.")
+		return
 	if body == player or body.name == "Player":
 		is_transitioning = true
 		await get_tree().create_timer(transition_delay).timeout
@@ -506,6 +524,10 @@ func _on_release_event(event_name: String) -> void:
 
 
 func _on_dialogue_finished() -> void:
+	if _pen_scene_active:
+		_pen_scene_active = false
+		_end_pen_night()
+		return
 	if _release_active:
 		_release_active = false
 		_finish_release()
@@ -712,4 +734,115 @@ func _finish_release() -> void:
 	if player and "is_frozen" in player:
 		player.is_frozen = false
 	if item_toast:
-		item_toast.show_item("All four snow leopards are free! (Epilogue coming soon)", 3, 3.5)
+		item_toast.show_item("All four snow leopards are free!", 3, 3.5)
+
+
+# --- Act III: night visit to Chomolung's pen (novella chapter 14) ---
+# After the blizzard rescue, Rory comes home after dark. The sanctuary is asleep and every
+# pen has a leopard in it. Walking up to Chomolung's pen plays the visit; then it's morning
+# and the crew is waiting in the Clinic for the debate.
+
+func _is_pen_night() -> bool:
+	return bool(GameState.chomolung_rescued) and not bool(GameState.chomolung_pen_visited) \
+		and not bool(GameState.act3_debate_done)
+
+
+func _start_pen_night() -> void:
+	_pen_night = true
+	_night_tint = CanvasModulate.new()
+	_night_tint.color = pen_night_tint
+	add_child(_night_tint)
+	# The crew is asleep: nobody in the courtyard tonight.
+	for npc in [pemba_npc, nima_npc, dorje_npc, maya_release]:
+		if npc:
+			npc.visible = false
+			if npc is CollisionObject2D:
+				(npc as CollisionObject2D).input_pickable = false
+	if pen_trigger:
+		pen_trigger.monitoring = true
+		if not pen_trigger.body_entered.is_connected(_on_pen_trigger_entered):
+			pen_trigger.body_entered.connect(_on_pen_trigger_entered)
+	else:
+		push_warning("Sanctuary: add an Area2D named WorldObjects/ChomolungPenTrigger in front of Chomolung's pen.")
+	if not _night_intro_played:
+		_night_intro_played = true
+		await get_tree().create_timer(0.7).timeout
+		if is_inside_tree() and dialogue_box and not dialogue_box.is_active:
+			dialogue_box.start_dialogue(DialogueLoader.get_conversation("act3_night_return"))
+
+
+func _night_turn_back(message: String) -> void:
+	if player:
+		if "has_tap_target" in player:
+			player.has_tap_target = false
+		if "is_moving_to_tap" in player:
+			player.is_moving_to_tap = false
+		player.global_position.y += 12.0
+		if "target_position" in player:
+			player.target_position = player.global_position
+	if item_toast:
+		item_toast.show_item(message, 3, 2.6)
+
+
+func _on_pen_trigger_entered(body: Node) -> void:
+	if not _pen_night or _pen_scene_active or is_transitioning:
+		return
+	if body != player and body.name != "Player":
+		return
+	if dialogue_box and dialogue_box.is_active:
+		return
+	_pen_scene_active = true
+	if player:
+		if "has_tap_target" in player:
+			player.has_tap_target = false
+		if "is_moving_to_tap" in player:
+			player.is_moving_to_tap = false
+		if "target_position" in player:
+			player.target_position = player.global_position
+		if "is_frozen" in player:
+			player.is_frozen = true
+	# Ease the camera over to Chomolung's pen while Rory looks in.
+	var cam: Camera2D = player.get_node_or_null("Camera2D") if player else null
+	if cam and chomolung_enclosure:
+		var look := (chomolung_enclosure.global_position - player.global_position) * 0.6
+		create_tween().tween_property(cam, "offset", look, 1.2).set_trans(Tween.TRANS_SINE)
+	await get_tree().create_timer(1.0).timeout
+	if is_inside_tree() and dialogue_box:
+		dialogue_box.start_dialogue(DialogueLoader.get_conversation("act3_pen_visit"))
+
+
+func _end_pen_night() -> void:
+	GameState.chomolung_pen_visited = true
+	_pen_night = false
+	var layer := CanvasLayer.new()
+	layer.layer = 25
+	add_child(layer)
+	var fade := ColorRect.new()
+	fade.color = Color(0.03, 0.05, 0.10, 0.0)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(fade)
+	var out := create_tween()
+	out.tween_property(fade, "color:a", 1.0, 1.2)
+	await out.finished
+
+	# Morning: lights up, camera back on Rory, the crew back where the story puts them.
+	if _night_tint:
+		_night_tint.queue_free()
+		_night_tint = null
+	var cam: Camera2D = player.get_node_or_null("Camera2D") if player else null
+	if cam:
+		cam.offset = Vector2.ZERO
+	apply_story_visibility(self)
+	_update_act2_npc_visibility()
+	await get_tree().create_timer(0.6).timeout
+
+	var back := create_tween()
+	back.tween_property(fade, "color:a", 0.0, 1.4)
+	await back.finished
+	layer.queue_free()
+	if player and "is_frozen" in player:
+		player.is_frozen = false
+	if item_toast:
+		item_toast.show_item("Morning. The crew is waiting in the Clinic.", 3, 3.0)
+	GameState.autosave()
