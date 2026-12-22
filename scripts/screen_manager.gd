@@ -31,8 +31,9 @@ const WIDE_SCENES := [
 	"res://scenes/act2_transition.tscn",
 	"res://scenes/jeep_drive.tscn",
 	"res://scenes/credits.tscn",
+	"res://scenes/title_screen.tscn", # centres the portrait art until title_bg_wide.png exists
 	# Still portrait until their art or layout is reworked:
-	# title_screen, name_entry_ui, prologue (portrait backgrounds), epilogue (slide framing).
+	# name_entry_ui, prologue (portrait backgrounds), epilogue (slide framing).
 ]
 
 ## The zoom every scene camera is set to in the editor.
@@ -40,6 +41,9 @@ const SCENE_ZOOM := 1.5
 ## Camera zoom on a landscape screen. Higher = closer.
 ## At 2.0, a 16:9 screen shows about 284 x 160 of the world and a 4:3 screen about 213 x 160.
 const LANDSCAPE_ZOOM := 2.0
+## Camera zoom on portrait screens (phones held upright). Change it here for the whole game.
+## 1.5 shows about 7 tiles across; 2.0 shows about 5.6, closer but cramped on a phone.
+const PORTRAIT_ZOOM := 1.5
 
 ## Widest each panel gets on a wide screen, in game pixels (the portrait screen is 180 wide).
 const DIALOGUE_MAX_WIDTH := 260.0
@@ -127,7 +131,8 @@ func _fit_cameras(scene: Node) -> void:
 		if not cam.has_meta("sm_base_zoom"):
 			cam.set_meta("sm_base_zoom", cam.zoom)
 		var base_zoom: Vector2 = cam.get_meta("sm_base_zoom")
-		cam.zoom = base_zoom * (LANDSCAPE_ZOOM / SCENE_ZOOM) if is_wide else base_zoom
+		var target: float = LANDSCAPE_ZOOM if is_wide else PORTRAIT_ZOOM
+		cam.zoom = base_zoom * (target / SCENE_ZOOM)
 		_fit_limits(cam, scene)
 
 

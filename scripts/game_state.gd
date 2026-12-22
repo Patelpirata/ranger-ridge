@@ -127,6 +127,7 @@ var act3_debate_done: bool = false
 var leopards_released: bool = false
 
 func _ready() -> void:
+	GameSettings.load_settings() # volumes and text speed from user://settings.cfg
 	reset_to_defaults()
 
 

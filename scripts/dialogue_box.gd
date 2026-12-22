@@ -74,8 +74,13 @@ func _show_line(index: int) -> void:
 
 	if text_tween:
 		text_tween.kill()
+	var per_letter: float = GameSettings.seconds_per_letter() # Settings > Text speed
+	if per_letter <= 0.0:
+		text_label.visible_ratio = 1.0
+		next_indicator.visible = true
+		return
 	text_tween = create_tween()
-	text_tween.tween_property(text_label, "visible_ratio", 1.0, full_text.length() * 0.05)
+	text_tween.tween_property(text_label, "visible_ratio", 1.0, full_text.length() * per_letter)
 	text_tween.finished.connect(func(): next_indicator.visible = true)
 
 func _unhandled_input(event: InputEvent) -> void:

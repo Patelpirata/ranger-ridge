@@ -213,7 +213,7 @@ scale = Vector2(0.08, 0.08)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="Camera2D" type="Camera2D" parent="WorldObjects/Player" unique_id=1533476828]
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 0
 limit_right = 480

@@ -65,6 +65,7 @@ func _ready() -> void:
 	if music:
 		_music_player = AudioStreamPlayer.new()
 		_music_player.stream = music
+		_music_player.bus = "Music" # follows Settings > Music
 		add_child(_music_player)
 		_music_player.play()
 	_run()

@@ -197,6 +197,7 @@ func _rory_look_around() -> void:
 
 func _trigger_horn_and_maya_entrance() -> void:
 	if horn_sfx and horn_sfx.stream:
+		horn_sfx.bus = "SFX" # follows Settings > Sounds
 		horn_sfx.play()
 	if horn_label:
 		horn_label.visible = true
