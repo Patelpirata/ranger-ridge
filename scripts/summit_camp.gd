@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 ## Act III: Frost Syndicate summit camp
 ##
 ## Tasks to clear the camp (any order, except cages need the keys):
@@ -95,10 +95,6 @@ func _process(delta: float) -> void:
  
  
 # --- Setup ---
- 
-func _flag(flag_name: String) -> bool:
-	return flag_name in GameState and bool(GameState.get(flag_name))
- 
  
 func _load_progress() -> void:
 	if "summit_camp_progress" in GameState and typeof(GameState.summit_camp_progress) == TYPE_DICTIONARY:
@@ -233,7 +229,7 @@ func _connect_signals() -> void:
 # --- Tasks ---
  
 func _on_ledger_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if _done("ledger") or not _is_left_click_in_range(event, ledger_crate):
+	if _done("ledger") or not _is_camp_prop_tapped(event, ledger_crate):
 		return
 	_consume_click()
 	if not _play_dialogue("act3_ledger_found"):
@@ -243,7 +239,7 @@ func _on_ledger_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> 
  
 func _on_radio_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	_debug_tap("RadioTable", radio_table, event, _done("radio"))
-	if _done("radio") or not _is_left_click_in_range(event, radio_table):
+	if _done("radio") or not _is_camp_prop_tapped(event, radio_table):
 		return
 	_consume_click()
 	if not _play_dialogue("act3_radio_log"):
@@ -252,7 +248,7 @@ func _on_radio_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> v
  
  
 func _on_generator_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if _done("generator") or not _is_left_click_in_range(event, generator):
+	if _done("generator") or not _is_camp_prop_tapped(event, generator):
 		return
 	_consume_click()
 	_mark("generator")
@@ -263,7 +259,7 @@ func _on_generator_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
  
 func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage: Area2D) -> void:
 	_debug_tap(cage.name, cage, event, _done(cage.name))
-	if _done(cage.name) or not _is_left_click_in_range(event, cage):
+	if _done(cage.name) or not _is_camp_prop_tapped(event, cage):
 		return
 	_consume_click()
 	if not GameState.has_item("cage_keys"):
@@ -279,7 +275,7 @@ func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage:
  
  
 func _on_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, snare: Area2D) -> void:
-	if _done(snare.name) or not _is_left_click_in_range(event, snare):
+	if _done(snare.name) or not _is_camp_prop_tapped(event, snare):
 		return
 	_consume_click()
 	_mark(snare.name)
@@ -289,7 +285,7 @@ func _on_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, snar
  
  
 func _on_banner_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if _done("banner") or not _is_left_click_in_range(event, banner):
+	if _done("banner") or not _is_camp_prop_tapped(event, banner):
 		return
 	_consume_click()
 	_mark("banner")
@@ -338,7 +334,7 @@ func _rattle(prop: Area2D) -> void:
  
  
 func _on_pemba_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if not _is_left_click_in_range(event, pemba_npc):
+	if not _is_camp_prop_tapped(event, pemba_npc):
 		return
 	_consume_click()
 	_face_toward_player(pemba_npc, pemba_sheet_row)
@@ -621,18 +617,6 @@ func _on_dialogue_finished() -> void:
  
 # --- Helpers (same as foothills.gd) ---
  
-func _set_facing(actor: Node, row: int, col: int) -> void:
-	if actor == null:
-		return
-	var spr: Sprite2D = actor as Sprite2D
-	if spr == null:
-		spr = actor.get_node_or_null("Sprite2D") as Sprite2D
-	if spr == null:
-		return
-	var frame := (row * 8) + col
-	spr.frame = frame if frame < spr.hframes * spr.vframes else col
- 
- 
 func _face_toward_player(actor: Node2D, row: int) -> void:
 	if actor == null or player == null:
 		return
@@ -650,7 +634,7 @@ func _toast(text: String, icon_frame: int) -> void:
 		item_toast.show_item(text, icon_frame, 2.4)
  
  
-func _is_left_click_in_range(event: InputEvent, target: Node2D) -> bool:
+func _is_camp_prop_tapped(event: InputEvent, target: Node2D) -> bool:
 	if dialogue_box and dialogue_box.is_active:
 		return false
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
@@ -676,24 +660,4 @@ func _debug_tap(label: String, target: Node2D, event: InputEvent, is_done: bool)
 		label, player.global_position.distance_to(_tap_point(target)), interact_distance,
 		is_done, GameState.has_item("cage_keys")])
  
- 
-func _set_player_frozen(frozen: bool) -> void:
-	if player and "is_frozen" in player:
-		player.is_frozen = frozen
- 
- 
-func _stop_player_walk() -> void:
-	if not player:
-		return
-	if "target_position" in player:
-		player.target_position = player.global_position
-	if "has_tap_target" in player:
-		player.has_tap_target = false
-	if "is_moving_to_tap" in player:
-		player.is_moving_to_tap = false
- 
- 
-func _consume_click() -> void:
-	get_viewport().set_input_as_handled()
-	_stop_player_walk()
  

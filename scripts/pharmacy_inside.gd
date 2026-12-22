@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 ## Dr. Tenzin's pharmacy (Act II): get the antitoxin, then head back out to the plaza.
 ## Attach to the PharmacyInside root node.
 
@@ -167,19 +167,3 @@ func _player_name() -> String:
 	if "player_name" in GameState and not str(GameState.player_name).strip_edges().is_empty():
 		return str(GameState.player_name).strip_edges()
 	return "Rory"
-
-
-func _stop_player_walk() -> void:
-	if player == null:
-		return
-	if "target_position" in player:
-		player.target_position = player.global_position
-	if "has_tap_target" in player:
-		player.has_tap_target = false
-	if "is_moving_to_tap" in player:
-		player.is_moving_to_tap = false
-
-
-func _set_player_frozen(frozen: bool) -> void:
-	if player and "is_frozen" in player:
-		player.is_frozen = frozen

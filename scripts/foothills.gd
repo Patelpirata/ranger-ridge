@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 
 @onready var ground_layer: TileMapLayer = get_node_or_null("GroundLayer")
 @onready var player: CharacterBody2D = get_node_or_null("WorldObjects/Player")
@@ -176,14 +176,6 @@ func _setup_camera_limits() -> void:
 	camera.limit_top = map_rect.position.y * tile_size
 	camera.limit_right = map_rect.end.x * tile_size
 	camera.limit_bottom = map_rect.end.y * tile_size
-
-
-func _is_left_click_in_range(event: InputEvent, target: Node2D, max_dist: float) -> bool:
-	if dialogue_box and dialogue_box.is_active:
-		return false
-	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
-		return false
-	return player != null and target != null and target.visible and player.global_position.distance_to(target.global_position) <= max_dist
 
 
 func _on_dorje_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -422,27 +414,6 @@ func _on_dialogue_finished() -> void:
 		rescue_return_pending = false
 		if item_toast:
 			item_toast.show_item("SnowDrop rescued! Head back to the Sanctuary.", 3, 2.8)
-
-
-func _set_player_frozen(frozen: bool) -> void:
-	if player and "is_frozen" in player:
-		player.is_frozen = frozen
-
-
-func _stop_player_walk() -> void:
-	if not player:
-		return
-	if "target_position" in player:
-		player.target_position = player.global_position
-	if "has_tap_target" in player:
-		player.has_tap_target = false
-	if "is_moving_to_tap" in player:
-		player.is_moving_to_tap = false
-
-
-func _consume_click() -> void:
-	get_viewport().set_input_as_handled()
-	_stop_player_walk()
 
 
 func _face_dorje_toward_player() -> void:

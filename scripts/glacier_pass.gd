@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 
 # Same drifting whiteout as the Ridge, with a second faster noise layer for wind-blown streaks.
 const WHITEOUT_SHADER_CODE := """
@@ -174,10 +174,6 @@ func _process(delta: float) -> void:
 
 
 # --- Setup ---
-
-func _flag(flag_name: String) -> bool:
-	return flag_name in GameState and bool(GameState.get(flag_name))
-
 
 func _sync_state_from_gamestate() -> void:
 	chomolung_rescued = _flag("chomolung_rescued")
@@ -906,44 +902,3 @@ func _on_dialogue_finished() -> void:
 
 
 # --- Helpers (same as foothills.gd) ---
-
-func _set_facing(actor: Node, row: int, col: int) -> void:
-	if actor == null:
-		return
-	var spr: Sprite2D = actor as Sprite2D
-	if spr == null:
-		spr = actor.get_node_or_null("Sprite2D") as Sprite2D
-	if spr == null:
-		return
-	# Works whether the actor uses the shared sheet (row * 8) or its own one-row sheet.
-	var frame := (row * 8) + col
-	spr.frame = frame if frame < spr.hframes * spr.vframes else col
-
-
-func _is_left_click_in_range(event: InputEvent, target: Node2D, max_dist: float) -> bool:
-	if dialogue_box and dialogue_box.is_active:
-		return false
-	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
-		return false
-	return player != null and target != null and target.visible and player.global_position.distance_to(target.global_position) <= max_dist
-
-
-func _set_player_frozen(frozen: bool) -> void:
-	if player and "is_frozen" in player:
-		player.is_frozen = frozen
-
-
-func _stop_player_walk() -> void:
-	if not player:
-		return
-	if "target_position" in player:
-		player.target_position = player.global_position
-	if "has_tap_target" in player:
-		player.has_tap_target = false
-	if "is_moving_to_tap" in player:
-		player.is_moving_to_tap = false
-
-
-func _consume_click() -> void:
-	get_viewport().set_input_as_handled()
-	_stop_player_walk()

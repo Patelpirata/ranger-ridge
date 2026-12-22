@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 const PLANTING_CUTSCENE := preload("res://scripts/ridge_planting_cutscene.gd")
  
 # Tilts a sprite back in perspective: the top edge gets narrower and closer to the bottom,
@@ -167,20 +167,6 @@ func _is_crew_in_clinic() -> bool:
 	var debrief_done := "act2_clinic_debrief_done" in GameState and bool(GameState.act2_clinic_debrief_done)
 	var kanchen_saved := "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
 	return act1_done and syndicate_seen and not debrief_done and not kanchen_saved
- 
-func _set_player_frozen(frozen: bool) -> void:
-	if player == null:
-		return
-	if "is_frozen" in player:
-		player.is_frozen = frozen
-	if frozen:
-		if "has_tap_target" in player:
-			player.has_tap_target = false
-		if "is_moving_to_tap" in player:
-			player.is_moving_to_tap = false
-		player.velocity = Vector2.ZERO
- 
- 
  
 func _resolve_night_transition_scene() -> String:
 	if ResourceLoader.exists(night_transition_scene):

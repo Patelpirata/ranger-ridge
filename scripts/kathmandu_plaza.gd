@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 ## Kathmandu Plaza (Act II): arrival, Dr. Tenzin's pharmacy door, the Jeep home, and the plaza NPCs.
 ## Attach to the KathmanduPlaza root node.
 
@@ -181,7 +181,7 @@ func _on_pharmacy_door_entered(body: Node) -> void:
 func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if not _is_tap_in_range(event, jeep, 56.0):
 		return
-	_consume_tap()
+	_consume_click()
 	if not GameState.has_item("sora_antidote"):
 		if item_toast:
 			item_toast.show_item("Get the serum from Dr. Tenzin first!", 3, 2.4)
@@ -195,7 +195,7 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 func _on_npc_input_event(_viewport: Node, event: InputEvent, _shape_idx: int, npc: Node2D, npc_name: String) -> void:
 	if not _is_tap_in_range(event, npc, interact_distance):
 		return
-	_consume_tap()
+	_consume_click()
 	var line: Array = NPC_LINES[npc_name]
 	_play_lines([{"speaker": line[0], "text": line[1]}])
 
@@ -223,24 +223,3 @@ func _is_tap_in_range(event: InputEvent, target: Node2D, max_dist: float) -> boo
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return false
 	return player != null and target != null and player.global_position.distance_to(target.global_position) <= max_dist
-
-
-func _consume_tap() -> void:
-	get_viewport().set_input_as_handled()
-	_stop_player_walk()
-
-
-func _stop_player_walk() -> void:
-	if player == null:
-		return
-	if "target_position" in player:
-		player.target_position = player.global_position
-	if "has_tap_target" in player:
-		player.has_tap_target = false
-	if "is_moving_to_tap" in player:
-		player.is_moving_to_tap = false
-
-
-func _set_player_frozen(frozen: bool) -> void:
-	if player and "is_frozen" in player:
-		player.is_frozen = frozen

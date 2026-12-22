@@ -1,4 +1,4 @@
-extends Node2D
+extends GameScene
 
 const WHITEOUT_SHADER_CODE := """
 shader_type canvas_item;
@@ -532,35 +532,6 @@ func _on_dialogue_finished() -> void:
 				sora.input_pickable = false
 			if item_toast:
 				item_toast.show_item("Got Tainted Bait Sample! Rush Sora to Dr. Maya!", 5, 3.0)
-
-
-func _is_left_click_in_range(event: InputEvent, target: Node2D, max_dist: float) -> bool:
-	if dialogue_box and dialogue_box.is_active:
-		return false
-	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
-		return false
-	return player != null and target != null and target.visible and player.global_position.distance_to(target.global_position) <= max_dist
-
-
-func _consume_click() -> void:
-	get_viewport().set_input_as_handled()
-	_stop_player_walk()
-
-
-func _stop_player_walk() -> void:
-	if not player:
-		return
-	if "target_position" in player:
-		player.target_position = player.global_position
-	if "has_tap_target" in player:
-		player.has_tap_target = false
-	if "is_moving_to_tap" in player:
-		player.is_moving_to_tap = false
-
-
-func _set_player_frozen(frozen: bool) -> void:
-	if player and "is_frozen" in player:
-		player.is_frozen = frozen
 
 
 func _on_south_exit_entered(body: Node) -> void:
