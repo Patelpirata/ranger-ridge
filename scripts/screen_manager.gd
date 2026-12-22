@@ -32,8 +32,9 @@ const WIDE_SCENES := [
 	"res://scenes/jeep_drive.tscn",
 	"res://scenes/credits.tscn",
 	"res://scenes/title_screen.tscn", # centres the portrait art until title_bg_wide.png exists
+	"res://scenes/prologue.tscn", # column centred, sky and snow extended to the sides
 	# Still portrait until their art or layout is reworked:
-	# name_entry_ui, prologue (portrait backgrounds), epilogue (slide framing).
+	# epilogue (slide framing).
 ]
 
 ## The zoom every scene camera is set to in the editor.

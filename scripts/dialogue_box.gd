@@ -2,6 +2,8 @@ extends CanvasLayer
 
 signal dialogue_finished
 signal event_triggered(event_name: String)
+## Fired as each line appears, so a scene can react (e.g. switch Rory's phone frame).
+signal line_shown(index: int, speaker: String)
 
 @onready var speaker_label: Label = $DialoguePanel/MarginContainer/VBoxContainer/SpeakerLabel
 @onready var text_label: Label = $DialoguePanel/MarginContainer/VBoxContainer/TextLabel
@@ -15,6 +17,17 @@ var text_tween: Tween
 @export var narration_slant: float = 0.2
 ## Optional tint for narration, as an extra cue. Leave white for no change.
 @export var narration_color: Color = Color.WHITE
+## Speaker portraits: a small picture on the box's top-left edge, for any speaker with a
+## file in assets/portraits/. On everywhere; untick it on a scene's DialogueBox to hide them there.
+@export var show_portraits: bool = true
+## Rory's look: "" = ranger kit, "home" = before the sanctuary (falls back to the ranger look).
+var portrait_variant: String = ""
+const PORTRAIT_DIR := "res://assets/portraits/"
+const PORTRAIT_SIZE := 42.0
+var _portrait_frame: PanelContainer
+var _portrait_rect: TextureRect
+var _speaker_indent: StyleBoxEmpty
+static var _portrait_cache: Dictionary = {}
 var _normal_font: Font
 var _italic_font: FontVariation
 var _normal_color: Color
@@ -28,6 +41,7 @@ func _ready() -> void:
 	bold.base_font = speaker_label.get_theme_font("font")
 	bold.variation_embolden = 0.6
 	speaker_label.add_theme_font_override("font", bold)
+	_build_portrait()
 
 func _setup_narration_font() -> void:
 	# Keep whatever font the label already uses, and make a slanted copy of it.
@@ -56,6 +70,7 @@ func _show_line(index: int) -> void:
 	var speaker: String = entry.get("speaker", "")
 	speaker_label.text = speaker
 	speaker_label.visible = speaker != ""
+	_update_portrait(speaker)
 	var is_narration := speaker == ""
 	text_label.add_theme_font_override("font", _italic_font if is_narration else _normal_font)
 	text_label.add_theme_color_override("font_color", narration_color if is_narration and narration_color != Color.WHITE else _normal_color)
@@ -71,6 +86,8 @@ func _show_line(index: int) -> void:
 	text_label.text = full_text
 	text_label.visible_ratio = 0.0
 	next_indicator.visible = false
+
+	line_shown.emit(index, speaker)
 
 	if text_tween:
 		text_tween.kill()
@@ -108,3 +125,85 @@ func _unhandled_input(event: InputEvent) -> void:
 		is_active = false
 		visible = false
 		dialogue_finished.emit()
+
+
+# --- Speaker portraits ---
+# A speaker's picture is found by name: "Mama (Phone):" -> assets/portraits/mama.png,
+# "Dr. Maya:" -> dr_maya.png (lower case, no dots, spaces become _, anything in brackets dropped).
+# Rory's lines use rory_girl / rory_boy (plus "_home" when portrait_variant is "home").
+# No picture for a speaker = no portrait, and the box looks exactly as before.
+
+func _build_portrait() -> void:
+	_portrait_frame = PanelContainer.new()
+	_portrait_frame.name = "PortraitFrame"
+	_portrait_frame.visible = false
+	_portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.12, 0.15, 0.24)
+	sb.border_color = Color(0.85, 0.88, 0.95)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.set_content_margin_all(2)
+	_portrait_frame.add_theme_stylebox_override("panel", sb)
+	_portrait_rect = TextureRect.new()
+	_portrait_rect.custom_minimum_size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
+	_portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_portrait_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait_frame.add_child(_portrait_rect)
+	add_child(_portrait_frame)
+	_speaker_indent = StyleBoxEmpty.new()
+	_speaker_indent.content_margin_left = PORTRAIT_SIZE + 10.0
+	var panel := get_node_or_null("DialoguePanel") as Control
+	if panel:
+		panel.item_rect_changed.connect(_place_portrait)
+
+
+func _update_portrait(speaker: String) -> void:
+	if _portrait_frame == null:
+		return
+	var tex: Texture2D = _portrait_for(speaker) if show_portraits else null
+	_portrait_rect.texture = tex
+	_portrait_frame.visible = tex != null
+	if tex:
+		speaker_label.add_theme_stylebox_override("normal", _speaker_indent)
+		_place_portrait.call_deferred()
+	else:
+		speaker_label.remove_theme_stylebox_override("normal")
+
+
+## Sits on the box's top-left edge, peeking above it, so it takes no width from the text.
+func _place_portrait() -> void:
+	var panel := get_node_or_null("DialoguePanel") as Control
+	if panel == null or _portrait_frame == null:
+		return
+	_portrait_frame.reset_size()
+	_portrait_frame.position = Vector2(panel.position.x + 6.0, panel.position.y - _portrait_frame.size.y + 14.0)
+
+
+func _portrait_for(speaker: String) -> Texture2D:
+	# "Dr. Maya (Radio):" -> "dr_maya", "Elder Dorje:" -> "elder_dorje"
+	var key := speaker.split("(")[0].replace(":", "").replace(".", "").strip_edges().to_lower().replace(" ", "_")
+	if key.is_empty():
+		return null
+	var names: Array[String] = []
+	if _is_player_key(key):
+		var base := "rory_girl" if int(GameState.get("rory_row")) == 1 else "rory_boy"
+		if portrait_variant != "":
+			names.append(base + "_" + portrait_variant)
+		names.append(base)
+	else:
+		names.append(key)
+	for n in names:
+		var path := PORTRAIT_DIR + n + ".png"
+		if not _portrait_cache.has(path):
+			_portrait_cache[path] = load(path) if ResourceLoader.exists(path) else null
+		if _portrait_cache[path] != null:
+			return _portrait_cache[path]
+	return null
+
+
+func _is_player_key(key: String) -> bool:
+	var player := str(GameState.get("player_name")).strip_edges().to_lower().replace(" ", "_")
+	return key == "rory" or (not player.is_empty() and key == player)

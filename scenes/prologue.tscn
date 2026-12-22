@@ -16,6 +16,8 @@
 script = ExtResource("1_1wrf5")
 maya_start_pos = Vector2(137, 161)
 maya_end_pos = Vector2(104, 175)
+zoom_portrait = 1.5
+zoom_wide = 2.0
 
 [node name="SkyBackground" type="ColorRect" parent="." unique_id=374646334]
 offset_right = 180.0

@@ -414,7 +414,7 @@ func _on_dialogue_finished() -> void:
 	if rescue_return_pending:
 		rescue_return_pending = false
 		if item_toast:
-			item_toast.show_item("SnowDrop rescued! Head back to the Sanctuary.", 3, 2.8)
+			item_toast.show_item("Snowdrop rescued! Head back to the Sanctuary.", 3, 2.8)
 
 
 func _face_dorje_toward_player() -> void:
