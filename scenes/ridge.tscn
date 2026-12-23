@@ -232,7 +232,7 @@ sources/0 = SubResource("TileSetAtlasSource_6hxsq")
 sources/1 = SubResource("TileSetAtlasSource_tkm47")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
-size = Vector2(45, 5)
+size = Vector2(45, 7.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1asa"]
 size = Vector2(11, 12)
@@ -277,6 +277,7 @@ y_sort_enabled = true
 position = Vector2(348, 426)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/SouthFoothillsExit" unique_id=1310566396]
+position = Vector2(0, -1.25)
 shape = SubResource("RectangleShape2D_b8l2g")
 
 [node name="KanchenLeopard" type="Area2D" parent="WorldObjects" unique_id=1771381190]
@@ -327,7 +328,7 @@ position = Vector2(185, 220)
 shape = SubResource("CapsuleShape2D_g3ypq")
 
 [node name="Player" parent="WorldObjects" unique_id=1813383528 instance=ExtResource("1_doitp")]
-position = Vector2(347, 413)
+position = Vector2(347, 411)
 
 [node name="Camera2D" type="Camera2D" parent="WorldObjects/Player" unique_id=1175159692]
 zoom = Vector2(1.5, 1.5)

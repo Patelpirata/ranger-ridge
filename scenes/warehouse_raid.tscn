@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://cibndprgepv1t"]
+
+[ext_resource type="Texture2D" uid="uid://kti62u8yexw3" path="res://assets/tiles/warehouse_backdrop.png" id="1_biwjb"]
+[ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="1_df8eu"]
+[ext_resource type="Script" uid="uid://2oh1ydyajr1a" path="res://scripts/warehouse_raid.gd" id="1_gvbv7"]
+[ext_resource type="Texture2D" uid="uid://duhydfwqv8ipi" path="res://assets/tiles/warehouse_props.png" id="2_6v0hp"]
+[ext_resource type="Texture2D" uid="uid://v0tg56s165ml" path="res://assets/tiles/warehouse_radio.png" id="2_836pp"]
+[ext_resource type="PackedScene" uid="uid://dscgh46t7rs7s" path="res://scenes/item_toast.tscn" id="2_ulwcw"]
+[ext_resource type="Texture2D" uid="uid://c5x60ylq0miji" path="res://assets/sprites/inspector_shrestha.png" id="4_2n6cu"]
+[ext_resource type="Texture2D" uid="uid://og4ec5h60l1i" path="res://assets/sprites/captain_gurung.png" id="5_gvbv7"]
+[ext_resource type="Texture2D" uid="uid://j2vvfewr8m7x" path="res://assets/sprites/officer.png" id="6_m037v"]
+[ext_resource type="Texture2D" uid="uid://dai2jyqfmaoji" path="res://assets/sprites/vex_cuffed.png" id="7_se5e1"]
+[ext_resource type="Texture2D" uid="uid://dij3onuevg1w3" path="res://assets/sprites/lina_cuffed.png" id="8_hphe5"]
+
+[node name="WarehouseRaid" type="Node2D" unique_id=526891391]
+script = ExtResource("1_gvbv7")
+show_captain = true
+
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=442863904]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_biwjb")
+
+[node name="Props" type="Node2D" parent="." unique_id=257149497]
+y_sort_enabled = true
+
+[node name="Radio" type="Sprite2D" parent="Props" unique_id=1461466612]
+position = Vector2(-25, 39.000004)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_836pp")
+hframes = 4
+vframes = 2
+frame = 4
+
+[node name="Ledger" type="Sprite2D" parent="Props" unique_id=88992472]
+position = Vector2(0.99999994, 41.999996)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_6v0hp")
+hframes = 4
+vframes = 2
+frame = 5
+
+[node name="Characters" type="Node2D" parent="." unique_id=395303237]
+y_sort_enabled = true
+scale = Vector2(0.3, 0.3)
+
+[node name="InspectorShrestha" type="Sprite2D" parent="Characters" unique_id=592294418]
+texture = ExtResource("4_2n6cu")
+hframes = 8
+frame = 2
+
+[node name="CaptainGurung" type="Sprite2D" parent="Characters" unique_id=2042526390]
+texture = ExtResource("5_gvbv7")
+hframes = 8
+frame = 2
+
+[node name="Officer1" type="Sprite2D" parent="Characters" unique_id=997515637]
+texture = ExtResource("6_m037v")
+hframes = 8
+frame = 2
+
+[node name="Officer2" type="Sprite2D" parent="Characters" unique_id=575979785]
+texture = ExtResource("6_m037v")
+hframes = 8
+frame = 2
+
+[node name="Vex" type="Sprite2D" parent="Characters" unique_id=40795040]
+texture = ExtResource("7_se5e1")
+hframes = 4
+
+[node name="Lina" type="Sprite2D" parent="Characters" unique_id=205854745]
+texture = ExtResource("8_hphe5")
+hframes = 4
+
+[node name="Markers" type="Node2D" parent="." unique_id=525511140]
+position = Vector2(-1, 32)
+
+[node name="EnterBottom" type="Marker2D" parent="Markers" unique_id=1639675922]
+position = Vector2(0, 200)
+
+[node name="EnterDoor" type="Marker2D" parent="Markers" unique_id=2019824103]
+position = Vector2(-219, 40)
+
+[node name="Desk" type="Marker2D" parent="Markers" unique_id=1952144779]
+position = Vector2(0, 70)
+
+[node name="Barrels" type="Marker2D" parent="Markers" unique_id=1994551707]
+position = Vector2(77, 75)
+
+[node name="Centre" type="Marker2D" parent="Markers" unique_id=1473821623]
+position = Vector2(0, 97)
+
+[node name="InspectorStop" type="Marker2D" parent="Markers" unique_id=419398582]
+position = Vector2(-21, 104)
+
+[node name="Officer1Stop" type="Marker2D" parent="Markers" unique_id=945651047]
+position = Vector2(-76, 129)
+
+[node name="Officer2Stop" type="Marker2D" parent="Markers" unique_id=522399189]
+position = Vector2(57, 118)
+
+[node name="CaptainStop" type="Marker2D" parent="Markers" unique_id=1505324577]
+position = Vector2(28, 109)
+
+[node name="Pharmacy" type="Node2D" parent="." unique_id=1199876529]
+
+[node name="Fax" type="Sprite2D" parent="Pharmacy" unique_id=557252502]
+position = Vector2(120, 68)
+scale = Vector2(0.015, 0.015)
+texture = ExtResource("2_6v0hp")
+hframes = 4
+vframes = 2
+frame = 6
+
+[node name="InspectorShrestha" type="Sprite2D" parent="Pharmacy" unique_id=1303117721]
+position = Vector2(100, 85)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_2n6cu")
+hframes = 8
+frame = 6
+
+[node name="CameraSpot" type="Marker2D" parent="Pharmacy" unique_id=39526221]
+position = Vector2(90, 100)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1857724276]
+metadata/sm_ignore = true
+
+[node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("1_df8eu")]
+
+[node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("2_ulwcw")]
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=1492920040]
+layer = 20
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Fade" unique_id=426996598]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

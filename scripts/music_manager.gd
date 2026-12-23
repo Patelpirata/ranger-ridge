@@ -5,8 +5,10 @@ extends Node
 ##   chose its own music in _ready() with MusicManager.play(...).
 ## - Plays stingers on top of the music and ducks the music while they play.
 ## Tracks can be named short ("sanctuary") or by full path ("res://audio/music/sanctuary.ogg").
+## Short names are looked up in audio/music/ first, then audio/sfx/ (stingers and sound effects).
 
 const MUSIC_DIR := "res://audio/music/"
+const SFX_DIR := "res://audio/sfx/"
 const MUSIC_BUS := "Music"       # falls back to Master if the bus doesn't exist
 const STINGER_BUS := "SFX"       # falls back to Master if the bus doesn't exist
 const DEFAULT_FADE := 1.0        # seconds
@@ -28,6 +30,7 @@ const SCENE_TRACKS := {
 	"res://scenes/act_transistion_night.tscn": "night",
 	"res://scenes/act2_transition.tscn": "night",
 	"res://scenes/ridge.tscn": "ridge",
+	"res://scenes/warehouse_raid.tscn": "syndicate",
 	"res://scenes/jeep_drive.tscn": "urgent",
 	"res://scenes/kathmandu_plaza.tscn": "kathmandu",
 	"res://scenes/pharmacy_inside.tscn": "kathmandu",
@@ -160,7 +163,10 @@ func _apply_scene_track(node: Node) -> void:
 func _path(track: String) -> String:
 	if track.begins_with("res://"):
 		return track
-	return MUSIC_DIR + (track if track.ends_with(".ogg") else track + ".ogg")
+	var file := track if track.ends_with(".ogg") else track + ".ogg"
+	if not ResourceLoader.exists(MUSIC_DIR + file) and ResourceLoader.exists(SFX_DIR + file):
+		return SFX_DIR + file
+	return MUSIC_DIR + file
 
 
 func _load(track: String) -> AudioStream:

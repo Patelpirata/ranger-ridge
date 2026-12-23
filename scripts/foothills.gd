@@ -200,7 +200,7 @@ func _on_trail_camera_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 	if "foothills_camera_checked" in GameState:
 		GameState.foothills_camera_checked = true
 	if item_toast:
-		item_toast.show_item("Trail Camera Offline — Wires Cut!", 4, 2.2)
+		item_toast.show_item("Trail Camera Offline — Wires Cut!", 6, 2.2)
 	_play_dialogue("foothills_camera_checked")
 
 
@@ -283,6 +283,7 @@ func _start_act2_syndicate_cutscene() -> void:
 
 	act2_cutscene_playing = true
 	_stop_player_walk()
+	_frame_ambush(true)
 	if act2_ambush_trigger:
 		act2_ambush_trigger.set_deferred("monitoring", false)
 	_play_dialogue("act2_foothills_syndicate")
@@ -409,6 +410,7 @@ func _on_dialogue_finished() -> void:
 	_set_player_frozen(false)
 	if act2_cutscene_playing:
 		act2_cutscene_playing = false
+		_frame_ambush(false)
 		return
 
 	if rescue_return_pending:
@@ -445,3 +447,16 @@ func _return_to_sanctuary() -> void:
 	if "next_facing_offset" in GameState:
 		GameState.next_facing_offset = 0 # Face Down away from the North Gate
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
+
+
+
+## Wide screens show less height, so Vex and Lina can sit above the top edge during the
+## ambush. Ease the camera up between Rory and the scouts, then back after the scene.
+func _frame_ambush(on: bool) -> void:
+	if camera == null or player == null:
+		return
+	var target := Vector2.ZERO
+	if on and vex_npc and lina_npc:
+		var scouts := (vex_npc.global_position + lina_npc.global_position) * 0.5
+		target = (scouts - player.global_position) * 0.6
+	create_tween().tween_property(camera, "offset", target, 0.8).set_trans(Tween.TRANS_SINE)

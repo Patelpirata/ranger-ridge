@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyyhjyrib5rso"
-path="res://.godot/imported/papa.png-9f7870636edb5538395e9c1a1370f95c.ctex"
+path.s3tc="res://.godot/imported/papa.png-9f7870636edb5538395e9c1a1370f95c.s3tc.ctex"
+path.etc2="res://.godot/imported/papa.png-9f7870636edb5538395e9c1a1370f95c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/portraits/papa.png"
-dest_files=["res://.godot/imported/papa.png-9f7870636edb5538395e9c1a1370f95c.ctex"]
+dest_files=["res://.godot/imported/papa.png-9f7870636edb5538395e9c1a1370f95c.s3tc.ctex", "res://.godot/imported/papa.png-9f7870636edb5538395e9c1a1370f95c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn3rgwai7hmjy"
-path="res://.godot/imported/dr_maya.png-a0db3b9da30cafb7954c6c0b7e1b9564.ctex"
+path.s3tc="res://.godot/imported/dr_maya.png-a0db3b9da30cafb7954c6c0b7e1b9564.s3tc.ctex"
+path.etc2="res://.godot/imported/dr_maya.png-a0db3b9da30cafb7954c6c0b7e1b9564.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/portraits/dr_maya.png"
-dest_files=["res://.godot/imported/dr_maya.png-a0db3b9da30cafb7954c6c0b7e1b9564.ctex"]
+dest_files=["res://.godot/imported/dr_maya.png-a0db3b9da30cafb7954c6c0b7e1b9564.s3tc.ctex", "res://.godot/imported/dr_maya.png-a0db3b9da30cafb7954c6c0b7e1b9564.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

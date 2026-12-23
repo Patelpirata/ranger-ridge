@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nweswifojml6"
-path="res://.godot/imported/mama.png-a00711abd47510b1680172d7016978ac.ctex"
+path.s3tc="res://.godot/imported/mama.png-a00711abd47510b1680172d7016978ac.s3tc.ctex"
+path.etc2="res://.godot/imported/mama.png-a00711abd47510b1680172d7016978ac.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/portraits/mama.png"
-dest_files=["res://.godot/imported/mama.png-a00711abd47510b1680172d7016978ac.ctex"]
+dest_files=["res://.godot/imported/mama.png-a00711abd47510b1680172d7016978ac.s3tc.ctex", "res://.godot/imported/mama.png-a00711abd47510b1680172d7016978ac.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

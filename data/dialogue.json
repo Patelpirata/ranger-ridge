@@ -1376,8 +1376,13 @@
 			"text": "Names. Routes. Payments. Every trail they use and every person who pays them. Maya, you brilliant woman."
 		},
 		{
+			"speaker": "",
+			"event": "phone_ring",
+			"text": "Ring... ring... ring..."
+		},
+		{
 			"speaker": "Dr. Tenzin (Phone):",
-			"text": "Maya? I have it all. I know the officers at the Wildlife Bureau. I'm driving it over to them myself. Right now."
+			"text": "Maya? I have it all. And Inspector Shrestha from the Wildlife Bureau is standing right here, reading every page."
 		},
 		{
 			"speaker": "Inspector Shrestha:",

@@ -101,7 +101,7 @@ func _check_monitor() -> void:
 	var kanchen_saved: bool = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
 	if not has_goggles or kanchen_saved:
 		if item_toast:
-			item_toast.show_item("The monitor feed is quiet.", 4, 2.2)
+			item_toast.show_item("The monitor feed is quiet.", 6, 2.2)
 		return
 
 	if dialogue_box:

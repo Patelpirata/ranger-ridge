@@ -259,6 +259,7 @@ func _open_menu(menu: MenuOverlay) -> void:
 ## whole window to dim all of it.
 func _fit_menu() -> void:
 	if is_instance_valid(_menu):
+		_menu.set_anchors_preset(Control.PRESET_TOP_LEFT) # fixed size, so Godot doesn't resize it
 		_menu.position = Vector2.ZERO
 		_menu.size = get_viewport_rect().size
 

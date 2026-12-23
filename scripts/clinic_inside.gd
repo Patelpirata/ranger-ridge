@@ -52,6 +52,8 @@ var cutscene: CanvasLayer = null
 var _sora_breath_tween: Tween
 var _sora_tilt: ShaderMaterial
  
+const WAREHOUSE_SCENE := "res://scenes/warehouse_raid.tscn"
+
 func _ready() -> void:
 	
 	if exit_door == null:
@@ -205,6 +207,11 @@ func _on_exit_door_body_entered(body: Node) -> void:
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
 		get_tree().call_deferred("change_scene_to_file", _resolve_night_transition_scene())
+	elif debated and not released and not GameState.syndicate_arrested \
+			and ResourceLoader.exists(WAREHOUSE_SCENE):
+		# K14: that night in Kathmandu, the ledger leads to the warehouse raid.
+		# The raid then plays the last night before the release (K7).
+		get_tree().call_deferred("change_scene_to_file", WAREHOUSE_SCENE)
 	elif debated and not released and not GameState.release_night_shown:
 		# K7: one last night before the release; the crew meets at the north gate at sunrise.
 		GameState.release_night_shown = true

@@ -174,6 +174,8 @@ func _on_event(event_name: String) -> void:
 			# Same speed on any screen width: 240 px in 3.5 s on a phone.
 			var fly_to := 180.0 + _shift + 30.0
 			create_tween().tween_property(plane_sprite, "position:x", fly_to, 3.5 * (fly_to - plane_sprite.position.x) / 240.0)
+			# The flyby sound, with the music dipped while it plays (audio/sfx/plane_flyby.ogg).
+			MusicManager.play_stinger("plane_flyby", -8.0)
 		"drive_jeep":
 			_use_zoom = true
 			_fit_wide()
@@ -243,7 +245,15 @@ func _rory_look_around() -> void:
 	rory_is_looking_around = false
 
 
+const HORN_SOUND := "res://audio/sfx/jeep_horn.ogg"
+
 func _trigger_horn_and_maya_entrance() -> void:
+	# The scene needs no HornSFX node: one is made here if the sound file exists.
+	if horn_sfx == null and ResourceLoader.exists(HORN_SOUND):
+		horn_sfx = AudioStreamPlayer.new()
+		horn_sfx.name = "HornSFX"
+		horn_sfx.stream = load(HORN_SOUND)
+		add_child(horn_sfx)
 	if horn_sfx and horn_sfx.stream:
 		horn_sfx.bus = "SFX" # follows Settings > Sounds
 		horn_sfx.play()

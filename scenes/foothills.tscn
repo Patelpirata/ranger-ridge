@@ -226,10 +226,7 @@ shape = SubResource("RectangleShape2D_1qaca")
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("5_5bm32")]
 layer = 1
-visible = false
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("6_6n7nh")]
-visible = false
 
 [node name="FieldLogbookUI" parent="." unique_id=1953074778 instance=ExtResource("7_3fjp2")]
-visible = false
