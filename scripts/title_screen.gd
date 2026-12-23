@@ -28,24 +28,8 @@ const WIDE_SHEET_PATH := "res://assets/tiles/title_bg_wide.png"
 @onready var load_game_button: Button = find_child("LoadGameButton", true, false) as Button
 @onready var settings_button: Button = find_child("SettingsButton", true, false) as Button
 
-# Settings overlay, built in code (the old SettingsPanel in the scene is removed at start).
-var settings_panel: Control        # full-screen overlay: dimmed backdrop + the panel
-var _settings_box: PanelContainer
-var confirm_label: Label            # one line under the slots: "Slot 2 erased." etc.
-var _slot_buttons: Array[Button] = []
-var _slot_clear_buttons: Array[Button] = []
-var _armed_clear_slot: int = 0      # slot whose X was tapped once (0 = none)
-var _new_game_armed: bool = false
-var close_settings_button: Button
-var _music_value: Label
-var _sounds_value: Label
-var _speed_label: Label
-
-const UI_INK := Color(1.0, 0.96, 0.86)      # cream, like the title lettering
-const UI_DIM := Color(0.72, 0.8, 0.92)
-const UI_BG := Color(0.07, 0.1, 0.19, 0.97) # deep navy
-const UI_EDGE := Color(0.72, 0.86, 1.0)     # icy blue
-const UI_RED := Color(0.75, 0.22, 0.2)
+# Menus (MenuOverlay pop-ups): only one is open at a time.
+var _menu: MenuOverlay
 
 var _bg_atlas: AtlasTexture
 var _bg_frame: int = 0
@@ -72,15 +56,9 @@ func _ready() -> void:
 	if old_panel:
 		old_panel.queue_free()
 	GameSettings.load_settings()
-	_build_settings()
 	_setup_animated_background()
 	_apply_layout()
 	get_viewport().size_changed.connect(_apply_layout)
-
-	if settings_panel:
-		settings_panel.visible = false
-	if confirm_label:
-		confirm_label.text = ""
 
 	_style_compact_button(new_game_button, "New Game")
 	_style_compact_button(load_game_button, "Load Game")
@@ -184,10 +162,7 @@ func _apply_layout() -> void:
 	var menu := find_child("MenuContainer", true, false) as Control
 	if menu:
 		menu.position.x = _menu_base_x + shift
-	if settings_panel:
-		settings_panel.position = Vector2.ZERO
-		settings_panel.size = vp
-		_center_settings_box()
+	_fit_menu()
 
 
 func _set_rect(c: Control, pos: Vector2, sz: Vector2) -> void:
@@ -263,294 +238,50 @@ func _style_compact_button(btn: Button, label_text: String) -> void:
 func _refresh_load_button() -> void:
 	if load_game_button == null:
 		return
-	var has_save: bool = GameState.has_save()
-	load_game_button.disabled = not has_save
-	load_game_button.text = "Load Game" if has_save else "No Save"
-	if new_game_button:
-		_new_game_armed = false
-		new_game_button.text = "New Game"
+	var any_save := false
+	for slot in range(1, GameState.SLOT_COUNT + 1):
+		any_save = any_save or GameState.has_save(slot)
+	load_game_button.disabled = not any_save
+	load_game_button.text = "Load Game" if any_save else "No Save"
+
+
+## New Game and Load Game open the slot menu; Settings opens the settings menu.
+func _open_menu(menu: MenuOverlay) -> void:
+	if is_instance_valid(_menu):
+		_menu.queue_free()
+	_menu = menu
+	menu.closed.connect(_refresh_load_button)
+	add_child(menu)
+	_fit_menu()
+
+
+## The title screen's root can be narrower than a wide screen, so the menu is sized to the
+## whole window to dim all of it.
+func _fit_menu() -> void:
+	if is_instance_valid(_menu):
+		_menu.position = Vector2.ZERO
+		_menu.size = get_viewport_rect().size
 
 
 func _on_new_game_pressed() -> void:
-	# The chosen slot already holds a game: ask once before it gets overwritten.
-	if GameState.has_save() and not _new_game_armed:
-		_new_game_armed = true
-		new_game_button.text = "Overwrite slot %d?" % GameState.current_slot
-		get_tree().create_timer(3.0).timeout.connect(func():
-			if _new_game_armed and is_instance_valid(new_game_button):
-				_new_game_armed = false
-				new_game_button.text = "New Game")
-		return
-	_new_game_armed = false
-	if GameState.has_method("reset_to_defaults"):
-		GameState.reset_to_defaults()
-	get_tree().change_scene_to_file(PROLOGUE_SCENE)
+	var menu := SlotMenu.new(SlotMenu.Mode.NEW)
+	menu.slot_chosen.connect(func(slot: int):
+		GameState.set_current_slot(slot)
+		if GameState.has_method("reset_to_defaults"):
+			GameState.reset_to_defaults()
+		get_tree().change_scene_to_file(PROLOGUE_SCENE))
+	_open_menu(menu)
 
 
 func _on_load_game_pressed() -> void:
-	if GameState.has_method("load_game"):
-		var ok: bool = GameState.load_game()
-		if not ok and load_game_button:
-			load_game_button.text = "No Save"
-			load_game_button.disabled = true
+	var menu := SlotMenu.new(SlotMenu.Mode.LOAD)
+	menu.slot_chosen.connect(func(slot: int):
+		GameState.set_current_slot(slot)
+		if not GameState.load_game():
+			menu.set_message("Couldn't load slot %d." % slot)
+			menu.refresh())
+	_open_menu(menu)
 
 
 func _on_settings_pressed() -> void:
-	_armed_clear_slot = 0
-	confirm_label.text = ""
-	_refresh_settings()
-	settings_panel.visible = true
-	_center_settings_box()
-
-
-func _on_close_settings_pressed() -> void:
-	GameSettings.save_settings()
-	settings_panel.visible = false
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	# Esc on a computer, Back on Android
-	if settings_panel and settings_panel.visible and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_on_close_settings_pressed()
-
-
-# --- Save slots ---
-
-func _on_slot_pressed(slot: int) -> void:
-	GameState.set_current_slot(slot)
-	_armed_clear_slot = 0
-	confirm_label.text = "Playing in slot %d." % slot
-	_refresh_slots()
-	_refresh_load_button()
-
-
-## X erases a slot: the first tap asks, a second tap within 3 seconds erases.
-func _on_slot_clear_pressed(slot: int) -> void:
-	if not GameState.has_save(slot):
-		confirm_label.text = "Slot %d is already empty." % slot
-		return
-	if _armed_clear_slot != slot:
-		_armed_clear_slot = slot
-		confirm_label.text = "Tap X again to erase slot %d." % slot
-		_refresh_slots()
-		get_tree().create_timer(3.0).timeout.connect(func():
-			if _armed_clear_slot == slot and is_instance_valid(confirm_label):
-				_armed_clear_slot = 0
-				confirm_label.text = ""
-				_refresh_slots())
-		return
-	_armed_clear_slot = 0
-	var ok: bool = GameState.clear_save(slot)
-	confirm_label.text = ("Slot %d erased." % slot) if ok else "Could not erase that slot."
-	_refresh_slots()
-	_refresh_load_button()
-
-
-func _join_parts(parts: Array) -> String:
-	var kept := PackedStringArray()
-	for p in parts:
-		if str(p) != "":
-			kept.append(str(p))
-	return " · ".join(kept)
-
-
-func _refresh_slots() -> void:
-	for i in _slot_buttons.size():
-		var slot := i + 1
-		var info: Dictionary = GameState.slot_info(slot)
-		var text := "%d   Empty" % slot
-		if not bool(info.get("empty", true)):
-			var line1 := _join_parts([str(info.name), str(info.place)])
-			var line2 := _join_parts([str(info.chapter), str(info.when)])
-			text = "%d   %s\n     %s" % [slot, line1, line2]
-		var btn := _slot_buttons[i]
-		btn.text = text
-		var chosen := slot == GameState.current_slot
-		var base := Color(0.2, 0.3, 0.48) if chosen else Color(0.12, 0.16, 0.27)
-		var edge := UI_INK if chosen else Color(0.3, 0.38, 0.55)
-		btn.add_theme_stylebox_override("normal", _box_style(base, edge, 1, 3, 3))
-		btn.add_theme_stylebox_override("hover", _box_style(base.lightened(0.1), edge, 1, 3, 3))
-		btn.add_theme_stylebox_override("pressed", _box_style(base.darkened(0.15), edge, 1, 3, 3))
-		var clear_btn := _slot_clear_buttons[i]
-		clear_btn.disabled = bool(info.get("empty", true))
-		var red := UI_RED.lightened(0.2) if _armed_clear_slot == slot else UI_RED
-		clear_btn.add_theme_stylebox_override("normal", _box_style(red, red.lightened(0.35), 1, 3, 3))
-
-
-# --- Settings panel ---
-
-func _build_settings() -> void:
-	settings_panel = Control.new()
-	settings_panel.name = "SettingsOverlay"
-	settings_panel.visible = false
-	settings_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(settings_panel)
-
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.03, 0.08, 0.6)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	settings_panel.add_child(dim)
-
-	_settings_box = PanelContainer.new()
-	_settings_box.custom_minimum_size = Vector2(150, 0)
-	_settings_box.add_theme_stylebox_override("panel", _box_style(UI_BG, UI_EDGE, 2, 6, 8))
-	settings_panel.add_child(_settings_box)
-
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 5)
-	_settings_box.add_child(col)
-
-	var title := _label("Settings", 12, UI_INK)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(title)
-	col.add_child(_rule())
-
-	_music_value = _slider_row(col, "Music", GameSettings.music, func(v: float):
-		GameSettings.music = v
-		GameSettings.apply_audio()
-		_music_value.text = "%d%%" % roundi(v * 100.0))
-	_sounds_value = _slider_row(col, "Sounds", GameSettings.sounds, func(v: float):
-		GameSettings.sounds = v
-		GameSettings.apply_audio()
-		_sounds_value.text = "%d%%" % roundi(v * 100.0))
-
-	col.add_child(_label("Text speed", 8, UI_DIM))
-	var speed_row := HBoxContainer.new()
-	speed_row.add_theme_constant_override("separation", 4)
-	col.add_child(speed_row)
-	var slower := _button("<", Color(0.16, 0.22, 0.36))
-	slower.custom_minimum_size = Vector2(22, 18)
-	slower.pressed.connect(func(): _step_text_speed(-1))
-	speed_row.add_child(slower)
-	_speed_label = _label("", 9, UI_INK)
-	_speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_speed_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	speed_row.add_child(_speed_label)
-	var faster := _button(">", Color(0.16, 0.22, 0.36))
-	faster.custom_minimum_size = Vector2(22, 18)
-	faster.pressed.connect(func(): _step_text_speed(1))
-	speed_row.add_child(faster)
-
-	col.add_child(_rule())
-
-	col.add_child(_label("Save slot", 8, UI_DIM))
-	_slot_buttons.clear()
-	_slot_clear_buttons.clear()
-	for slot in range(1, GameState.SLOT_COUNT + 1):
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 3)
-		col.add_child(row)
-		var slot_btn := _button("", Color(0.12, 0.16, 0.27))
-		slot_btn.custom_minimum_size = Vector2(0, 24)
-		slot_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slot_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		slot_btn.add_theme_font_size_override("font_size", 7)
-		slot_btn.pressed.connect(_on_slot_pressed.bind(slot))
-		row.add_child(slot_btn)
-		_slot_buttons.append(slot_btn)
-		var clear_btn := _button("X", UI_RED)
-		clear_btn.custom_minimum_size = Vector2(18, 24)
-		clear_btn.pressed.connect(_on_slot_clear_pressed.bind(slot))
-		row.add_child(clear_btn)
-		_slot_clear_buttons.append(clear_btn)
-
-	confirm_label = _label("", 8, UI_DIM)
-	confirm_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	confirm_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	confirm_label.custom_minimum_size = Vector2(134, 10)
-	col.add_child(confirm_label)
-
-	close_settings_button = _button("Back", Color(0.2, 0.3, 0.48))
-	close_settings_button.pressed.connect(_on_close_settings_pressed)
-	col.add_child(close_settings_button)
-
-	_refresh_settings()
-
-
-func _center_settings_box() -> void:
-	if _settings_box == null or settings_panel == null:
-		return
-	_settings_box.reset_size()
-	var vp: Vector2 = get_viewport_rect().size
-	_settings_box.position = ((vp - _settings_box.size) * 0.5).floor()
-
-
-func _refresh_settings() -> void:
-	_refresh_slots()
-	_music_value.text = "%d%%" % roundi(GameSettings.music * 100.0)
-	_sounds_value.text = "%d%%" % roundi(GameSettings.sounds * 100.0)
-	_speed_label.text = GameSettings.text_speed_name()
-
-
-func _step_text_speed(dir: int) -> void:
-	GameSettings.text_speed = clampi(GameSettings.text_speed + dir, 0, GameSettings.TEXT_SPEEDS.size() - 1)
-	_speed_label.text = GameSettings.text_speed_name()
-
-
-## A label, a percentage and a slider (0 to 100% in steps of 10). Returns the percentage label.
-func _slider_row(parent: Container, text: String, value: float, on_change: Callable) -> Label:
-	var head := HBoxContainer.new()
-	parent.add_child(head)
-	var name_label := _label(text, 8, UI_DIM)
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(name_label)
-	var value_label := _label("", 8, UI_INK)
-	head.add_child(value_label)
-
-	var slider := HSlider.new()
-	slider.min_value = 0.0
-	slider.max_value = 1.0
-	slider.step = 0.1
-	slider.value = value
-	slider.custom_minimum_size = Vector2(0, 14)
-	slider.add_theme_stylebox_override("slider", _box_style(Color(0.16, 0.22, 0.36), Color(0, 0, 0, 0), 0, 2, 0, 4))
-	slider.add_theme_stylebox_override("grabber_area", _box_style(UI_EDGE, Color(0, 0, 0, 0), 0, 2, 0, 4))
-	slider.add_theme_stylebox_override("grabber_area_highlight", _box_style(UI_INK, Color(0, 0, 0, 0), 0, 2, 0, 4))
-	slider.value_changed.connect(on_change)
-	parent.add_child(slider)
-	return value_label
-
-
-func _label(text: String, font_size: int, color: Color) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", font_size)
-	l.add_theme_color_override("font_color", color)
-	return l
-
-
-func _button(text: String, color: Color) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(0, 18)
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 9)
-	b.add_theme_color_override("font_color", UI_INK)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_pressed_color", Color.WHITE)
-	b.add_theme_stylebox_override("normal", _box_style(color, color.lightened(0.35), 1, 3, 3))
-	b.add_theme_stylebox_override("hover", _box_style(color.lightened(0.15), color.lightened(0.5), 1, 3, 3))
-	b.add_theme_stylebox_override("pressed", _box_style(color.darkened(0.2), color.lightened(0.35), 1, 3, 3))
-	return b
-
-
-func _rule() -> ColorRect:
-	var r := ColorRect.new()
-	r.color = Color(UI_EDGE, 0.35)
-	r.custom_minimum_size = Vector2(0, 1)
-	return r
-
-
-func _box_style(bg: Color, edge: Color, edge_w: int, radius: int, pad: int, height: int = -1) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = bg
-	sb.border_color = edge
-	sb.set_border_width_all(edge_w)
-	sb.set_corner_radius_all(radius)
-	sb.set_content_margin_all(pad)
-	if height > 0:
-		sb.content_margin_top = height * 0.5
-		sb.content_margin_bottom = height * 0.5
-	return sb
+	_open_menu(SettingsMenu.new(MenuOverlay.THEME_TITLE))

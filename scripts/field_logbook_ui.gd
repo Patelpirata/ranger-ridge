@@ -52,7 +52,8 @@ var _page_title: Label
 var _scroll: ScrollContainer
 var _content: VBoxContainer
 var _tab_buttons: Array[Button] = []
-var _status_label: Label
+var _save_button: Button
+var _menu: MenuOverlay   # the Save or Settings pop-up, when one is open
 var _page: int = Page.TASKS
 var _paused_by_logbook := false
 var _cover: PanelContainer
@@ -144,7 +145,7 @@ func open_logbook() -> void:
 	_refresh_button_visibility()
 	if _root == null:
 		return
-	_status_label.text = ""
+	_save_button.text = "Save"
 	_root.visible = true
 	if not get_tree().paused:
 		get_tree().paused = true
@@ -153,6 +154,8 @@ func open_logbook() -> void:
 
 
 func close_logbook() -> void:
+	if is_instance_valid(_menu):
+		_menu.queue_free()
 	if _root:
 		_root.visible = false
 	if _paused_by_logbook:
@@ -318,21 +321,17 @@ func _build_screen() -> void:
 		_tab_buttons.append(tab)
 	column.add_child(tabs)
 
-	# Save and Close
+	# Save, Settings and Close
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 4)
-	var save := _button("Save", COL_ACCENT, COL_PAGE)
-	save.size_flags_horizontal = Control.SIZE_FILL
-	save.custom_minimum_size = Vector2(44, 22)
-	save.pressed.connect(_on_save_pressed)
-	footer.add_child(save)
-	_status_label = _label("", FONT_SMALL, COL_STITCH)
-	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	footer.add_child(_status_label)
+	_save_button = _button("Save", COL_ACCENT, COL_PAGE)
+	_save_button.size_flags_stretch_ratio = 1.3 # room for "Slot 2 saved"
+	_save_button.pressed.connect(_on_save_pressed)
+	footer.add_child(_save_button)
+	var settings := _button("Settings", COL_TAB, COL_PAGE)
+	settings.pressed.connect(func(): _open_menu(SettingsMenu.new(MenuOverlay.THEME_LOGBOOK)))
+	footer.add_child(settings)
 	var close := _button("Close", COL_LEATHER_DARK, COL_PAGE)
-	close.size_flags_horizontal = Control.SIZE_FILL
-	close.custom_minimum_size = Vector2(44, 22)
 	close.pressed.connect(close_logbook)
 	footer.add_child(close)
 	column.add_child(footer)
@@ -516,24 +515,48 @@ func _fill_journal() -> void:
 
 # --- Save ---
 
+## Save opens the slot menu. The chosen slot becomes the one autosave uses too.
 func _on_save_pressed() -> void:
-	var saved := false
+	var menu := SlotMenu.new(SlotMenu.Mode.SAVE, MenuOverlay.THEME_LOGBOOK)
+	menu.slot_chosen.connect(func(slot: int):
+		GameState.set_current_slot(slot)
+		var saved := _save_now()
+		menu.close()
+		_flash_save_button(("Slot %d saved" % slot) if saved else "Couldn't save"))
+	_open_menu(menu)
+
+
+func _open_menu(menu: MenuOverlay) -> void:
+	if is_instance_valid(_menu):
+		_menu.queue_free()
+	_menu = menu
+	_root.add_child(menu)
+
+
+func _save_now() -> bool:
 	var current := get_tree().current_scene
 	if current and current.has_method("save_game_with_toast"):
 		current.call("save_game_with_toast", "Game saved!", 3, 2.5)
-		saved = true
-	else:
-		var scene_path: String = current.scene_file_path if current else ""
-		var player_pos := Vector2.ZERO
-		var player: Node = get_tree().get_first_node_in_group("player")
-		if player == null and current:
-			player = current.get_node_or_null("WorldObjects/Player")
-		if player == null and current:
-			player = current.find_child("Player", true, false)
-		if player is Node2D:
-			player_pos = (player as Node2D).global_position
-		saved = GameState.save_game(scene_path, player_pos)
-	_status_label.text = "Saved!" if saved else "Couldn't save"
+		return true
+	var scene_path: String = current.scene_file_path if current else ""
+	var player_pos := Vector2.ZERO
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if player == null and current:
+		player = current.get_node_or_null("WorldObjects/Player")
+	if player == null and current:
+		player = current.find_child("Player", true, false)
+	if player is Node2D:
+		player_pos = (player as Node2D).global_position
+	return GameState.save_game(scene_path, player_pos)
+
+
+## Shows the result on the Save button for 2 seconds (the game is paused, so the timer
+## runs regardless).
+func _flash_save_button(text: String) -> void:
+	_save_button.text = text
+	get_tree().create_timer(2.0, true).timeout.connect(func():
+		if is_instance_valid(_save_button):
+			_save_button.text = "Save")
 
 
 # --- Small builders ---
