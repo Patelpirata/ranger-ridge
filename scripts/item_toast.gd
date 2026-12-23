@@ -54,14 +54,19 @@ func _set_icon_frame(prop_frame: int) -> void:
 	_icon.texture = GameState.get_prop_icon(prop_frame)
 
 
-func show_item(message: String, prop_frame: int = 3, duration: float = 3.0) -> void:
+## prop_frame picks an icon from the props sheet; pass `icon` to use a picture instead
+## (e.g. GameState.get_item_icon("prayer_flags")).
+func show_item(message: String, prop_frame: int = 3, duration: float = 3.0, icon: Texture2D = null) -> void:
 	if message.begins_with("Got "):
 		MusicManager.play_stinger("sting_item")
 	toast_id += 1
 	var current_id := toast_id
 
 	message_label.text = message
-	_set_icon_frame(prop_frame)
+	if icon:
+		_icon.texture = icon
+	else:
+		_set_icon_frame(prop_frame)
 	panel.reset_size() # Shrink or grow to fit this message
 	visible = true
 

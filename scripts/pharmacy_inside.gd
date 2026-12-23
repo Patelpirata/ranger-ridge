@@ -132,11 +132,10 @@ func _on_tenzin_input_event(_viewport: Node, event: InputEvent, _shape_idx: int)
 	get_viewport().set_input_as_handled()
 	_stop_player_walk()
 
-	if GameState.has_item("sora_antidote") or ("sora_healed" in GameState and bool(GameState.sora_healed)):
-		_play_lines([{
-			"speaker": "Dr. Tenzin:",
-			"text": "Hurry back to Sora, %s! Keep that cooler upright the whole way." % _player_name()
-		}])
+	if "sora_healed" in GameState and bool(GameState.sora_healed):
+		_play_lines(DialogueLoader.get_conversation("tenzin_after_sora"))
+	elif GameState.has_item("sora_antidote"):
+		_play_lines(DialogueLoader.get_conversation("tenzin_hurry_back"))
 	else:
 		_play_lines(DialogueLoader.get_conversation("act2_tenzin_pharmacy"))
 
@@ -161,9 +160,3 @@ func _play_lines(lines: Array) -> void:
 		return
 	_set_player_frozen(true)
 	dialogue_box.start_dialogue(lines)
-
-
-func _player_name() -> String:
-	if "player_name" in GameState and not str(GameState.player_name).strip_edges().is_empty():
-		return str(GameState.player_name).strip_edges()
-	return "Rory"

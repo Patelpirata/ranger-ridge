@@ -557,6 +557,10 @@
 			"speaker": "Dr. Maya:",
 			"event": "unlock_kathmandu_jeep",
 			"text": "<player> is leaving in our Jeep right now. Hurry, <player>—drive into Kathmandu and bring back that serum. Sora doesn't have much time!"
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "I'll keep her warm. I'll watch her heart and her breathing every minute. Go, <player>. Dr. Tenzin is waiting."
 		}
 	],
 	"act2_kathmandu_arrival": [
@@ -993,7 +997,11 @@
 	"act3_night_return": [
 		{
 			"speaker": "",
-			"text": "It's dark by the time <player> and Pemba haul the sled through the gate. The whole sanctuary is asleep."
+			"text": "It's dark by the time <player> and Pemba haul the sled through the gate. Dr. Maya, Nima and Elder Dorje are waiting with flashlights."
+		},
+		{
+			"speaker": "",
+			"text": "When Elder Dorje sees the gray shape in the carrier, with its notched ear, he stops walking. He stands there for a long time, leaning on his stick, saying nothing at all."
 		},
 		{
 			"speaker": "<player>:",
@@ -1382,7 +1390,12 @@
 		},
 		{
 			"speaker": "Dr. Tenzin (Phone):",
-			"text": "Maya? I have it all. And Inspector Shrestha from the Wildlife Bureau is standing right here, reading every page."
+			"text": "I have it all, Maya. I know the officers at the Wildlife Bureau. I'm driving it over to them myself. Right now."
+		},
+		{
+			"speaker": "",
+			"event": "inspector_arrives",
+			"text": "Within the hour, Inspector Shrestha of the Wildlife Bureau is standing in the little pharmacy, reading every page."
 		},
 		{
 			"speaker": "Inspector Shrestha:",
@@ -1461,6 +1474,10 @@
 			"text": "At the Sanctuary's north gate, Snowdrop, Kanchen, Sora and Chomolung wait in the snow, ears up. The whole team is here."
 		},
 		{
+			"speaker": "",
+			"text": "Dr. Maya holds out a heavy iron key."
+		},
+		{
 			"speaker": "Dr. Maya:",
 			"text": "Ready, <player>? You brought every one of them home. You should be the one to let them go."
 		},
@@ -1469,8 +1486,26 @@
 			"text": "I packed extra Alpine Bait for the road. Just in case they get hungry on the way."
 		},
 		{
+			"speaker": "Pemba:",
+			"text": "Nima, they're snow leopards. They can find their own breakfast."
+		},
+		{
+			"speaker": "Nima:",
+			"text": "Just in case."
+		},
+		{
+			"speaker": "",
+			"event": "tie_prayer_flags",
+			"text": "<player> unlocks the gate, then ties the little string of prayer flags from Kathmandu to the top. The wind catches them right away."
+		},
+		{
 			"speaker": "Elder Dorje:",
 			"text": "Open the gate slowly. Let them choose the mountain."
+		},
+		{
+			"speaker": "",
+			"event": "open_gate",
+			"text": "The heavy gate swings open with a long, slow creak."
 		},
 		{
 			"music": "release",
@@ -1911,6 +1946,65 @@
 		{
 			"speaker": "Nima:",
 			"text": "Calm heart, sweet <g:girl|boy>."
+		}
+	],
+	"sanctuary_gate_need_intro": [
+		{
+			"speaker": "Dr. Maya:",
+			"text": "Hold on, <player>! Come see me inside the Clinic first before heading up the north trail."
+		}
+	],
+	"sanctuary_gate_need_crew": [
+		{
+			"speaker": "Elder Dorje:",
+			"text": "Not so fast, <player>. Finish Dr. Maya's first assignment. Introduce yourself to {names} around the Sanctuary first."
+		}
+	],
+	"tenzin_hurry_back": [
+		{
+			"speaker": "Dr. Tenzin:",
+			"text": "Hurry back to Sora, <player>! Keep that cooler upright the whole way."
+		}
+	],
+	"tenzin_after_sora": [
+		{
+			"speaker": "Dr. Tenzin:",
+			"text": "Sora is on her feet again? Wonderful news, <player>. Tell Maya my door is always open."
+		}
+	],
+	"caption_drive_to_kathmandu": [
+		{
+			"speaker": "",
+			"text": "Down the winding mountain road to Kathmandu..."
+		}
+	],
+	"caption_drive_home": [
+		{
+			"speaker": "",
+			"text": "She drives all night, one hand on the cooler, all the way back up the mountain..."
+		}
+	],
+	"caption_night_act1": [
+		{
+			"speaker": "",
+			"text": "Night settles over Sagarmatha Valley Sanctuary as Snowdrop rests safely..."
+		}
+	],
+	"caption_ridge_meanwhile": [
+		{
+			"speaker": "",
+			"text": "Meanwhile, high on Rhododendron Ridge..."
+		}
+	],
+	"act2_nima_road_snack": [
+		{
+			"speaker": "",
+			"event": "give_tea_flatbread",
+			"text": "Nima hurries over from the well and presses a thermos of hot tea and a bundle of flatbread into <player>'s hands."
+		},
+		{
+			"speaker": "Nima:",
+			"text": "For the road, <g:sweet girl|sweet boy>. Don't rush the mountain. But don't dawdle, either."
 		}
 	]
 }

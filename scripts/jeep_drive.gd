@@ -24,9 +24,9 @@ const ART_DIR := "res://assets/drive/"
 
 # Solid snow behind the foreground layer, so its transparent areas never show the grey clear color
 @export var ground_color: Color = Color("#e9f1f5")
-# Drive home only: sunset tint that deepens over the drive
+# Drive home only: sunset that deepens into night over the drive (she drives all night)
 @export var dusk_start: Color = Color(1.0, 0.80, 0.64)
-@export var dusk_end: Color = Color(0.74, 0.56, 0.62)
+@export var dusk_end: Color = Color(0.42, 0.48, 0.74)
 
 var going_home: bool = false
 var layers: Array[Dictionary] = [] # { "sprite", "factor", "offset", "scale" }
@@ -148,9 +148,9 @@ func _build_overlay() -> void:
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	caption.modulate.a = 0.0
 	if going_home:
-		caption.text = "The sun sets as the Jeep races back up the mountain road..."
+		caption.text = DialogueLoader.get_text("caption_drive_home", "She drives all night...")
 	else:
-		caption.text = "Down the winding mountain road to Kathmandu..."
+		caption.text = DialogueLoader.get_text("caption_drive_to_kathmandu", "Down the mountain road to Kathmandu...")
 	ui.add_child(caption)
 
 	fade_rect = ColorRect.new()

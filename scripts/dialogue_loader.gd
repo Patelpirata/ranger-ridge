@@ -38,6 +38,15 @@ static func get_conversation(conversation_id: String) -> Array[Dictionary]:
 	return result
 
 
+## The text of a one-line entry (captions and the like), tokens filled in.
+## Returns `fallback` if the entry is missing, so a scene never shows a blank.
+static func get_text(conversation_id: String, fallback: String = "") -> String:
+	_ensure_loaded()
+	if not _conversations.has(conversation_id) or _conversations[conversation_id].is_empty():
+		return fallback
+	return fill_tokens(str(_conversations[conversation_id][0].get("text", fallback)))
+
+
 static func has_conversation(conversation_id: String) -> bool:
 	_ensure_loaded()
 	return _conversations.has(conversation_id)

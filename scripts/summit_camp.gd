@@ -49,6 +49,17 @@ extends GameScene
 ## "After" frames for each prop's Sprite2D (from the before/after sheet).
 ## Leave at -1 to dim the prop instead, until the art is hooked up.
 @export var cage_open_frame: int = -1
+## K11: who is in each cage (by cage node name), and their sheets. Opening a cage plays its
+## line and the critter escapes: the marmot dives into a burrow, the yak calf ambles off.
+@export var cage_critters: Dictionary = {"Cage1": "marmot", "Cage2": "yak"}
+const CRITTERS := {
+	"marmot": {"sheet": "res://assets/sprites/marmot.png", "frames": 4, "scale": 0.05,
+		"alarm": 1, "run": [2, 3], "dialogue": "act3_cage_open_marmot", "run_to": Vector2(34, 6), "time": 0.9},
+	"yak": {"sheet": "res://assets/sprites/yak_calf.png", "frames": 6, "scale": 0.07,
+		"alarm": 1, "run": [2, 3, 4, 5], "dialogue": "act3_cage_open_yak", "run_to": Vector2(60, 10), "time": 2.6},
+}
+var _opening_cage: Area2D = null
+var _cages_line_pending: bool = false
 @export var snare_cut_frame: int = -1
 @export var generator_off_frame: int = -1
 @export var radio_off_frame: int = -1
@@ -270,6 +281,11 @@ func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage:
 	_mark(cage.name)
 	_rattle(cage)
 	_show_done(cage, cage_open_frame)
+	var critter := str(cage_critters.get(cage.name, ""))
+	if CRITTERS.has(critter) and _play_dialogue(CRITTERS[critter].dialogue):
+		_opening_cage = cage
+		_cages_line_pending = _count_done(_cages()) == _cages().size()
+		return
 	_toast("Cage unlocked and left open: %d of %d" % [_count_done(_cages()), _cages().size()], 4)
 	_check_cleared()
  
@@ -577,6 +593,9 @@ func _play_dialogue(key: String) -> bool:
  
 func _on_dialogue_event(event_name: String) -> void:
 	match event_name:
+		"cage_opened":
+			if _opening_cage:
+				_release_critter(_opening_cage)
 		"give_ledger_and_keys":
 			GameState.add_item("poacher_ledger")
 			GameState.add_item("cage_keys")
@@ -606,6 +625,12 @@ func _on_dialogue_event(event_name: String) -> void:
  
 func _on_dialogue_finished() -> void:
 	_set_player_frozen(false)
+	_opening_cage = null
+	if _cages_line_pending:
+		# Both cages open: "Two cages, zero snow leopards..."
+		_cages_line_pending = false
+		if _play_dialogue("act3_cages_all_open"):
+			return
 	if _playing_cleared_scene:
 		_playing_cleared_scene = false
 		_end_cutscene_cam()
@@ -661,3 +686,31 @@ func _debug_tap(label: String, target: Node2D, event: InputEvent, is_done: bool)
 		is_done, GameState.has_item("cage_keys")])
  
  
+
+
+# --- K11: the critters escape from the cages ---
+
+func _release_critter(cage: Area2D) -> void:
+	var info: Dictionary = CRITTERS.get(str(cage_critters.get(cage.name, "")), {})
+	if info.is_empty() or not ResourceLoader.exists(info.sheet):
+		return
+	var critter := Sprite2D.new()
+	critter.texture = load(info.sheet)
+	critter.hframes = int(info.frames)
+	critter.scale = Vector2.ONE * float(info.scale)
+	critter.frame = int(info.alarm)
+	critter.global_position = cage.global_position + Vector2(0, 4)
+	critter.z_index = 4
+	var world := get_node_or_null("WorldObjects")
+	(world if world else self).add_child(critter)
+
+	var run: Array = info.run
+	var t := create_tween()
+	t.tween_interval(0.35) # a startled moment first
+	t.tween_property(critter, "global_position", critter.global_position + info.run_to, float(info.time))
+	var steps := maxi(int(float(info.time) / 0.14), 1)
+	for s in steps:
+		t.parallel().tween_callback(func(): critter.frame = int(run[s % run.size()])).set_delay(0.14 * s)
+	# Gone: the marmot down its burrow, the yak off over the snow.
+	t.tween_property(critter, "modulate:a", 0.0, 0.35)
+	t.tween_callback(critter.queue_free)

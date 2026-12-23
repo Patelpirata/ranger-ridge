@@ -83,7 +83,7 @@ var bait_state: int = BaitState.IDLE
 var kanchen_home: Vector2 = Vector2.ZERO
 var cover_zones: Array[Area2D] = []
 var marker_tween: Tween
-var marker_ring: Line2D
+var marker_ring: Node2D # pulsing ring + bait pouch icon
 var active_conversation_id: String = ""
 var sora_found: bool = false
 var _spawn_grace: float = 0.0
@@ -315,17 +315,28 @@ func _init_kanchen_state() -> void:
 func _build_marker_ring() -> void:
 	if bait_spot == null or marker_ring != null:
 		return
-	marker_ring = Line2D.new()
-	marker_ring.width = 1.5
-	marker_ring.default_color = Color(1.0, 0.95, 0.6, 1.0)
-	marker_ring.closed = true
+	marker_ring = Node2D.new()
 	marker_ring.z_index = 5
+	bait_spot.add_child(marker_ring)
+	# The same glowing bait pouch Snowdrop's spot uses in the Foothills.
+	var pouch := Sprite2D.new()
+	pouch.texture = load(GameState.PROPS_SHEET_PATH)
+	pouch.hframes = 4
+	pouch.vframes = 2
+	pouch.frame = 5
+	pouch.scale = Vector2(0.02, 0.02)
+	pouch.modulate = Color(1.0, 0.93, 0.58, 0.9)
+	marker_ring.add_child(pouch)
+	var ring := Line2D.new()
+	ring.width = 1.5
+	ring.default_color = Color(1.0, 0.95, 0.6, 1.0)
+	ring.closed = true
 	var pts := PackedVector2Array()
 	for i in 20:
 		var a: float = TAU * float(i) / 20.0
 		pts.append(Vector2(cos(a), sin(a)) * 9.0)
-	marker_ring.points = pts
-	bait_spot.add_child(marker_ring)
+	ring.points = pts
+	marker_ring.add_child(ring)
 
 func _remove_kanchen_from_scene() -> void:
 	heat_nodes.erase(kanchen)

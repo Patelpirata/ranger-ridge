@@ -34,6 +34,7 @@ var _box: PanelContainer
 
 func _init(colors: Dictionary = THEME_TITLE) -> void:
 	theme_colors = colors
+	add_to_group("menu_overlay") # lets Android Back know a pop-up is open
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS # works while the logbook pauses the game

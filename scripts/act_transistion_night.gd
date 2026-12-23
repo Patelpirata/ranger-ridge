@@ -19,7 +19,9 @@ var scene_tint: CanvasModulate
 
 
 func _ready() -> void:
-	# A caller can set GameState.night_caption for a one-off night (e.g. before the release).
+	# The usual caption comes from dialogue.json; a caller can set GameState.night_caption
+	# for a one-off night (e.g. before the release).
+	subtitle_text = DialogueLoader.get_text("caption_night_act1", subtitle_text)
 	if "night_caption" in GameState and not GameState.night_caption.is_empty():
 		title_text = str(GameState.night_caption.get("title", title_text))
 		subtitle_text = str(GameState.night_caption.get("subtitle", subtitle_text))

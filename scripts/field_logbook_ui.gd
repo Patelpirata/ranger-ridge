@@ -124,14 +124,21 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	var is_open := _root != null and _root.visible
+	# Q6: Esc on a computer, Back on Android: closes the logbook, or opens it as the
+	# pause menu (Save and Settings are in it). An open pop-up closes first on its own.
+	if event.is_action_pressed("ui_cancel"):
+		if is_open:
+			close_logbook()
+			get_viewport().set_input_as_handled()
+		elif _can_open():
+			open_logbook()
+			get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var key := event as InputEventKey
-	var is_open := _root != null and _root.visible
-	if is_open and event.is_action_pressed("ui_cancel"):
-		close_logbook()
-		get_viewport().set_input_as_handled()
-	elif key.keycode == KEY_L or key.physical_keycode == KEY_L:
+	if key.keycode == KEY_L or key.physical_keycode == KEY_L:
 		if is_open:
 			close_logbook()
 		elif _can_open():
@@ -385,9 +392,15 @@ func _update_counter() -> void:
 		for leopard: Dictionary in _data.get("leopards", []):
 			if _met(str(leopard.get("in_care", ""))):
 				count += 1
+	# The book's counter: "0. (For now.)" before the first rescue, "2." while they're
+	# in care, and "0. Best number ever." after the release. Words in logbook.json.
 	var text := "Snow leopards in the sanctuary: %d" % count
 	if released:
 		text += str(_data.get("counter_released_suffix", ""))
+	elif count == 0:
+		text += str(_data.get("counter_empty_suffix", ""))
+	else:
+		text += str(_data.get("counter_suffix", ""))
 	_counter_label.text = text
 
 
@@ -479,7 +492,7 @@ func _fill_gear() -> void:
 	for item: Dictionary in owned:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 5)
-		row.add_child(_icon(GameState.get_prop_icon(int(item.get("icon_frame", 3))), Vector2(GEAR_ICON_SIZE, GEAR_ICON_SIZE)))
+		row.add_child(_icon(GameState.get_item_icon(str(item.get("id", "")), int(item.get("icon_frame", 3))), Vector2(GEAR_ICON_SIZE, GEAR_ICON_SIZE)))
 
 		var text := VBoxContainer.new()
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL

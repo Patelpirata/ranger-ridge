@@ -1,6 +1,8 @@
 {
 	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name.",
 	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
+	"counter_empty_suffix": ". (For now.)",
+	"counter_suffix": ".",
 	"counter_released_suffix": ". Best number ever.",
 	"status_names": {
 		"not_found": "Not found yet",

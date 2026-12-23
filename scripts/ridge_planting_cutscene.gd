@@ -96,7 +96,7 @@ func play() -> void:
 	_build_feed()
 	container.visible = true
 	sub_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	caption.text = "Meanwhile, high on Rhododendron Ridge..."
+	caption.text = DialogueLoader.get_text("caption_ridge_meanwhile", "Meanwhile, high on Rhododendron Ridge...")
 	var cap := create_tween()
 	cap.tween_property(caption, "modulate:a", 1.0, 0.4)
 	await _fade(0.0, 0.6)

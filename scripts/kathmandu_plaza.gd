@@ -220,7 +220,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			if not GameState.has_item("prayer_flags"):
 				GameState.add_item("prayer_flags")
 				if item_toast:
-					item_toast.show_item("Got Prayer Flags!", GameState.get_item_icon_frame("prayer_flags"), 3.0)
+					item_toast.show_item("Got Prayer Flags!", GameState.get_item_icon_frame("prayer_flags"), 3.0, GameState.get_item_icon("prayer_flags"))
 
 
 # --- Dialogue & helpers ---

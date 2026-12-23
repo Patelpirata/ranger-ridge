@@ -89,7 +89,15 @@ const ITEM_CATALOG := {
 		"name": "Prayer Flags",
 		"category": "keepsake",
 		"icon_frame": 2,
+		"icon_path": "res://assets/sprites/prayer_flags_icon.png",
 		"description": "A gift from Sabitri Didi in Kathmandu. The wind carries their blessings into the mountains."
+	},
+	"tea_flatbread": {
+		"name": "Tea and Flatbread",
+		"category": "keepsake",
+		"icon_frame": 3,
+		"icon_path": "res://assets/sprites/tea_flatbread_icon.png",
+		"description": "From Nima, for the road. Don't rush the mountain. But don't dawdle, either."
 	}
 }
 
@@ -152,6 +160,7 @@ var act3_debate_done: bool = false
 var leopards_released: bool = false
 var chomolung_pen_visited: bool = false # the night visit to Chomolung's pen (before the debate)
 var release_night_shown: bool = false # the "night before the release" transition has played
+var nima_snack_given: bool = false # Nima's tea and flatbread before the Kathmandu drive (D8)
 var ledger_faxed: bool = false # Dr. Maya faxed the ledger to Dr. Tenzin (the warehouse raid)
 var syndicate_arrested: bool = false # the warehouse raid has played
 
@@ -229,6 +238,16 @@ func get_item_name(item_id: String) -> String:
 	if ITEM_CATALOG.has(item_id):
 		return str(ITEM_CATALOG[item_id].get("name", item_id))
 	return item_id
+
+
+## An item's icon: its own picture (icon_path) if that file exists, otherwise its
+## frame on the props sheet. Use this for toasts and the logbook.
+func get_item_icon(item_id: String, fallback_frame: int = 3) -> Texture2D:
+	var info: Dictionary = ITEM_CATALOG.get(item_id, {})
+	var path := str(info.get("icon_path", ""))
+	if path != "" and ResourceLoader.exists(path):
+		return load(path)
+	return get_prop_icon(int(info.get("icon_frame", fallback_frame)))
 
 
 func get_item_icon_frame(item_id: String) -> int:
@@ -365,6 +384,7 @@ func reset_to_defaults() -> void:
 	leopards_released = false
 	release_night_shown = false
 	ledger_faxed = false
+	nima_snack_given = false
 	syndicate_arrested = false
 	chomolung_pen_visited = false
 	night_caption = {}
@@ -473,6 +493,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"leopards_released": leopards_released,
 		"release_night_shown": release_night_shown,
 		"ledger_faxed": ledger_faxed,
+		"nima_snack_given": nima_snack_given,
 		"syndicate_arrested": syndicate_arrested,
 		"chomolung_pen_visited": chomolung_pen_visited,
 		"saved_at": int(Time.get_unix_time_from_system()),
@@ -546,6 +567,7 @@ func load_game() -> bool:
 	leopards_released = bool(parsed.get("leopards_released", false))
 	release_night_shown = bool(parsed.get("release_night_shown", false))
 	ledger_faxed = bool(parsed.get("ledger_faxed", false))
+	nima_snack_given = bool(parsed.get("nima_snack_given", false))
 	syndicate_arrested = bool(parsed.get("syndicate_arrested", false))
 	chomolung_pen_visited = bool(parsed.get("chomolung_pen_visited", false))
 
@@ -576,6 +598,23 @@ func _on_node_added(node: Node) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		autosave()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_on_android_back()
+
+
+## Q6: Android's Back button. On the title screen with nothing open, it leaves the game;
+## everywhere else it acts like Esc (close the open pop-up, or open/close the logbook).
+## Needs Project Settings > Application > Config > Quit On Go Back switched off.
+func _on_android_back() -> void:
+	var scene := get_tree().current_scene
+	var on_title := scene != null and scene.scene_file_path.ends_with("title_screen.tscn")
+	if on_title and get_tree().get_nodes_in_group("menu_overlay").is_empty():
+		get_tree().quit()
+		return
+	var back := InputEventAction.new()
+	back.action = "ui_cancel"
+	back.pressed = true
+	Input.parse_input_event(back)
 
 
 ## Saves the current map scene and Rory's spot. Does nothing outside map scenes

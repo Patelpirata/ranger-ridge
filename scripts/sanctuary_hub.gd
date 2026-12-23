@@ -24,6 +24,13 @@ var _pen_night: bool = false
 var _pen_scene_active: bool = false
 var _night_tint: CanvasModulate
 static var _night_intro_played: bool = false
+var _night_welcome_active: bool = false
+var _night_welcome_lights: Array[Node] = []
+var _nima_snack_active: bool = false
+var _nima_home: Vector2 = Vector2.ZERO
+## Prayer flags tied across the north gate at the release (D10); stay there afterwards.
+const PRAYER_FLAGS_STRING := "res://assets/sprites/prayer_flags_string.png"
+@onready var north_gate_sprite: Sprite2D = get_node_or_null("WorldObjects/NorthGate")
 
 # --- Release finale (Act III) ---
 ## Marker2D just inside the north gate where the team gathers. Optional.
@@ -117,6 +124,11 @@ func _ready() -> void:
 		jeep.input_pickable = true # Static bodies ignore taps unless this is on
 		jeep.input_event.connect(_on_jeep_input_event)
 
+	if _should_give_road_snack():
+		_start_road_snack.call_deferred()
+	if bool(GameState.leopards_released):
+		_tie_prayer_flags(false) # still fluttering on the gate after the release
+		_open_north_gate()
 	if _is_release_time():
 		_stage_release()
 	elif _is_pen_night():
@@ -255,17 +267,12 @@ func _is_first_assignment_satisfied() -> bool:
 	return intro_done and met_pemba and met_nima and met_dorje
 
 
+## The line that turns Rory back at the north gate before Act I is under way.
+## Both lines live in dialogue.json; {names} is filled with the crew she hasn't met yet.
 func _get_north_gate_blocker_line() -> Dictionary:
-	var active_name: String = "Rory"
-	if "player_name" in GameState and not str(GameState.player_name).strip_edges().is_empty():
-		active_name = str(GameState.player_name).strip_edges()
-
 	var intro_done: bool = "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
 	if not intro_done:
-		return {
-			"speaker": "Dr. Maya:",
-			"text": "Hold on, %s! Come see me inside the Clinic first before heading up the north trail." % active_name
-		}
+		return DialogueLoader.get_conversation("sanctuary_gate_need_intro")[0]
 
 	var missing: Array[String] = []
 	if not ("met_pemba_greeting" in GameState and bool(GameState.met_pemba_greeting)):
@@ -275,11 +282,16 @@ func _get_north_gate_blocker_line() -> Dictionary:
 	if not ("met_dorje_greeting" in GameState and bool(GameState.met_dorje_greeting)):
 		missing.append("Elder Dorje")
 
-	var names_text: String = ", ".join(missing)
-	return {
-		"speaker": "Elder Dorje:",
-		"text": "Not so fast, %s. Finish Dr. Maya's first assignment—introduce yourself to %s around the Sanctuary first." % [active_name, names_text]
-	}
+	var line: Dictionary = DialogueLoader.get_conversation("sanctuary_gate_need_crew")[0]
+	line["text"] = str(line["text"]).replace("{names}", _join_names(missing))
+	return line
+
+
+## "Pemba", "Pemba and Nima", "Pemba, Nima and Elder Dorje"
+func _join_names(names: Array[String]) -> String:
+	if names.size() <= 1:
+		return "".join(names)
+	return ", ".join(names.slice(0, names.size() - 1)) + " and " + names[-1]
 
 
 func _on_north_gate_entered(body: Node) -> void:
@@ -489,6 +501,10 @@ func _on_dialogue_event(event_name: String) -> void:
 		_on_release_event(event_name)
 		return
 	match event_name:
+		"give_tea_flatbread":
+			if not GameState.has_item("tea_flatbread"):
+				GameState.add_item("tea_flatbread", 1)
+			GameState.nima_snack_given = true
 		"give_logbook":
 			GameState.add_item("field_logbook", 1)
 			pending_toast_text = "Got Field Logbook!"
@@ -508,6 +524,10 @@ func _on_dialogue_event(event_name: String) -> void:
 
 func _on_release_event(event_name: String) -> void:
 	match event_name:
+		"tie_prayer_flags":
+			_tie_prayer_flags(true)
+		"open_gate":
+			_open_north_gate()
 		"release_snowdrop":
 			_release_leopard("snowdrop")
 		"release_kanchen":
@@ -524,6 +544,14 @@ func _on_release_event(event_name: String) -> void:
 
 
 func _on_dialogue_finished() -> void:
+	if _night_welcome_active:
+		_night_welcome_active = false
+		_end_night_welcome()
+		return
+	if _nima_snack_active:
+		_nima_snack_active = false
+		_finish_road_snack()
+		return
 	if _pen_scene_active:
 		_pen_scene_active = false
 		_end_pen_night()
@@ -766,6 +794,7 @@ func _start_pen_night() -> void:
 		push_warning("Sanctuary: add an Area2D named WorldObjects/ChomolungPenTrigger in front of Chomolung's pen.")
 	if not _night_intro_played:
 		_night_intro_played = true
+		_stage_night_welcome()
 		await get_tree().create_timer(0.7).timeout
 		if is_inside_tree() and dialogue_box and not dialogue_box.is_active:
 			dialogue_box.start_dialogue(DialogueLoader.get_conversation("act3_night_return"))
@@ -846,3 +875,165 @@ func _end_pen_night() -> void:
 	if item_toast:
 		item_toast.show_item("Morning. The crew is waiting in the Clinic.", 3, 3.0)
 	GameState.autosave()
+
+
+# --- D8: Nima's tea and flatbread before the Kathmandu drive (novella chapter 9) ---
+# After Dr. Maya's briefing, Rory steps out of the Clinic and Nima hurries over from the
+# well with a thermos and flatbread, then goes back to her spot. Plays once.
+
+func _should_give_road_snack() -> bool:
+	return bool(GameState.kathmandu_unlocked) and not GameState.has_item("sora_antidote") \
+		and not bool(GameState.sora_healed) and not bool(GameState.nima_snack_given) \
+		and nima_npc != null and nima_npc.visible and player != null
+
+
+func _start_road_snack() -> void:
+	if dialogue_box == null or (dialogue_box.is_active):
+		return
+	_nima_snack_active = true
+	_freeze_player(true)
+	_nima_home = nima_npc.global_position
+	await _walk_npc(nima_npc, 5, player.global_position + Vector2(18, 4), 1.1)
+	_set_sheet_frame(_sprite_of(nima_npc), 5, 4) # facing left, toward Rory
+	dialogue_box.start_dialogue(DialogueLoader.get_conversation("act2_nima_road_snack"))
+
+
+func _finish_road_snack() -> void:
+	if item_toast:
+		item_toast.show_item("Got Tea and Flatbread!", 3, 2.8, GameState.get_item_icon("tea_flatbread"))
+	_freeze_player(false)
+	await _walk_npc(nima_npc, 5, _nima_home, 1.1)
+	_set_sheet_frame(_sprite_of(nima_npc), 5, 0)
+
+
+# --- D9: the crew waits at the north gate with flashlights (novella chapter 13) ---
+# For the arrival line on the night after Chomolung's rescue. Spots can be set with
+# optional Marker2Ds WorldObjects/NightWelcomeMaya, NightWelcomeNima, NightWelcomeDorje.
+
+func _stage_night_welcome() -> void:
+	var gate := north_gate_exit.global_position if north_gate_exit else Vector2(220, 20)
+	var crew := [[maya_release, 2, "NightWelcomeMaya", Vector2(-22, 30)],
+		[nima_npc, 5, "NightWelcomeNima", Vector2(0, 38)],
+		[dorje_npc, 3, "NightWelcomeDorje", Vector2(22, 30)]]
+	_night_welcome_active = true
+	for info in crew:
+		var npc: Node2D = info[0]
+		if npc == null:
+			continue
+		var marker := get_node_or_null("WorldObjects/" + str(info[2])) as Node2D
+		npc.global_position = marker.global_position if marker else gate + info[3]
+		npc.visible = true
+		npc.modulate.a = 1.0
+		if npc is CollisionObject2D:
+			(npc as CollisionObject2D).input_pickable = false
+		_set_sheet_frame(_sprite_of(npc), info[1], 2) # facing up the trail, toward Rory
+		var light := _make_flashlight()
+		npc.add_child(light)
+		_night_welcome_lights.append(light)
+
+
+## A flashlight beam: a light shaped like a cone, pointing up from the character.
+## Lights shine through the night tint, so the snow in front of them lights up.
+func _make_flashlight() -> PointLight2D:
+	var w := 48
+	var h := 72
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y in h:
+		var t := 1.0 - float(y) / float(h - 1) # 0 at the bottom (the torch), 1 at the far end
+		var half := 2.0 + t * (w * 0.5 - 2.0)
+		for x in w:
+			var dx := absf(float(x) - w * 0.5)
+			var a := 0.0
+			if dx <= half:
+				a = (1.0 - t * 0.85) * (1.0 - pow(dx / half, 2.0))
+			img.set_pixel(x, y, Color(1, 1, 1, clampf(a, 0.0, 1.0)))
+	var light := PointLight2D.new()
+	light.texture = ImageTexture.create_from_image(img)
+	light.offset = Vector2(0, -h * 0.5 - 2)
+	light.color = Color(1.0, 0.88, 0.55)
+	light.energy = 1.1
+	return light
+
+
+func _end_night_welcome() -> void:
+	var t := create_tween().set_parallel(true)
+	for npc in [maya_release, nima_npc, dorje_npc]:
+		if npc:
+			t.tween_property(npc, "modulate:a", 0.0, 0.8)
+	await t.finished
+	for light in _night_welcome_lights:
+		if is_instance_valid(light):
+			light.queue_free()
+	_night_welcome_lights.clear()
+	for npc in [maya_release, nima_npc, dorje_npc]:
+		if npc:
+			npc.visible = false # off to bed
+			npc.modulate.a = 1.0
+
+
+# --- D10: the gate, the key and Sabitri's prayer flags (novella chapter 15) ---
+# Pat can add a gate sprite as WorldObjects/NorthGate (2 frames: closed, open).
+
+func _tie_prayer_flags(from_inventory: bool) -> void:
+	if get_node_or_null("WorldObjects/GatePrayerFlags") or not ResourceLoader.exists(PRAYER_FLAGS_STRING):
+		return
+	var flags := Sprite2D.new()
+	flags.name = "GatePrayerFlags"
+	flags.texture = load(PRAYER_FLAGS_STRING)
+	var width := 48.0
+	flags.scale = Vector2.ONE * (width / flags.texture.get_width())
+	var top := north_gate_exit.global_position + Vector2(0, -6) if north_gate_exit else Vector2(220, 14)
+	if north_gate_sprite and north_gate_sprite.texture:
+		var gate_h := north_gate_sprite.texture.get_height() / float(maxi(north_gate_sprite.vframes, 1))
+		# Tied across the crossbeam, just under the little roof (about 30% down the frame).
+		top = north_gate_sprite.global_position + Vector2(0, -gate_h * 0.2 * north_gate_sprite.global_scale.y)
+	flags.global_position = top
+	flags.z_index = 6
+	var world := get_node_or_null("WorldObjects")
+	(world if world else self).add_child(flags)
+	if from_inventory:
+		flags.modulate.a = 0.0
+		create_tween().tween_property(flags, "modulate:a", 1.0, 0.6)
+		if GameState.has_item("prayer_flags"):
+			GameState.remove_item("prayer_flags", 1)
+	# A gentle flutter in the wind
+	var sway := create_tween().set_loops()
+	sway.tween_property(flags, "skew", 0.06, 1.2).set_trans(Tween.TRANS_SINE)
+	sway.tween_property(flags, "skew", -0.06, 1.2).set_trans(Tween.TRANS_SINE)
+
+
+func _open_north_gate() -> void:
+	if north_gate_sprite and north_gate_sprite.hframes * north_gate_sprite.vframes > 1:
+		north_gate_sprite.frame = 1
+
+
+# --- Helpers for small walks ---
+
+func _freeze_player(on: bool) -> void:
+	if player == null:
+		return
+	if on:
+		if "has_tap_target" in player:
+			player.has_tap_target = false
+		if "is_moving_to_tap" in player:
+			player.is_moving_to_tap = false
+		if "target_position" in player:
+			player.target_position = player.global_position
+	if "is_frozen" in player:
+		player.is_frozen = on
+
+
+## Walks a crew member (walk-sheet row) to a spot, stepping through the walk frames.
+func _walk_npc(npc: Node2D, row: int, to: Vector2, time: float) -> void:
+	if npc == null:
+		return
+	var d := to - npc.global_position
+	var col := (6 if d.x > 0.0 else 4) if absf(d.x) > absf(d.y) else (0 if d.y > 0.0 else 2)
+	var spr := _sprite_of(npc)
+	var t := create_tween()
+	t.tween_property(npc, "global_position", to, time).set_trans(Tween.TRANS_SINE)
+	var steps := maxi(int(time / 0.15), 1)
+	for s in steps:
+		t.parallel().tween_callback(func(): _set_sheet_frame(spr, row, col + (s % 2))).set_delay(0.15 * s)
+	await t.finished
+	_set_sheet_frame(spr, row, col)

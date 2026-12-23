@@ -11,6 +11,11 @@ var is_moving_to_tap: bool = false
 var facing_col: int = 0 # 0 = Down, 2 = Up, 4 = Left, 6 = Right
 var step_timer: float = 0.0
 var step_offset: int = 0
+## K20: on near-diagonal paths Rory keeps her current facing until the other axis is
+## clearly stronger, so she doesn't flicker between side and up/down poses.
+@export var facing_bias: float = 1.3
+## Q7: a small ring on the ground where a tap sent Rory.
+var _tap_marker: Node2D
 
 
 func _is_dialogue_blocking() -> bool:
@@ -38,6 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		target_position = get_global_mouse_position()
 		is_moving_to_tap = true
+		_show_tap_marker(target_position)
 
 
 func _physics_process(delta: float) -> void:
@@ -74,7 +80,13 @@ func _physics_process(delta: float) -> void:
 
 	# Animate 4-direction walk cycle
 	if dir != Vector2.ZERO:
-		if abs(dir.x) > abs(dir.y):
+		var sideways := facing_col >= 4
+		var go_side: bool
+		if sideways:
+			go_side = abs(dir.y) <= abs(dir.x) * facing_bias # stay sideways unless clearly vertical
+		else:
+			go_side = abs(dir.x) > abs(dir.y) * facing_bias # stay up/down unless clearly sideways
+		if go_side:
 			facing_col = 4 if dir.x < 0 else 6
 		else:
 			facing_col = 2 if dir.y < 0 else 0
@@ -89,3 +101,30 @@ func _physics_process(delta: float) -> void:
 
 	if sprite:
 		sprite.frame = (character_row * 8) + facing_col + step_offset
+	if _tap_marker and _tap_marker.visible and not is_moving_to_tap:
+		_tap_marker.visible = false
+
+
+func _show_tap_marker(at: Vector2) -> void:
+	if _tap_marker == null:
+		_tap_marker = Node2D.new()
+		_tap_marker.top_level = true # stays where it was put, not on Rory
+		_tap_marker.z_index = -1
+		var ring := Line2D.new()
+		ring.width = 1.0
+		ring.default_color = Color(1, 1, 1, 0.75)
+		ring.closed = true
+		var pts := PackedVector2Array()
+		for i in 16:
+			var a := TAU * float(i) / 16.0
+			pts.append(Vector2(cos(a) * 4.0, sin(a) * 2.0)) # flat oval, lying on the ground
+		ring.points = pts
+		_tap_marker.add_child(ring)
+		add_child(_tap_marker)
+	_tap_marker.global_position = at
+	_tap_marker.visible = true
+	_tap_marker.scale = Vector2.ONE * 1.6
+	_tap_marker.modulate.a = 1.0
+	var t := create_tween().set_parallel(true)
+	t.tween_property(_tap_marker, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(_tap_marker, "modulate:a", 0.55, 0.6)

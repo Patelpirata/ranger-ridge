@@ -100,6 +100,11 @@ func _on_event(event_name: String) -> void:
 		"phone_ring":
 			if pharmacy_fax:
 				pharmacy_fax.frame = FRAME_FAX # the last page is out
+		"inspector_arrives":
+			if pharmacy_inspector:
+				pharmacy_inspector.modulate.a = 0.0
+				pharmacy_inspector.visible = true
+				create_tween().tween_property(pharmacy_inspector, "modulate:a", 1.0, 0.8)
 		"trucks_arrive":
 			_cut_to_warehouse()
 		"warehouse_radio":
@@ -134,6 +139,9 @@ func _build_pharmacy() -> bool:
 	pharmacy.move_child(room, 0) # your Fax and Inspector draw on top of the room
 	if pharmacy_fax:
 		pharmacy_fax.frame = FRAME_FAX
+	# The inspector isn't there yet: she arrives after Dr. Tenzin's call ("inspector_arrives").
+	if pharmacy_inspector:
+		pharmacy_inspector.visible = false
 	return true
 
 
