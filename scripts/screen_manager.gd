@@ -29,6 +29,7 @@ const WIDE_SCENES := [
 	"res://scenes/splash_screen.tscn",
 	"res://scenes/act_transition_night.tscn",
 	"res://scenes/act2_transition.tscn",
+	"res://scenes/warehouse_raid.tscn",
 	"res://scenes/jeep_drive.tscn",
 	"res://scenes/credits.tscn",
 	"res://scenes/title_screen.tscn", # centres the portrait art until title_bg_wide.png exists

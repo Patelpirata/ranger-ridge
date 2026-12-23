@@ -18,10 +18,10 @@ const FRAME_RADIO_DOWN := 4
 const FRAME_FAX := 6
 const FRAME_FAX_PRINTING := 7
 
-## Vex and Lina were arrested at the summit camp, and the Boss isn't on screen,
-## so these stay hidden unless you want them in the scene.
-@export var show_scouts: bool = false
-@export var show_captain: bool = false
+## Captain Gurung joins the Wildlife Bureau officers in the raid.
+@export var show_captain: bool = true
+## Camera zoom while the scene is in the pharmacy (the warehouse uses 1).
+@export var pharmacy_zoom: float = 2.0
 ## Seconds for the officers to walk in from the bottom of the screen.
 @export var walk_in_time: float = 0.9
 
@@ -32,15 +32,14 @@ const FRAME_FAX_PRINTING := 7
 @onready var captain: Sprite2D = get_node_or_null("Characters/CaptainGurung")
 @onready var officer1: Sprite2D = get_node_or_null("Characters/Officer1")
 @onready var officer2: Sprite2D = get_node_or_null("Characters/Officer2")
-@onready var vex: Sprite2D = get_node_or_null("Characters/Vex")
-@onready var lina: Sprite2D = get_node_or_null("Characters/Lina")
 @onready var camera: Camera2D = get_node_or_null("Camera2D")
 # The pharmacy, placed away from the warehouse (e.g. at x 2000) so they never overlap.
 @onready var pharmacy: Node2D = get_node_or_null("Pharmacy")
 @onready var pharmacy_fax: Sprite2D = get_node_or_null("Pharmacy/Fax")
-@onready var pharmacy_inspector: Sprite2D = get_node_or_null("Pharmacy/Inspector")
+@onready var pharmacy_inspector: Sprite2D = _first_node(["Pharmacy/Inspector", "Pharmacy/InspectorShrestha"])
 @onready var dialogue_box: Node = get_node_or_null("DialogueBox")
-@onready var black: ColorRect = get_node_or_null("Fade/Black")
+@onready var fade_layer: CanvasLayer = get_node_or_null("Fade")
+@onready var black: ColorRect = _find_fade_rect()
 
 var _finished := false
 var _radio_tween: Tween
@@ -50,6 +49,9 @@ func _ready() -> void:
 	if camera:
 		camera.set_meta("sm_ignore", true) # keep zoom 1: the whole room, not the map zoom
 		camera.make_current()
+	# The Fade layer can stay hidden in the editor while you work; it's switched on here.
+	if fade_layer:
+		fade_layer.visible = true
 	if black:
 		black.visible = true
 		black.color.a = 1.0
@@ -74,9 +76,6 @@ func _ready() -> void:
 			person.visible = false
 	if captain and not show_captain:
 		captain = null
-	for scout in [vex, lina]:
-		if scout:
-			scout.visible = show_scouts
 
 	if dialogue_box:
 		dialogue_box.event_triggered.connect(_on_event)
@@ -117,6 +116,9 @@ func _on_event(event_name: String) -> void:
 func _build_pharmacy() -> bool:
 	if pharmacy == null or not ResourceLoader.exists(PHARMACY_SCENE):
 		return false
+	# Keep the pharmacy well away from the warehouse, or it draws over it.
+	if pharmacy.global_position.distance_to(Vector2.ZERO) < 1000.0:
+		pharmacy.global_position = Vector2(2000, 0)
 	var room: Node = (load(PHARMACY_SCENE) as PackedScene).instantiate()
 	room.set_script(null)
 	for child in room.get_children():
@@ -140,9 +142,7 @@ func _look_at_pharmacy() -> void:
 		return
 	var spot := get_node_or_null("Pharmacy/CameraSpot") as Node2D
 	camera.global_position = spot.global_position if spot else pharmacy.global_position + Vector2(90, 100)
-	var sm := get_node_or_null("/root/ScreenManager")
-	var wide: bool = sm != null and bool(sm.get("is_wide"))
-	camera.zoom = Vector2.ONE * (2.0 if wide else 1.5) # the same zoom as the real pharmacy
+	camera.zoom = Vector2.ONE * pharmacy_zoom
 
 
 ## Fade to black, move the camera to the warehouse at zoom 1, fade back in.
@@ -185,7 +185,7 @@ func _burst_in() -> void:
 		var person: Sprite2D = step[0]
 		if person == null:
 			continue
-		person.position = start + Vector2(-24 + 16 * i, 0)
+		person.global_position = start + Vector2(-24 + 16 * i, 0)
 		person.visible = true
 		_walk(person, step[1], walk_in_time + 0.12 * i)
 		i += 1
@@ -202,20 +202,40 @@ func _burst_in() -> void:
 		fax.frame = FRAME_FAX
 
 
-## Walks a character to a spot, using the walk frames (up 2-3) on the way, then faces up.
+## Walks a character to a spot (world position), using the up walk frames (2-3) on the way,
+## then faces up.
 func _walk(person: Sprite2D, to: Vector2, time: float) -> void:
-	var up_frame := 2 if person.hframes >= 8 else 0
+	var up_frame := 2
 	var t := create_tween()
-	t.tween_property(person, "position", to, time).set_trans(Tween.TRANS_SINE)
+	t.tween_property(person, "global_position", to, time).set_trans(Tween.TRANS_SINE)
 	var steps := maxi(int(time / 0.15), 1)
 	for s in steps:
 		t.parallel().tween_callback(func(): person.frame = up_frame + (s % 2)).set_delay(0.15 * s)
 	t.tween_callback(func(): person.frame = up_frame)
 
 
+## A marker's world position, so moving or scaling the Markers node doesn't throw it off.
 func _marker(marker_name: String, fallback: Vector2) -> Vector2:
 	var m := get_node_or_null("Markers/" + marker_name) as Node2D
-	return m.position if m else fallback
+	return m.global_position if m else fallback
+
+
+func _find_fade_rect() -> ColorRect:
+	var layer := get_node_or_null("Fade")
+	if layer == null:
+		return null
+	for child in layer.get_children():
+		if child is ColorRect:
+			return child
+	return null
+
+
+func _first_node(paths: Array) -> Node:
+	for path in paths:
+		var n := get_node_or_null(str(path))
+		if n:
+			return n
+	return null
 
 
 func _fade_to(alpha: float, time: float) -> void:

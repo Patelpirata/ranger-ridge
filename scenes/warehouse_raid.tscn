@@ -9,12 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://c5x60ylq0miji" path="res://assets/sprites/inspector_shrestha.png" id="4_2n6cu"]
 [ext_resource type="Texture2D" uid="uid://og4ec5h60l1i" path="res://assets/sprites/captain_gurung.png" id="5_gvbv7"]
 [ext_resource type="Texture2D" uid="uid://j2vvfewr8m7x" path="res://assets/sprites/officer.png" id="6_m037v"]
-[ext_resource type="Texture2D" uid="uid://dai2jyqfmaoji" path="res://assets/sprites/vex_cuffed.png" id="7_se5e1"]
-[ext_resource type="Texture2D" uid="uid://dij3onuevg1w3" path="res://assets/sprites/lina_cuffed.png" id="8_hphe5"]
 
 [node name="WarehouseRaid" type="Node2D" unique_id=526891391]
 script = ExtResource("1_gvbv7")
-show_captain = true
+pharmacy_zoom = 3.0
 
 [node name="Backdrop" type="Sprite2D" parent="." unique_id=442863904]
 scale = Vector2(0.5, 0.5)
@@ -63,14 +61,6 @@ texture = ExtResource("6_m037v")
 hframes = 8
 frame = 2
 
-[node name="Vex" type="Sprite2D" parent="Characters" unique_id=40795040]
-texture = ExtResource("7_se5e1")
-hframes = 4
-
-[node name="Lina" type="Sprite2D" parent="Characters" unique_id=205854745]
-texture = ExtResource("8_hphe5")
-hframes = 4
-
 [node name="Markers" type="Node2D" parent="." unique_id=525511140]
 position = Vector2(-1, 32)
 
@@ -90,16 +80,16 @@ position = Vector2(77, 75)
 position = Vector2(0, 97)
 
 [node name="InspectorStop" type="Marker2D" parent="Markers" unique_id=419398582]
-position = Vector2(-21, 104)
+position = Vector2(-24, 77)
 
 [node name="Officer1Stop" type="Marker2D" parent="Markers" unique_id=945651047]
-position = Vector2(-76, 129)
+position = Vector2(-79, 102)
 
 [node name="Officer2Stop" type="Marker2D" parent="Markers" unique_id=522399189]
-position = Vector2(57, 118)
+position = Vector2(54, 91)
 
 [node name="CaptainStop" type="Marker2D" parent="Markers" unique_id=1505324577]
-position = Vector2(28, 109)
+position = Vector2(25, 82)
 
 [node name="Pharmacy" type="Node2D" parent="." unique_id=1199876529]
 
