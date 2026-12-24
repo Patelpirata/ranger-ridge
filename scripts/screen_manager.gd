@@ -19,6 +19,7 @@ const WIDE_SCENES := [
 	"res://scenes/clinic_inside.tscn",
 	"res://scenes/ranger_inside.tscn",
 	"res://scenes/shed_inside.tscn",
+	"res://scenes/sanctuary_dorm.tscn",
 	"res://scenes/foothills.tscn",
 	"res://scenes/ridge.tscn",
 	"res://scenes/glacier_pass.tscn",

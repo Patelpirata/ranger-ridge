@@ -15,6 +15,7 @@ const PLACE_NAMES := {
 	"res://scenes/clinic_inside.tscn": "Clinic",
 	"res://scenes/ranger_inside.tscn": "Ranger HQ",
 	"res://scenes/shed_inside.tscn": "Shed",
+	"res://scenes/sanctuary_dorm.tscn": "Dorm",
 	"res://scenes/foothills.tscn": "Pine Foothills",
 	"res://scenes/ridge.tscn": "Rhododendron Ridge",
 	"res://scenes/glacier_pass.tscn": "Glacier Pass",
@@ -162,11 +163,14 @@ var chomolung_pen_visited: bool = false # the night visit to Chomolung's pen (be
 var release_night_shown: bool = false # the "night before the release" transition has played
 var nima_snack_given: bool = false # Nima's tea and flatbread before the Kathmandu drive (D8)
 var north_gate_opened: bool = false # Rory first swung the north gate open in Act I
+var nights_written: Array = [] # D12: ids of the bedtime logbook entries Rory has written
 var ledger_faxed: bool = false # Dr. Maya faxed the ledger to Dr. Tenzin (the warehouse raid)
 var syndicate_arrested: bool = false # the warehouse raid has played
 
 ## One-shot caption for the next night transition (title, subtitle); cleared once shown.
 var night_caption: Dictionary = {}
+## Request for sanctuary_dorm.tscn (Rory writing in the Field Logbook). Not saved.
+var logbook_night: Dictionary = {}
 
 ## Map scenes that autosave when Rory arrives, and when the app is closed or sent to the background.
 const AUTOSAVE_SCENES := [
@@ -174,6 +178,7 @@ const AUTOSAVE_SCENES := [
 	"res://scenes/clinic_inside.tscn",
 	"res://scenes/ranger_inside.tscn",
 	"res://scenes/shed_inside.tscn",
+	"res://scenes/sanctuary_dorm.tscn",
 	"res://scenes/foothills.tscn",
 	"res://scenes/ridge.tscn",
 	"res://scenes/glacier_pass.tscn",
@@ -387,9 +392,11 @@ func reset_to_defaults() -> void:
 	ledger_faxed = false
 	nima_snack_given = false
 	north_gate_opened = false
+	nights_written = []
 	syndicate_arrested = false
 	chomolung_pen_visited = false
 	night_caption = {}
+	logbook_night = {}
 
 
 func clear_save(slot: int = -1) -> bool:
@@ -497,6 +504,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"ledger_faxed": ledger_faxed,
 		"nima_snack_given": nima_snack_given,
 		"north_gate_opened": north_gate_opened,
+		"nights_written": nights_written,
 		"syndicate_arrested": syndicate_arrested,
 		"chomolung_pen_visited": chomolung_pen_visited,
 		"saved_at": int(Time.get_unix_time_from_system()),
@@ -572,6 +580,7 @@ func load_game() -> bool:
 	ledger_faxed = bool(parsed.get("ledger_faxed", false))
 	nima_snack_given = bool(parsed.get("nima_snack_given", false))
 	north_gate_opened = bool(parsed.get("north_gate_opened", false))
+	nights_written = Array(parsed.get("nights_written", []))
 	syndicate_arrested = bool(parsed.get("syndicate_arrested", false))
 	chomolung_pen_visited = bool(parsed.get("chomolung_pen_visited", false))
 
@@ -634,3 +643,74 @@ func autosave() -> bool:
 		player = scene.find_child("Player", true, false)
 	var pos := (player as Node2D).global_position if player is Node2D else Vector2.ZERO
 	return save_game(scene.scene_file_path, pos)
+
+
+# --- D12: bedtime logbook entries (data/logbook.json "journal") ---
+# An entry marked "bedtime": true is written in bed at the end of its day, in
+# sanctuary_dorm.tscn. It is due once its "unlock" is met and its "id" isn't in
+# nights_written. The Sanctuary shows "Time to rest" and the north gate waits until then.
+
+const LOGBOOK_PATH := "res://data/logbook.json"
+var _journal_cache: Array = []
+
+
+func journal_entries() -> Array:
+	if _journal_cache.is_empty():
+		var f := FileAccess.open(LOGBOOK_PATH, FileAccess.READ)
+		if f:
+			var data: Variant = JSON.parse_string(f.get_as_text())
+			if data is Dictionary:
+				_journal_cache = data.get("journal", [])
+	return _journal_cache
+
+
+## The bedtime entry Rory should write tonight, or {} if none is due.
+func bedtime_entry() -> Dictionary:
+	for entry: Dictionary in journal_entries():
+		if not bool(entry.get("bedtime", false)):
+			continue
+		if nights_written.has(str(entry.get("id", ""))):
+			continue
+		var until := str(entry.get("until", ""))
+		if until != "" and requirement_met(until):
+			continue # already past that day (older saves)
+		if requirement_met(str(entry.get("unlock", ""))):
+			return entry
+	return {}
+
+
+func is_bedtime() -> bool:
+	return not bedtime_entry().is_empty()
+
+
+func mark_night_written(entry_id: String) -> void:
+	if entry_id != "" and not nights_written.has(entry_id):
+		nights_written.append(entry_id)
+
+
+## Same rules as the Field Logbook: a flag, item:<id>, camp:<task>, !not, a&b, a|b, or empty.
+func requirement_met(requirement: String) -> bool:
+	var req := requirement.strip_edges()
+	if req.is_empty():
+		return true
+	for any_part in req.split("|"):
+		var all_met := true
+		for all_part in any_part.split("&"):
+			if not _requirement_one(all_part.strip_edges()):
+				all_met = false
+				break
+		if all_met:
+			return true
+	return false
+
+
+func _requirement_one(req: String) -> bool:
+	if req.begins_with("!"):
+		return not _requirement_one(req.substr(1))
+	if req.begins_with("item:"):
+		return has_item(req.substr(5))
+	if req.begins_with("camp:"):
+		return bool(summit_camp_progress.get(req.substr(5), false))
+	if req in self:
+		return bool(get(req))
+	return false

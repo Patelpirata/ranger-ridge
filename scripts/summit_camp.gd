@@ -58,7 +58,7 @@ const CRITTERS := {
 	"yak": {"sheet": "res://assets/sprites/yak_calf.png", "frames": 6, "scale": 0.07,
 		"alarm": 1, "run": [2, 3, 4, 5], "dialogue": "act3_cage_open_yak", "run_to": Vector2(60, 10), "time": 2.6},
 }
-var _opening_cage: Area2D = null
+var _opening_cage: CollisionObject2D = null
 var _cages_line_pending: bool = false
 @export var snare_cut_frame: int = -1
 @export var generator_off_frame: int = -1
@@ -151,11 +151,12 @@ func _setup_camera_limits() -> void:
 	player_cam.limit_bottom = map_rect.end.y * tile_size
  
  
-func _cages() -> Array[Area2D]:
-	var list: Array[Area2D] = []
+## Cages can be Area2D (Rory walks through) or StaticBody2D (solid, Rory walks round).
+func _cages() -> Array[CollisionObject2D]:
+	var list: Array[CollisionObject2D] = []
 	if cages_root:
 		for child in cages_root.get_children():
-			if child is Area2D:
+			if child is CollisionObject2D:
 				list.append(child)
 	return list
  
@@ -199,7 +200,7 @@ func _init_visuals() -> void:
 		_lay_banner_down(false)
  
  
-func _show_done(prop: Area2D, done_frame: int) -> void:
+func _show_done(prop: CollisionObject2D, done_frame: int) -> void:
 	prop.input_pickable = false
 	var spr := prop.get_node_or_null("Sprite2D") as Sprite2D
 	if spr == null:
@@ -222,6 +223,7 @@ func _connect_signals() -> void:
 	if frost_trigger:
 		frost_trigger.body_entered.connect(_on_frost_trigger_entered)
 	for cage in _cages():
+		cage.input_pickable = true # a StaticBody2D ignores taps unless this is on
 		cage.input_event.connect(_on_cage_clicked.bind(cage))
 	for snare in _snares():
 		snare.input_event.connect(_on_snare_clicked.bind(snare))
@@ -268,7 +270,7 @@ func _on_generator_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
 	_check_cleared()
  
  
-func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage: Area2D) -> void:
+func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage: CollisionObject2D) -> void:
 	_debug_tap(cage.name, cage, event, _done(cage.name))
 	if _done(cage.name) or not _is_camp_prop_tapped(event, cage):
 		return
@@ -337,7 +339,7 @@ func _lay_banner_down(animate: bool) -> void:
  
  
 ## Quick side-to-side shake so a tap always gets visible feedback.
-func _rattle(prop: Area2D) -> void:
+func _rattle(prop: CollisionObject2D) -> void:
 	var spr := prop.get_node_or_null("Sprite2D") as Sprite2D
 	if spr == null:
 		return
@@ -358,7 +360,7 @@ func _on_pemba_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> v
 		_toast("Pemba: I've got the trail covered. Check your Logbook!", 3)
  
  
-func _count_done(props: Array[Area2D]) -> int:
+func _count_done(props: Array) -> int:
 	var n := 0
 	for p in props:
 		if _done(p.name):
@@ -690,7 +692,7 @@ func _debug_tap(label: String, target: Node2D, event: InputEvent, is_done: bool)
 
 # --- K11: the critters escape from the cages ---
 
-func _release_critter(cage: Area2D) -> void:
+func _release_critter(cage: CollisionObject2D) -> void:
 	var info: Dictionary = CRITTERS.get(str(cage_critters.get(cage.name, "")), {})
 	if info.is_empty() or not ResourceLoader.exists(info.sheet):
 		return

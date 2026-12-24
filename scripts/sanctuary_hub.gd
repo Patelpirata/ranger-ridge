@@ -10,6 +10,8 @@ extends Node2D
 @onready var clinic_door: Area2D = get_node_or_null("WorldObjects/ClinicDoor")
 @onready var ranger_door: Area2D = get_node_or_null("WorldObjects/RangerDoor")
 @onready var shed_door: Area2D = get_node_or_null("WorldObjects/ShedDoor")
+## D12: the door to Rory's room (sanctuary_dorm.tscn).
+@onready var dorm_door: Area2D = get_node_or_null("WorldObjects/DormDoor")
 @onready var north_gate_exit: Area2D = get_node_or_null("WorldObjects/NorthGateExit")
 @onready var snowdrop_enclosure: Node2D = get_node_or_null("WorldObjects/SnowdropEnclosure")
 @onready var kanchen_enclosure: Node2D = get_node_or_null("WorldObjects/KanchenEnclosure")
@@ -121,6 +123,8 @@ func _ready() -> void:
 		ranger_door.body_entered.connect(_on_door_entered.bind("res://scenes/ranger_inside.tscn"))
 	if shed_door:
 		shed_door.body_entered.connect(_on_door_entered.bind("res://scenes/shed_inside.tscn"))
+	if dorm_door:
+		dorm_door.body_entered.connect(_on_door_entered.bind("res://scenes/sanctuary_dorm.tscn"))
 	if jeep:
 		jeep.input_pickable = true # Static bodies ignore taps unless this is on
 		jeep.input_event.connect(_on_jeep_input_event)
@@ -134,6 +138,7 @@ func _ready() -> void:
 	elif _is_pen_night():
 		_start_pen_night() # last, so nothing above shows the sleeping crew again
 	_set_gate_open(not _gate_should_be_shut())
+	_check_bedtime.call_deferred(1.2)
 
 
 # --- Chomolung in the Sanctuary (rescued in the blizzard, until the release finale) ---
@@ -303,6 +308,11 @@ func _on_north_gate_entered(body: Node) -> void:
 
 	if _pen_night:
 		_night_turn_back("It's too dark for the trail. Check on Chomolung first.")
+		return
+
+	# D12: a bedtime logbook entry is due, so the day is over. Rest first.
+	if GameState.is_bedtime() and not _is_release_time():
+		_night_turn_back("It's getting dark. Time to rest in your room first.")
 		return
 
 	# Act III finale: the gate becomes the release instead of the way to the Foothills.
@@ -578,6 +588,9 @@ func _on_dialogue_finished() -> void:
 		var msg: String = pending_toast_text
 		pending_toast_text = ""
 		item_toast.show_item(msg, pending_toast_frame, 2.6)
+		_check_bedtime(3.0) # after that toast has had its moment
+	else:
+		_check_bedtime(0.4)
 
 
 # --- Act III: release finale at the north gate ---
@@ -1079,3 +1092,25 @@ func _walk_npc(npc: Node2D, row: int, to: Vector2, time: float) -> void:
 		t.parallel().tween_callback(func(): _set_sheet_frame(spr, row, col + (s % 2))).set_delay(0.15 * s)
 	await t.finished
 	_set_sheet_frame(spr, row, col)
+
+
+# --- D12: bedtime ---
+# When a bedtime logbook entry becomes due (data/logbook.json), say so once per entry.
+# Rory writes it in bed in her room (WorldObjects/DormDoor -> sanctuary_dorm.tscn).
+
+var _bedtime_told := ""
+
+
+func _check_bedtime(delay: float = 0.4) -> void:
+	await get_tree().create_timer(delay).timeout
+	if not is_inside_tree() or is_transitioning or _pen_night or _release_active:
+		return
+	if dialogue_box and dialogue_box.is_active:
+		return
+	var entry := GameState.bedtime_entry()
+	var entry_id := str(entry.get("id", ""))
+	if entry_id == "" or entry_id == _bedtime_told:
+		return
+	_bedtime_told = entry_id
+	if item_toast:
+		item_toast.show_item(str(entry.get("rest_toast", "The sun's going down. Time to rest.")), 3, 3.0)

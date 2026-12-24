@@ -1,5 +1,5 @@
 {
-	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name.",
+	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day).",
 	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
 	"counter_empty_suffix": ". (For now.)",
 	"counter_suffix": ".",
@@ -217,6 +217,7 @@
 	],
 	"journal": [
 		{
+			"id": "day1",
 			"unlock": "",
 			"title": "Day 1",
 			"lines": [
@@ -226,16 +227,22 @@
 			]
 		},
 		{
+			"id": "day1_night",
 			"unlock": "met_pemba_greeting&met_nima_greeting&met_dorje_greeting",
 			"title": "Day 1, night",
 			"lines": [
 				"Pemba: cameras, gadgets, talks fast. Gave me Alpine Bait. (Smells terrible.)",
 				"Nima: tea, blankets, knows everything. \"A calm ranger notices what others miss.\"",
-				"Elder Dorje: forty winters on the mountain. Warned me about the Frost Syndicate.",
+				"Elder Dorje: 40 winters on the mountain. Warned me about the Frost Syndicate.",
 				"North trail cameras: all dead. Why??"
-			]
+			],
+			"bedtime": true,
+			"intro": "That night, <player> sits on the new bed with the wool blanket around <g:her|his> shoulders like a cape. Outside the little window, the stars are brighter than <g:she|he>'s ever seen them.",
+			"outro": "<player> draws a tiny snow leopard in the corner, curled up with its tail over its nose.",
+			"until": "foothills_camera_checked|snowdrop_rescued"
 		},
 		{
+			"id": "day2_foothills",
 			"unlock": "foothills_camera_checked",
 			"title": "Day 2, Pine Foothills",
 			"lines": [
@@ -245,6 +252,7 @@
 			]
 		},
 		{
+			"id": "day2_night",
 			"unlock": "snowdrop_rescued",
 			"title": "Day 2, night",
 			"lines": [
@@ -255,6 +263,7 @@
 			]
 		},
 		{
+			"id": "day3",
 			"unlock": "act2_foothills_cutscene_done",
 			"title": "Day 3",
 			"lines": [
@@ -264,6 +273,7 @@
 			]
 		},
 		{
+			"id": "day4_night",
 			"unlock": "kanchen_rescued",
 			"title": "Day 4, night",
 			"lines": [
@@ -273,6 +283,7 @@
 			]
 		},
 		{
+			"id": "day5",
 			"unlock": "tainted_bait_collected",
 			"title": "Day 5",
 			"lines": [
@@ -283,6 +294,7 @@
 			]
 		},
 		{
+			"id": "day6",
 			"unlock": "sora_healed",
 			"title": "Day 6",
 			"lines": [
@@ -294,6 +306,7 @@
 			]
 		},
 		{
+			"id": "day8_camp",
 			"unlock": "summit_camp_cleared",
 			"title": "Day 8, Summit Camp",
 			"lines": [
@@ -304,17 +317,20 @@
 			]
 		},
 		{
+			"id": "day8_night",
 			"unlock": "chomolung_rescued",
 			"title": "Day 8, night",
 			"lines": [
 				"Found Chomolung under a ledge in the storm. Notched ear. Gray as the rocks.",
-				"He growled. I waited.",
+				"He growled. I waited. 50 minutes.",
 				"He walked in like a king.",
 				"Snow leopards in the sanctuary: 4.",
 				"Should he stay? I don't know."
-			]
+			],
+			"intro": "That night, <player> sits on the bed wrapped in two blankets, hands around a mug of Nima's tea, and opens the Field Logbook."
 		},
 		{
+			"id": "day8_late",
 			"unlock": "chomolung_pen_visited",
 			"title": "Day 8, late",
 			"lines": [
@@ -324,6 +340,7 @@
 			]
 		},
 		{
+			"id": "day9_night",
 			"unlock": "act3_debate_done",
 			"title": "Day 9, night",
 			"lines": [
@@ -334,6 +351,7 @@
 			]
 		},
 		{
+			"id": "day10",
 			"unlock": "leopards_released",
 			"title": "Day 10",
 			"lines": [

@@ -25,6 +25,7 @@ const SCENE_TRACKS := {
 	"res://scenes/clinic_inside.tscn": "indoors",
 	"res://scenes/ranger_inside.tscn": "indoors",
 	"res://scenes/shed_inside.tscn": "indoors",
+	"res://scenes/sanctuary_dorm.tscn": "indoors",
 	"res://scenes/foothills.tscn": "foothills",
 	"res://scenes/act_transition_night.tscn": "night",
 	"res://scenes/act_transistion_night.tscn": "night",
