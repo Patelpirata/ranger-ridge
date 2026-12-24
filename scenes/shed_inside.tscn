@@ -4,12 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://6246rwqs5ui5" path="res://assets/tiles/building_interior.png" id="2_aagv7"]
 [ext_resource type="Texture2D" uid="uid://du04qe5pg4kxa" path="res://assets/tiles/snow_landscape.png" id="3_iuw15"]
 [ext_resource type="PackedScene" uid="uid://c3kkqmjt0yddb" path="res://scenes/player.tscn" id="4_tf2si"]
+[ext_resource type="Texture2D" uid="uid://bgmt3mpc3pnfo" path="res://assets/sprites/rescue_carriers.png" id="5_iuw15"]
 [ext_resource type="PackedScene" uid="uid://dscgh46t7rs7s" path="res://scenes/item_toast.tscn" id="5_uq5d1"]
 [ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="6_7daec"]
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="7_aagv7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
-size = Vector2(9, 2.25)
+size = Vector2(9, 3.25)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5dt1f"]
 texture = ExtResource("2_aagv7")
@@ -172,25 +173,29 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_5dt1f")
 sources/1 = SubResource("TileSetAtlasSource_002bp")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
+size = Vector2(17, 15)
+
 [node name="shed" type="Node2D" unique_id=749048912]
 script = ExtResource("1_pv6gf")
+shed_exit_pos = Vector2(347, 117)
 
 [node name="ExitDoor" type="Area2D" parent="." unique_id=298948239]
 position = Vector2(40, 78)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=971348969]
-position = Vector2(0, 1.125)
+position = Vector2(0, 0.625)
 shape = SubResource("RectangleShape2D_b8l2g")
 debug_color = Color(0.9764325, 0, 0.4154896, 0.41960785)
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=1967514296]
 scale = Vector2(0.0625, 0.0625)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAACAAAAAAABAAMAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAACAAAAAAADAAMAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAACAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAACAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAACAAAAAAABAAMAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAACAAAAAAADAAMAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAACAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAACAAAAAAAFAAUAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAP//AQAAAAAAAAAEAP//AQAAAAAAAAADAP//AQAAAAAAAAACAP//AQAAAAAAAAABAP//AQAAAAAAAAAAAP//AQAAAAAAAAD/////AQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAD//wQAAQAAAAAAAAD//wUAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAACAAUAAQAEAAEAAGADAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="PropsLayer" type="TileMapLayer" parent="." unique_id=621835752]
 scale = Vector2(0.0625, 0.0625)
-tile_map_data = PackedByteArray("AAADAAAAAAAAAAEAAAAEAAAAAAABAAEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAABAAEAAAAEAAIAAAAEAAUAAAADAAEAAAABAAUAAAAAAAEAAAAGAAYAAAAAAAIAAAAAAAQAAAABAAIAAAABAAQAAAA=")
+tile_map_data = PackedByteArray("AAADAAAAAAAAAAEAAAAEAAAAAAABAAEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAABAAEAAAAAAAEAAAAGAAYAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=1573333432]
@@ -203,9 +208,22 @@ position = Vector2(40, 66)
 zoom = Vector2(1.5, 1.5)
 position_smoothing_speed = 10.0
 
+[node name="CarrierSled" type="StaticBody2D" parent="WorldObjects" unique_id=1478510281]
+position = Vector2(61, 38)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/CarrierSled" unique_id=209103324]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("5_iuw15")
+hframes = 4
+frame = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/CarrierSled" unique_id=1177940141]
+position = Vector2(-1.5, 1.5)
+shape = SubResource("RectangleShape2D_d22o8")
+
 [node name="PropsLayer2" type="TileMapLayer" parent="." unique_id=15430214]
 scale = Vector2(0.0625, 0.0625)
-tile_map_data = PackedByteArray("AAABAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAADAAMAAAAAAAQAAAADAAMAABAFAAQAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAEAAEAAGABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD//wQAAQAAAAAAAAD//wMAAQAAAAAAAAD//wIAAQAAAAAAAAD//wEAAQAAAAAAAAD//wAAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAACAAQAAAACAAMAAAA=")
+tile_map_data = PackedByteArray("AAABAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAADAAMAAAAAAAQAAAADAAMAABACAAQAAAACAAMAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("5_uq5d1")]

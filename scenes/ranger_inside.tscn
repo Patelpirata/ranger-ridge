@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="6_05t2h"]
 [ext_resource type="Texture2D" uid="uid://duhydfwqv8ipi" path="res://assets/tiles/warehouse_props.png" id="6_gmi87"]
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="7_g3ypq"]
+[ext_resource type="Texture2D" uid="uid://bkooev60xdfjd" path="res://assets/sprites/trailmap.png" id="7_ying0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
 size = Vector2(9, 2.25)
@@ -183,6 +184,9 @@ size = Vector2(10, 2.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1asa"]
 size = Vector2(6, 5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fyud"]
+size = Vector2(12, 8)
+
 [node name="rangerhq" type="Node2D" unique_id=749048912]
 script = ExtResource("1_m2k34")
 ranger_exit_pos = Vector2(202, 155)
@@ -202,7 +206,7 @@ tile_set = SubResource("TileSet_1mp48")
 
 [node name="PropsLayer" type="TileMapLayer" parent="." unique_id=621835752]
 scale = Vector2(0.0625, 0.0625)
-tile_map_data = PackedByteArray("AAADAAAAAAAAAAEAAAAEAAAAAAABAAEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAABAAEAAAAEAAEAAAABAAUAAAAAAAEAAAAHAAYAAAADAAEAAAAAAAUAAAACAAEAAAACAAQAAAAEAAIAAAAFAAcAAAAAAAIAAAAGAAYAAAABAAEAAAADAAcAAAAAAAMAAAAEAAcAAAA=")
+tile_map_data = PackedByteArray("AAADAAAAAAAAAAEAAAAEAAAAAAABAAEAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAAAAAAAAAABAAEAAAAEAAEAAAABAAUAAAADAAEAAAAAAAUAAAAEAAIAAAAFAAcAAAAAAAIAAAAGAAYAAAAAAAMAAAAEAAcAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=1573333432]
@@ -255,6 +259,16 @@ frame = 6
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FaxMachine" unique_id=1832034300]
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_l1asa")
+
+[node name="TrailMap" type="StaticBody2D" parent="WorldObjects" unique_id=885287028]
+position = Vector2(25, 8)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/TrailMap" unique_id=695023184]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_ying0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/TrailMap" unique_id=1701129071]
+shape = SubResource("RectangleShape2D_7fyud")
 
 [node name="PropsLayer2" type="TileMapLayer" parent="." unique_id=15430214]
 scale = Vector2(0.0625, 0.0625)

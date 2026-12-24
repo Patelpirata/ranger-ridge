@@ -510,6 +510,13 @@ position = Vector2(338, 234)
 position = Vector2(5, 5.5)
 shape = SubResource("RectangleShape2D_jxot1")
 
+[node name="SnowdropPenTrigger" type="Area2D" parent="WorldObjects" unique_id=457687268]
+position = Vector2(338, 234)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/SnowdropPenTrigger" unique_id=369894385]
+position = Vector2(5, 5.5)
+shape = SubResource("RectangleShape2D_jxot1")
+
 [node name="Dorm" type="StaticBody2D" parent="WorldObjects" unique_id=1427617381]
 position = Vector2(377, 315)
 
@@ -543,6 +550,12 @@ position = Vector2(377, 317)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/DormDoor" unique_id=397531820]
 shape = SubResource("RectangleShape2D_jffpj")
+
+[node name="PensPembaSpot" type="Marker2D" parent="WorldObjects" unique_id=1970801306]
+position = Vector2(289, 201)
+
+[node name="PensMayaSpot" type="Marker2D" parent="WorldObjects" unique_id=828231445]
+position = Vector2(311, 239)
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("8_ftgxa")]
 

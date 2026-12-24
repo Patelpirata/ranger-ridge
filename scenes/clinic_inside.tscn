@@ -233,10 +233,10 @@ y_sort_enabled = true
 position = Vector2(65, 30)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/MayaNPC" unique_id=1992808696]
-offset = Vector2(0, -97.5)
 position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
+offset = Vector2(0, -97.5)
 hframes = 8
 vframes = 12
 frame = 16
@@ -249,10 +249,10 @@ y_sort_enabled = true
 position = Vector2(49, 31)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/DorjeNPC" unique_id=1231433114]
-offset = Vector2(0, -102.5)
 position = Vector2(0, 8.2)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
+offset = Vector2(0, -102.5)
 hframes = 8
 vframes = 12
 frame = 24
@@ -266,10 +266,10 @@ y_sort_enabled = true
 position = Vector2(74, 40)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=323373091]
-offset = Vector2(0, -97.5)
 position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
+offset = Vector2(0, -97.5)
 hframes = 8
 vframes = 12
 frame = 32
@@ -283,10 +283,10 @@ y_sort_enabled = true
 position = Vector2(40, 21)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/SoraLeopard" unique_id=918927448]
-offset = Vector2(0, -91.25)
 position = Vector2(0, 7.3)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
+offset = Vector2(0, -91.25)
 hframes = 8
 vframes = 12
 frame = 76
@@ -304,10 +304,7 @@ tile_map_data = PackedByteArray("AAABAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAADAAM
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("5_002bp")]
-visible = false
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("6_oiwp1")]
-visible = false
 
 [node name="FieldLogbookUI" parent="." unique_id=1953074778 instance=ExtResource("8_lof88")]
-visible = false

@@ -389,7 +389,7 @@
 		},
 		{
 			"id": "day2_night",
-			"unlock": "snowdrop_rescued",
+			"unlock": "act1_complete",
 			"title": "Day 2, night",
 			"lines": [
 				"Snow leopards in the sanctuary: ~0~ 1.",
@@ -397,9 +397,7 @@
 				"Nima was right. The calm ranger notices.",
 				"More leopards are sick up on Rhododendron Ridge.",
 				"Tomorrow, we go higher."
-			],
-			"bedtime": true,
-			"until": "act2_foothills_cutscene_done"
+			]
 		},
 		{
 			"id": "day3",
