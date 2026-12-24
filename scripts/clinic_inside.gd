@@ -206,12 +206,12 @@ func _on_exit_door_body_entered(body: Node) -> void:
 
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
-		get_tree().call_deferred("change_scene_to_file", _resolve_night_transition_scene())
+		ScreenManager.go(_resolve_night_transition_scene())
 	elif debated and not released and not GameState.syndicate_arrested \
 			and ResourceLoader.exists(WAREHOUSE_SCENE):
 		# K14: that night in Kathmandu, the ledger leads to the warehouse raid.
 		# The raid then plays the last night before the release (K7).
-		get_tree().call_deferred("change_scene_to_file", WAREHOUSE_SCENE)
+		ScreenManager.go(WAREHOUSE_SCENE)
 	elif debated and not released and not GameState.release_night_shown:
 		# K7: one last night before the release; the crew meets at the north gate at sunrise.
 		GameState.release_night_shown = true
@@ -219,16 +219,16 @@ func _on_exit_door_body_entered(body: Node) -> void:
 			"title": "THE LAST NIGHT",
 			"subtitle": "Snowdrop, Kanchen, Sora and Chomolung sleep in their pens one last time. At sunrise, they go home.",
 		}
-		get_tree().call_deferred("change_scene_to_file", _resolve_night_transition_scene())
+		ScreenManager.go(_resolve_night_transition_scene())
 	elif sora_done and not act3_seen:
 		if ResourceLoader.exists(act2_transition_scene):
 			GameState.act3_intro_seen = true
-			get_tree().call_deferred("change_scene_to_file", act2_transition_scene)
+			ScreenManager.go(act2_transition_scene)
 		else:
 			push_warning("Act II transition scene not found at " + act2_transition_scene)
-			get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
+			ScreenManager.go("res://scenes/sanctuary.tscn")
 	else:
-		get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
+		ScreenManager.go("res://scenes/sanctuary.tscn")
 
 func _on_maya_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if is_exiting or (dialogue_box and dialogue_box.is_active):

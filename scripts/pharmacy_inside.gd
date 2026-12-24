@@ -117,7 +117,7 @@ func _on_exit_entered(body: Node) -> void:
 		GameState.next_spawn_pos = plaza_return_pos
 	if "next_facing_offset" in GameState:
 		GameState.next_facing_offset = 0 # Facing down, away from the pharmacy
-	get_tree().call_deferred("change_scene_to_file", PLAZA_SCENE)
+	ScreenManager.go(PLAZA_SCENE)
 
 
 # --- Dr. Tenzin ---

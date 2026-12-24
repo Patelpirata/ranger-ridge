@@ -19,7 +19,7 @@ radius = 14.035668
 
 [node name="SanctuaryDorm" type="Node2D" unique_id=1136830949]
 script = ExtResource("1_y25f1")
-exit_spawn_pos = Vector2(377, 319)
+exit_spawn_pos = Vector2(377, 325)
 
 [node name="Room" type="Sprite2D" parent="." unique_id=1964451401]
 scale = Vector2(0.08, 0.08)
@@ -48,6 +48,7 @@ rotation = 0.43918937
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=769612294]
+y_sort_enabled = true
 
 [node name="Player" parent="WorldObjects" unique_id=1813383528 instance=ExtResource("2_aewam")]
 position = Vector2(-5.9999995, 21.999998)

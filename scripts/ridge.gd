@@ -556,7 +556,7 @@ func _on_south_exit_entered(body: Node) -> void:
 			GameState.next_spawn_pos = foothills_return_pos
 		if "next_facing_offset" in GameState:
 			GameState.next_facing_offset = 0 # Face Down, walking back south
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/foothills.tscn")
+	ScreenManager.go("res://scenes/foothills.tscn")
 
 
 # --- Glacier Pass (Act III) ---
@@ -598,4 +598,4 @@ func _on_north_pass_entered(body: Node) -> void:
 		GameState.next_spawn_pos = glacier_pass_entry_pos
 	if "next_facing_offset" in GameState:
 		GameState.next_facing_offset = 2 # Face Up, heading into the pass
-	get_tree().call_deferred("change_scene_to_file", glacier_pass_scene_path)
+	ScreenManager.go(glacier_pass_scene_path)

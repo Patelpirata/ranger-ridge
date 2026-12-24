@@ -579,7 +579,7 @@ func _on_pass_entrance_entered(body: Node) -> void:
 	is_transitioning = true
 	GameState.next_spawn_pos = pass_return_pos
 	GameState.next_facing_offset = 0 # Face down, heading back down the pass
-	get_tree().call_deferred("change_scene_to_file", pass_scene_path)
+	ScreenManager.go(pass_scene_path)
  
  
 # --- Dialogue ---

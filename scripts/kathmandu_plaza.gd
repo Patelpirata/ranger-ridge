@@ -176,7 +176,7 @@ func _on_pharmacy_door_entered(body: Node) -> void:
 		_stop_player_walk()
 		return
 	is_transitioning = true
-	get_tree().call_deferred("change_scene_to_file", PHARMACY_SCENE)
+	ScreenManager.go(PHARMACY_SCENE)
 
 
 # --- Jeep ---
@@ -190,7 +190,7 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 			item_toast.show_item("Get the serum from Dr. Tenzin first!", 3, 2.4)
 		return
 	is_transitioning = true
-	get_tree().call_deferred("change_scene_to_file", DRIVE_SCENE) # Drives home to the Clinic
+	ScreenManager.go(DRIVE_SCENE) # Drives home to the Clinic
 
 
 # --- NPCs ---

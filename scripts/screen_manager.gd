@@ -87,6 +87,9 @@ func _on_node_added(node: Node) -> void:
 	if node.get_parent() == get_tree().root and node != self and not node.scene_file_path.is_empty():
 		_set_aspect_for(node)
 		_schedule()
+		if _fade_in_pending:
+			_fade_in_pending = false
+			_fade_in.call_deferred()
 	elif node is Camera2D:
 		_schedule() # A camera created during play (e.g. for a cutscene)
 
@@ -210,3 +213,51 @@ func _fit_panel(panel: Control, max_width: float) -> void:
 		panel.anchor_right = float(layout[1])
 		panel.offset_left = float(layout[2])
 		panel.offset_right = float(layout[3])
+
+
+# --- Scene fades ---
+# ScreenManager.go(path) fades to black, changes scene, and the new scene fades in.
+# Used by every door and map exit. Cutscenes keep their own fades and change scene directly.
+
+const FADE_OUT_TIME := 0.25
+const FADE_IN_TIME := 0.3
+const FADE_COLOR := Color(0.02, 0.03, 0.06)
+
+var _fade_rect: ColorRect
+var _going := false
+var _fade_in_pending := false
+
+
+func go(scene_path: String) -> void:
+	if _going:
+		return # one change at a time, even if a door fires twice
+	_going = true
+	_ensure_fade()
+	var t := create_tween()
+	t.tween_property(_fade_rect, "color:a", 1.0, FADE_OUT_TIME)
+	await t.finished
+	_fade_in_pending = true
+	if get_tree().change_scene_to_file(scene_path) != OK:
+		push_warning("ScreenManager.go: couldn't open " + scene_path)
+		_fade_in_pending = false
+		_fade_in()
+	_going = false
+
+
+func _fade_in() -> void:
+	_ensure_fade()
+	await get_tree().process_frame # let the new scene place Rory and its camera first
+	create_tween().tween_property(_fade_rect, "color:a", 0.0, FADE_IN_TIME)
+
+
+func _ensure_fade() -> void:
+	if is_instance_valid(_fade_rect):
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 100 # above every scene's UI
+	add_child(layer)
+	_fade_rect = ColorRect.new()
+	_fade_rect.color = Color(FADE_COLOR, 0.0)
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade_rect)

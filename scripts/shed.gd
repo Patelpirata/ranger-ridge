@@ -62,7 +62,7 @@ func _on_exit_door_body_entered(body: Node) -> void:
 			GameState.next_facing_offset = 0 # Face Down away from the shed door
 		if not is_inside_tree():
 			return
-		get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
+		ScreenManager.go("res://scenes/sanctuary.tscn")
 
 
 func _on_pemba_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

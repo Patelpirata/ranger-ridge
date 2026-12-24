@@ -335,7 +335,7 @@ func _on_north_gate_entered(body: Node) -> void:
 	await get_tree().create_timer(transition_delay).timeout
 	if not is_inside_tree():
 		return
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/foothills.tscn")
+	ScreenManager.go("res://scenes/foothills.tscn")
 
 
 func _block_north_gate() -> void:
@@ -380,7 +380,7 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 		return
 
 	is_transitioning = true
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/jeep_drive.tscn")
+	ScreenManager.go("res://scenes/jeep_drive.tscn")
 
 func _on_pemba_interacted() -> void:
 	if _is_act3_sendoff():
@@ -511,7 +511,7 @@ func _on_door_entered(body: Node, target_scene: String) -> void:
 		await get_tree().create_timer(transition_delay).timeout
 		if not is_inside_tree():
 			return
-		get_tree().call_deferred("change_scene_to_file", target_scene)
+		ScreenManager.go(target_scene)
 
 
 func _on_dialogue_event(event_name: String) -> void:
@@ -773,7 +773,7 @@ func _finish_release() -> void:
 
 	if ResourceLoader.exists(epilogue_scene_path):
 		is_transitioning = true
-		get_tree().call_deferred("change_scene_to_file", epilogue_scene_path)
+		ScreenManager.go(epilogue_scene_path)
 		return
 
 	# No epilogue scene yet: fade back in and let the player wander.

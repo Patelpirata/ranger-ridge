@@ -835,7 +835,7 @@ func _on_south_exit_entered(body: Node) -> void:
 	is_transitioning = true
 	GameState.next_spawn_pos = ridge_return_pos
 	GameState.next_facing_offset = 0 # Face down, away from the pass
-	get_tree().call_deferred("change_scene_to_file", ridge_scene_path)
+	ScreenManager.go(ridge_scene_path)
 
 
 func _on_north_exit_entered(body: Node) -> void:
@@ -853,7 +853,7 @@ func _on_north_exit_entered(body: Node) -> void:
 	is_transitioning = true
 	GameState.next_spawn_pos = camp_entry_pos
 	GameState.next_facing_offset = 2 # Face up, into the camp
-	get_tree().call_deferred("change_scene_to_file", camp_scene_path)
+	ScreenManager.go(camp_scene_path)
 
 
 # --- Dialogue ---

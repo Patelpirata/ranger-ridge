@@ -350,7 +350,7 @@ func _on_north_ridge_entered(body: Node) -> void:
 		return
 
 	is_transitioning = true
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/ridge.tscn")
+	ScreenManager.go("res://scenes/ridge.tscn")
 
 
 func _play_dialogue(primary_key: String, fallback_key: String = "", fallback_lines: Array = []) -> void:
@@ -446,7 +446,7 @@ func _return_to_sanctuary() -> void:
 		GameState.next_spawn_pos = sanctuary_north_gate_return_pos
 	if "next_facing_offset" in GameState:
 		GameState.next_facing_offset = 0 # Face Down away from the North Gate
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/sanctuary.tscn")
+	ScreenManager.go("res://scenes/sanctuary.tscn")
 
 
 
