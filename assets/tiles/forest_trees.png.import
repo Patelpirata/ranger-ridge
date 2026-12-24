@@ -2,22 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rkxswu6lne78"
-path.s3tc="res://.godot/imported/forest_perimeter_4x4.png-895d5b14df42c7568704a607de2ae04c.s3tc.ctex"
-path.etc2="res://.godot/imported/forest_perimeter_4x4.png-895d5b14df42c7568704a607de2ae04c.etc2.ctex"
+uid="uid://bu42rfmierm4m"
+path="res://.godot/imported/forest_trees.png-59bbc7ec6a4fe6101511544aeccea5a8.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/forest_perimeter_4x4.png"
-dest_files=["res://.godot/imported/forest_perimeter_4x4.png-895d5b14df42c7568704a607de2ae04c.s3tc.ctex", "res://.godot/imported/forest_perimeter_4x4.png-895d5b14df42c7568704a607de2ae04c.etc2.ctex"]
+source_file="res://assets/tiles/forest_trees.png"
+dest_files=["res://.godot/imported/forest_trees.png-59bbc7ec6a4fe6101511544aeccea5a8.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

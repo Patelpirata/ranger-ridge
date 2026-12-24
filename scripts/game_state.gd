@@ -161,6 +161,7 @@ var leopards_released: bool = false
 var chomolung_pen_visited: bool = false # the night visit to Chomolung's pen (before the debate)
 var release_night_shown: bool = false # the "night before the release" transition has played
 var nima_snack_given: bool = false # Nima's tea and flatbread before the Kathmandu drive (D8)
+var north_gate_opened: bool = false # Rory first swung the north gate open in Act I
 var ledger_faxed: bool = false # Dr. Maya faxed the ledger to Dr. Tenzin (the warehouse raid)
 var syndicate_arrested: bool = false # the warehouse raid has played
 
@@ -385,6 +386,7 @@ func reset_to_defaults() -> void:
 	release_night_shown = false
 	ledger_faxed = false
 	nima_snack_given = false
+	north_gate_opened = false
 	syndicate_arrested = false
 	chomolung_pen_visited = false
 	night_caption = {}
@@ -494,6 +496,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"release_night_shown": release_night_shown,
 		"ledger_faxed": ledger_faxed,
 		"nima_snack_given": nima_snack_given,
+		"north_gate_opened": north_gate_opened,
 		"syndicate_arrested": syndicate_arrested,
 		"chomolung_pen_visited": chomolung_pen_visited,
 		"saved_at": int(Time.get_unix_time_from_system()),
@@ -568,6 +571,7 @@ func load_game() -> bool:
 	release_night_shown = bool(parsed.get("release_night_shown", false))
 	ledger_faxed = bool(parsed.get("ledger_faxed", false))
 	nima_snack_given = bool(parsed.get("nima_snack_given", false))
+	north_gate_opened = bool(parsed.get("north_gate_opened", false))
 	syndicate_arrested = bool(parsed.get("syndicate_arrested", false))
 	chomolung_pen_visited = bool(parsed.get("chomolung_pen_visited", false))
 

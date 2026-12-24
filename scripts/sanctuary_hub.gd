@@ -6,7 +6,7 @@ extends Node2D
 @onready var pemba_npc: Area2D = get_node_or_null("WorldObjects/PembaNPC")
 @onready var nima_npc: Area2D = get_node_or_null("WorldObjects/NimaNPC")
 @onready var dorje_npc: Area2D = get_node_or_null("WorldObjects/DorjeNPC")
-@onready var trail_sign: Area2D = get_node_or_null("WorldObjects/TrailSign")
+@onready var trail_sign: StaticBody2D = get_node_or_null("WorldObjects/TrailSign")
 @onready var clinic_door: Area2D = get_node_or_null("WorldObjects/ClinicDoor")
 @onready var ranger_door: Area2D = get_node_or_null("WorldObjects/RangerDoor")
 @onready var shed_door: Area2D = get_node_or_null("WorldObjects/ShedDoor")
@@ -30,7 +30,8 @@ var _nima_snack_active: bool = false
 var _nima_home: Vector2 = Vector2.ZERO
 ## Prayer flags tied across the north gate at the release (D10); stay there afterwards.
 const PRAYER_FLAGS_STRING := "res://assets/sprites/prayer_flags_string.png"
-@onready var north_gate_sprite: Sprite2D = get_node_or_null("WorldObjects/NorthGate")
+# The gate is a StaticBody2D with a Sprite2D child in sanctuary.tscn; either shape works.
+@onready var north_gate_sprite: Sprite2D = _sprite_of(get_node_or_null("WorldObjects/NorthGate"))
 
 # --- Release finale (Act III) ---
 ## Marker2D just inside the north gate where the team gathers. Optional.
@@ -128,11 +129,11 @@ func _ready() -> void:
 		_start_road_snack.call_deferred()
 	if bool(GameState.leopards_released):
 		_tie_prayer_flags(false) # still fluttering on the gate after the release
-		_open_north_gate()
 	if _is_release_time():
 		_stage_release()
 	elif _is_pen_night():
 		_start_pen_night() # last, so nothing above shows the sleeping crew again
+	_set_gate_open(not _gate_should_be_shut())
 
 
 # --- Chomolung in the Sanctuary (rescued in the blizzard, until the release finale) ---
@@ -314,6 +315,13 @@ func _on_north_gate_entered(body: Node) -> void:
 		return
 
 	is_transitioning = true
+	if not _gate_is_open():
+		# Act I: Rory swings the gate open herself the first time through.
+		_freeze_player(true)
+		await _swing_gate_open()
+		GameState.north_gate_opened = true
+		if not is_inside_tree():
+			return
 	await get_tree().create_timer(transition_delay).timeout
 	if not is_inside_tree():
 		return
@@ -1002,9 +1010,43 @@ func _tie_prayer_flags(from_inventory: bool) -> void:
 	sway.tween_property(flags, "skew", -0.06, 1.2).set_trans(Tween.TRANS_SINE)
 
 
-func _open_north_gate() -> void:
+## The gate opens twice in the story: Rory's first trip out in Act I, and the release
+## at the end of Act III. It stays shut while Chomolung is in the Sanctuary (from the
+## rescue until the release).
+func _gate_should_be_shut() -> bool:
+	if bool(GameState.leopards_released):
+		return false
+	if bool(GameState.chomolung_rescued) or _pen_night or _is_release_time():
+		return true
+	return not bool(GameState.north_gate_opened)
+
+
+func _gate_is_open() -> bool:
+	return north_gate_sprite != null and north_gate_sprite.frame == 1
+
+
+## Frame 0 = closed, frame 1 = open (north_gate.png, hframes 2).
+func _set_gate_open(open: bool) -> void:
 	if north_gate_sprite and north_gate_sprite.hframes * north_gate_sprite.vframes > 1:
-		north_gate_sprite.frame = 1
+		north_gate_sprite.frame = 1 if open else 0
+
+
+## A small shove, then the gate swings open. Used in Act I and at the release.
+func _swing_gate_open() -> void:
+	if north_gate_sprite == null or _gate_is_open():
+		return
+	var home := north_gate_sprite.position
+	var t := create_tween()
+	t.tween_property(north_gate_sprite, "position", home + Vector2(1, 0), 0.06)
+	t.tween_property(north_gate_sprite, "position", home + Vector2(-1, 0), 0.06)
+	t.tween_property(north_gate_sprite, "position", home, 0.06)
+	await t.finished
+	_set_gate_open(true)
+	await get_tree().create_timer(0.35).timeout
+
+
+func _open_north_gate() -> void:
+	_swing_gate_open()
 
 
 # --- Helpers for small walks ---

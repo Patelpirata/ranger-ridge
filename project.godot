@@ -12,10 +12,13 @@ config_version=5
 
 config/name="Ranger Ridge"
 run/main_scene="uid://bnrsbs3p4w1xe"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.043137256, 0.07058824, 0.16078432, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
+config/macos_native_icon="uid://con5ilps46edf"
+config/windows_native_icon="uid://cntnh86w23xe8"
 
 [autoload]
 
