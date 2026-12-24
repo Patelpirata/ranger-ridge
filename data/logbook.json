@@ -86,7 +86,6 @@
 			"hint": "Don’t get too close. Just watch.",
 			"show": "night:day2_night",
 			"until": "act2_foothills_cutscene_done",
-			"off": true,
 			"steps": [
 				{
 					"text": "Watch her from the fence",
@@ -99,8 +98,7 @@
 			"done": "pemba_foothills_talk",
 			"hint": "His cameras caught more in the foothills.",
 			"show": "act1_complete",
-			"until": "act2_foothills_cutscene_done",
-			"off": true
+			"until": "act2_foothills_cutscene_done"
 		},
 		{
 			"title": "Patrol the Pine Foothills",
@@ -136,10 +134,13 @@
 			"hint": "Pemba mentions Kanchen is too big.",
 			"show": "act2_clinic_debrief_done",
 			"until": "kanchen_rescued",
-			"off": true,
 			"steps": [
 				{
-					"text": "Go to Shed, grab sled",
+					"text": "Get rope from Pemba",
+					"done": "item:rope|has_carrier_sled"
+				},
+				{
+					"text": "Tie it to the sled in the Shed",
 					"done": "has_carrier_sled"
 				}
 			]
@@ -158,8 +159,7 @@
 			"done": "hq_cam5_checked",
 			"hint": "“You need to see this. Now.”",
 			"show": "act2_planting_cutscene_done",
-			"until": "tainted_bait_collected|sora_healed",
-			"off": true
+			"until": "tainted_bait_collected|sora_healed"
 		},
 		{
 			"title": "Find Sora on the Ridge",
@@ -195,8 +195,7 @@
 			"done": "pens_talk_done",
 			"hint": "Snowdrop’s pacing the fence again.",
 			"show": "sora_healed",
-			"until": "act3_bakhra_cutscene_done|summit_camp_cleared",
-			"off": true
+			"until": "act3_bakhra_cutscene_done|summit_camp_cleared"
 		},
 		{
 			"title": "Get ready for Glacier Pass",
@@ -204,7 +203,6 @@
 			"hint": "Thermal Goggles, radio, Alpine Bait, wire cutters, rope, first aid kit. Extra socks, because Nima insisted.",
 			"show": "sora_healed",
 			"until": "act3_bakhra_cutscene_done|summit_camp_cleared",
-			"off": true,
 			"steps": [
 				{
 					"text": "Study the trail map in Ranger HQ",

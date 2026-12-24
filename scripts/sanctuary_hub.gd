@@ -14,6 +14,11 @@ extends Node2D
 @onready var dorm_door: Area2D = get_node_or_null("WorldObjects/DormDoor")
 @onready var north_gate_exit: Area2D = get_node_or_null("WorldObjects/NorthGateExit")
 @onready var snowdrop_enclosure: Node2D = get_node_or_null("WorldObjects/SnowdropEnclosure")
+## 4.5: walking up to Snowdrop's pen on the morning of Day 3.
+@onready var snowdrop_pen_trigger: Area2D = get_node_or_null("WorldObjects/SnowdropPenTrigger")
+## 13.5: where Pemba and Dr. Maya stand at the pens after Sora is healed.
+@onready var pens_pemba_spot: Node2D = get_node_or_null("WorldObjects/PensPembaSpot")
+@onready var pens_maya_spot: Node2D = get_node_or_null("WorldObjects/PensMayaSpot")
 @onready var kanchen_enclosure: Node2D = get_node_or_null("WorldObjects/KanchenEnclosure")
 @onready var sora_enclosure: Node2D = get_node_or_null("WorldObjects/SoraEnclosure")
 @onready var chomolung_enclosure: Node2D = get_node_or_null("WorldObjects/ChomolungEnclosure")
@@ -133,6 +138,11 @@ func _ready() -> void:
 		_start_road_snack.call_deferred()
 	if bool(GameState.leopards_released):
 		_tie_prayer_flags(false) # still fluttering on the gate after the release
+	if snowdrop_pen_trigger:
+		snowdrop_pen_trigger.body_entered.connect(_on_snowdrop_pen_entered)
+	if _pens_talk_due():
+		_stage_pens()
+
 	if _is_release_time():
 		_stage_release()
 	elif _is_radio_morning():
@@ -331,6 +341,12 @@ func _on_north_gate_entered(body: Node) -> void:
 	if _gear_up_due():
 		_night_turn_back("Pemba's waving you over by Ranger HQ.")
 		return
+	if _pemba_talk_due():
+		_night_turn_back("Pemba's waiting for you by Ranger HQ.")
+		return
+	if _glacier_prep_due():
+		_night_turn_back("Get ready first: the trail map in Ranger HQ, your pack with Dr. Maya, and a word with Elder Dorje.")
+		return
 
 	is_transitioning = true
 	if not _gate_is_open():
@@ -400,6 +416,14 @@ func _gear_up_due() -> bool:
 func _on_pemba_interacted() -> void:
 	if _gear_up_due():
 		_start_formatted_dialogue("act1_pemba_gear")
+		return
+	if _pemba_talk_due():
+		_start_formatted_dialogue("act2_pemba_ready")
+		return
+	if _pens_talk_due():
+		if maya_release is Area2D:
+			_face_npc_toward_player(maya_release as Area2D, MAYA_ROW)
+		_start_formatted_dialogue("act3_pens_talk")
 		return
 	if _is_act3_sendoff():
 		_start_formatted_dialogue("act3_sendoff_pemba")
@@ -554,6 +578,16 @@ func _on_dialogue_event(event_name: String) -> void:
 			pending_toast_frame = 5
 		"gear_up_done":
 			GameState.pemba_gear_collected = true
+		"pemba_ready_done":
+			GameState.pemba_foothills_talk = true
+		"pens_talk_done":
+			GameState.pens_talk_done = true
+		"gear_packed":
+			GameState.gear_packed_with_maya = true
+			GameState.check_glacier_prep()
+		"dorje_briefing_done":
+			GameState.dorje_chomolung_heard = true
+			GameState.check_glacier_prep()
 		"give_act1_gear":
 			if not GameState.has_item("wire_cutters"):
 				GameState.add_item("wire_cutters", 1)
@@ -601,6 +635,10 @@ func _on_dialogue_finished() -> void:
 		_goodnight_active = false
 		_end_goodnight()
 		return
+	if _snowdrop_visit_active:
+		_snowdrop_visit_active = false
+		_end_snowdrop_visit()
+		return
 	if _radio_active:
 		_radio_active = false
 		_end_radio_news()
@@ -614,6 +652,8 @@ func _on_dialogue_finished() -> void:
 		if sprite:
 			sprite.frame = active_npc_row * 8
 		active_npc = null
+	if _pens_staged:
+		_face_pens_spots() # back to their marker facing (Maya up, Pemba right)
 
 	if pending_toast_text != "" and item_toast:
 		var msg: String = pending_toast_text
@@ -622,6 +662,115 @@ func _on_dialogue_finished() -> void:
 		_check_bedtime(3.0) # after that toast has had its moment
 	else:
 		_check_bedtime(0.4)
+
+
+# --- 2.5 / 5A / 4.5: the mornings of Act I and early Act II ---
+
+## 5A Talk with Pemba: after Snowdrop is with Dr. Maya, Pemba waits by Ranger HQ until
+## Rory talks to him ("Ready, partner?"); then he heads up the trail for the patrol.
+func _pemba_talk_due() -> bool:
+	return bool(GameState.act1_complete) and not bool(GameState.pemba_foothills_talk) \
+		and not bool(GameState.act2_foothills_cutscene_done)
+
+
+## 4.5 Visit Snowdrop before breakfast: the morning after Night 2. Optional.
+func _snowdrop_visit_due() -> bool:
+	return GameState.nights_written.has("day2_night") and not bool(GameState.snowdrop_morning_visit) \
+		and not bool(GameState.act2_foothills_cutscene_done)
+
+
+var _snowdrop_visit_active := false
+
+
+func _on_snowdrop_pen_entered(body: Node) -> void:
+	if body != player or _snowdrop_visit_active or is_transitioning or not _snowdrop_visit_due():
+		return
+	if dialogue_box and dialogue_box.is_active:
+		return
+	_snowdrop_visit_active = true
+	_stop_and_freeze_player()
+	var cam: Camera2D = player.get_node_or_null("Camera2D") if player else null
+	if cam and snowdrop_enclosure:
+		var look := (snowdrop_enclosure.global_position - player.global_position) * 0.6
+		create_tween().tween_property(cam, "offset", look, 1.0).set_trans(Tween.TRANS_SINE)
+	await get_tree().create_timer(0.9).timeout
+	if is_inside_tree() and dialogue_box:
+		dialogue_box.start_dialogue(DialogueLoader.get_conversation("act2_snowdrop_morning"))
+
+
+func _end_snowdrop_visit() -> void:
+	GameState.snowdrop_morning_visit = true
+	var cam: Camera2D = player.get_node_or_null("Camera2D") if player else null
+	if cam:
+		create_tween().tween_property(cam, "offset", Vector2.ZERO, 0.8).set_trans(Tween.TRANS_SINE)
+	if player and "is_frozen" in player:
+		player.is_frozen = false
+
+
+# --- 13.5 / 13.6: after Sora is healed, before Glacier Pass ---
+
+const MAYA_ROW := 2
+const PEMBA_ROW := 4
+var _pens_staged := false
+
+
+## 13.5 Talk with Pemba at the pens: Pemba (facing right) and Dr. Maya (facing up) stand
+## at PensPembaSpot and PensMayaSpot until the talk is done.
+func _pens_talk_due() -> bool:
+	return bool(GameState.sora_healed) and not bool(GameState.pens_talk_done) \
+		and not bool(GameState.act3_bakhra_cutscene_done) and not bool(GameState.chomolung_rescued)
+
+
+## 13.6 Get ready for Glacier Pass: the north gate waits until all three steps are done.
+func _glacier_prep_due() -> bool:
+	return bool(GameState.sora_healed) and not bool(GameState.glacier_prep_done) \
+		and not bool(GameState.act3_bakhra_cutscene_done) and not bool(GameState.summit_camp_cleared) \
+		and not bool(GameState.chomolung_rescued)
+
+
+func _stage_pens() -> void:
+	_pens_staged = true
+	if pemba_npc and pens_pemba_spot:
+		pemba_npc.global_position = pens_pemba_spot.global_position
+	if maya_release:
+		if pens_maya_spot:
+			maya_release.global_position = pens_maya_spot.global_position
+		maya_release.visible = true
+		var maya_area := maya_release as Area2D
+		if maya_area:
+			maya_area.input_pickable = true
+			if not maya_area.input_event.is_connected(_on_pens_maya_input):
+				maya_area.input_event.connect(_on_pens_maya_input)
+	_face_pens_spots()
+
+
+func _face_pens_spots() -> void:
+	_set_sheet_frame(_sprite_of(pemba_npc), PEMBA_ROW, 6) # facing right
+	_set_sheet_frame(_sprite_of(maya_release), MAYA_ROW, 2) # facing up
+
+
+func _on_pens_maya_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if is_transitioning or (dialogue_box and dialogue_box.is_active) or not maya_release.visible:
+		return
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if player == null or player.global_position.distance_to(maya_release.global_position) > interact_distance:
+		return
+	get_viewport().set_input_as_handled()
+	if "has_tap_target" in player:
+		player.has_tap_target = false
+	if "is_moving_to_tap" in player:
+		player.is_moving_to_tap = false
+	active_npc = maya_release as Area2D
+	active_npc_row = MAYA_ROW
+	_face_npc_toward_player(maya_release as Area2D, MAYA_ROW)
+	if not bool(GameState.pens_talk_done):
+		_face_npc_toward_player(pemba_npc, PEMBA_ROW)
+		_start_formatted_dialogue("act3_pens_talk")
+	elif not bool(GameState.gear_packed_with_maya):
+		_start_formatted_dialogue("act3_pack_gear")
+	else:
+		_start_formatted_dialogue("act3_maya_pass_reminder")
 
 
 # --- Act III: release finale at the north gate ---

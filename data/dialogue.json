@@ -456,6 +456,11 @@
 			"text": "Take my Thermal Goggles. Flip them on up on the ridge to cut through the whiteout and spot warm tracks."
 		},
 		{
+			"speaker": "Pemba:",
+			"text": "And Kanchen's way too big for Snowdrop's carrier. Take this rope, tie it to the sled in the Shed, and haul the big enclosure up.",
+			"event": "give_rope"
+		},
+		{
 			"speaker": "Dr. Maya:",
 			"text": "Check the night-vision monitor in Ranger HQ first, <player>, then bring Kanchen down safely."
 		}
@@ -833,23 +838,11 @@
 		},
 		{
 			"speaker": "Pemba:",
-			"text": "Bad news, though. My ridge camera caught Vex and Lina up there. They left something on a rock near the boulders."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "A few minutes later, a smaller leopard crept in and ate it. Then she wandered off... wobbly."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "The second heat signature from the HQ monitor! That has to be Sora."
+			"text": "Bad news, though. My ridge camera caught something last night. <player>, you need to see this. Now."
 		},
 		{
 			"speaker": "Dr. Maya:",
-			"text": "If that bait was laced, she's in danger. Goggles on, back up the Ridge, and bring her straight here, <player>!"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Oh, and watch out for a goat. Don't ask. Just... watch out for the goat."
+			"text": "Go with Pemba to Ranger HQ. Quickly."
 		}
 	],
 	"act2_maya_find_sora": [
@@ -1849,7 +1842,8 @@
 		},
 		{
 			"speaker": "Elder Dorje:",
-			"text": "...Good."
+			"text": "...Good.",
+			"event": "dorje_briefing_done"
 		}
 	],
 	"act3_sendoff_pemba": [
@@ -2044,6 +2038,164 @@
 			"speaker": "Pemba:",
 			"event": "gear_up_done",
 			"text": "...Hopefully you won't need those."
+		}
+	],
+	"act2_snowdrop_morning": [
+		{
+			"speaker": "",
+			"text": "<player> goes out to the pens before breakfast, while the sky is still pale pink. Snowdrop is curled up on her straw, her tail wrapped over her nose."
+		},
+		{
+			"speaker": "",
+			"text": "<player> stops a few steps from the fence and just watches. Snowdrop lifts her head, yawns, showing very sharp teeth, and puts her head back down."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Good morning to you too."
+		}
+	],
+	"act2_pemba_ready": [
+		{
+			"speaker": "Pemba:",
+			"text": "Ready, partner? My new camera caught boot prints on the north trail last night. Big ones, zigzag soles. Not ours."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Ready.",
+			"event": "pemba_ready_done"
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "Then let's go. I'll meet you up in the Pine Foothills."
+		}
+	],
+	"act2_pemba_rope": [
+		{
+			"speaker": "Pemba:",
+			"text": "Wait, you'll need this. Kanchen's too big for the little carrier. Tie this rope to the sled in the Shed.",
+			"event": "give_rope"
+		}
+	],
+	"act2_sled_ready": [
+		{
+			"speaker": "",
+			"text": "<player> ties Pemba's rope to the sled and straps the big portable enclosure on top. Metal bars, a padded floor, and a door that slides shut."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Heavy. But big enough for the king of the Ridge."
+		}
+	],
+	"act2_hq_camera_cam5": [
+		{
+			"speaker": "Pemba:",
+			"text": "CAM 5, upper ledges, last night. Watch.",
+			"event": "cam5_start"
+		},
+		{
+			"speaker": "",
+			"text": "Two figures creep into the frame. Vex and Lina. And... a goat?"
+		},
+		{
+			"speaker": "",
+			"text": "Lina sets something on a rock, gloves on, and backs away fast.",
+			"event": "cam5_bait"
+		},
+		{
+			"speaker": "",
+			"text": "Then they're gone, back up the mountain.",
+			"event": "cam5_leave"
+		},
+		{
+			"speaker": "",
+			"text": "A few minutes later, a smaller leopard slinks in. She sniffs the rock... and eats.",
+			"event": "cam5_sora"
+		},
+		{
+			"speaker": "",
+			"text": "Then she wanders off. Wobbly.",
+			"event": "cam5_wobble"
+		},
+		{
+			"speaker": "<player>:",
+			"text": "The second heat signature from the monitor! That has to be Sora."
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "If that bait was laced, she's in trouble. Goggles on, back up the Ridge. Fast."
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "Oh, and watch out for the goat. Don't ask. Just... watch out for the goat."
+		}
+	],
+	"act3_pens_talk": [
+		{
+			"speaker": "",
+			"text": "Kanchen has climbed the tallest rock in his pen and is staring up at the Ridge, his long tail twitching. Even Sora, still a little wobbly, lifts her head to look."
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "They do that all day. Snowdrop's been pacing since her paw got better. Kanchen climbs that rock every morning and just... stares."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "But they're safe in there. Nobody can poison them in there."
+		},
+		{
+			"speaker": "",
+			"text": "Pemba watches Snowdrop reach the corner of the fence, turn around and start back again."
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "...Safe isn't the same as happy."
+		},
+		{
+			"speaker": "",
+			"text": "Dr. Maya stands at the fence, looking more tired than <player> has ever seen her."
+		},
+		{
+			"speaker": "Dr. Maya:",
+			"text": "Three snow leopards in one week. I've been doing this for ten years, <player>. I've never had three in one week."
+		},
+		{
+			"speaker": "Dr. Maya:",
+			"text": "Every time I open that gate and send one home, I wonder if I'm sending it back to a snare.",
+			"event": "pens_talk_done"
+		}
+	],
+	"act3_trail_map": [
+		{
+			"speaker": "",
+			"text": "The big paper map of the valley covers half the wall. Red pins mark Pemba's cameras."
+		},
+		{
+			"speaker": "",
+			"text": "<player> traces the route with a finger: up the north trail, through the Pine Foothills, across Rhododendron Ridge, then up through a narrow gap between two mountains, where the ice never melts."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Glacier Pass. I could find it with my eyes closed.",
+			"event": "trail_map_done"
+		}
+	],
+	"act3_pack_gear": [
+		{
+			"speaker": "Dr. Maya:",
+			"text": "Backpack, <player>. Let me check it. Twice."
+		},
+		{
+			"speaker": "",
+			"text": "Thermal Goggles. Radio. Alpine Bait. Wire cutters. Rope. A first aid kit. Extra socks, because Nima insisted."
+		},
+		{
+			"speaker": "Dr. Maya:",
+			"text": "The Syndicate's camp is somewhere past Glacier Pass. Find the camp. Radio us. Don't take chances.",
+			"event": "gear_packed"
+		},
+		{
+			"speaker": "<player>:",
+			"text": "I won't."
 		}
 	]
 }

@@ -391,6 +391,10 @@ func _on_bait_spot_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
 		if item_toast:
 			item_toast.show_item("Check the night-vision monitor in Ranger HQ first.", 7, 2.6)
 		return
+	if not bool(GameState.has_carrier_sled) and not bool(GameState.kanchen_rescued):
+		if item_toast:
+			item_toast.show_item("Kanchen's too big for the small carrier. Get the sled from the Shed.", 3, 2.8)
+		return
 	if GameState.alpine_bait_count <= 0:
 		if item_toast:
 			item_toast.show_item("Out of Alpine Bait! Visit Nima at the Sanctuary.", 5, 2.5)

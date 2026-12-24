@@ -10,6 +10,9 @@ extends Node2D
 @onready var pemba_npc: Area2D = get_node_or_null("WorldObjects/PembaNPC")
 @onready var pemba_sprite: Sprite2D = get_node_or_null("WorldObjects/PembaNPC/Sprite2D")
 @onready var exit_door: Area2D = get_node_or_null("ExitDoor")
+## 7.5: the carrier sled. Rory ties Pemba's rope to it and takes it (has_carrier_sled).
+@onready var carrier_sled: CollisionObject2D = get_node_or_null("WorldObjects/CarrierSled")
+var _tying_sled := false
 
 var is_exiting: bool = false
 var pending_toast_text: String = ""
@@ -33,6 +36,11 @@ func _ready() -> void:
 
 	if exit_door:
 		exit_door.body_entered.connect(_on_exit_door_body_entered)
+
+	if carrier_sled:
+		carrier_sled.input_pickable = true
+		carrier_sled.input_event.connect(_on_sled_input_event)
+		carrier_sled.visible = not bool(GameState.has_carrier_sled) # Rory took it up the Ridge
 
 	if pemba_npc:
 		pemba_npc.input_event.connect(_on_pemba_input_event)
@@ -105,6 +113,30 @@ func _get_current_pemba_assignment_id() -> String:
 	return "act1_meet_pemba"
 
 
+func _on_sled_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if is_exiting or (dialogue_box and dialogue_box.is_active) or not carrier_sled.visible:
+		return
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if player == null or player.global_position.distance_to(carrier_sled.global_position) > interact_distance:
+		return
+	get_viewport().set_input_as_handled()
+	if "has_tap_target" in player:
+		player.has_tap_target = false
+	if "is_moving_to_tap" in player:
+		player.is_moving_to_tap = false
+	if not bool(GameState.act2_clinic_debrief_done):
+		if item_toast:
+			item_toast.show_item("The big carrier sled, for the big cats.", 3, 2.4)
+		return
+	if not GameState.has_item("rope"):
+		if item_toast:
+			item_toast.show_item("It needs a rope to pull it. Pemba has one.", 4, 2.6, GameState.get_item_icon("rope"))
+		return
+	_tying_sled = true
+	dialogue_box.start_dialogue(DialogueLoader.get_conversation("act2_sled_ready"))
+
+
 func _on_dialogue_event(event_name: String) -> void:
 	match event_name:
 		"give_bait", "refill_bait":
@@ -115,6 +147,14 @@ func _on_dialogue_event(event_name: String) -> void:
 
 
 func _on_dialogue_finished() -> void:
+	if _tying_sled:
+		_tying_sled = false
+		GameState.has_carrier_sled = true
+		if carrier_sled:
+			carrier_sled.visible = false
+		if item_toast:
+			item_toast.show_item("Got the Carrier Sled!", 3, 2.6)
+		return
 	if pending_toast_text != "" and item_toast:
 		var msg := pending_toast_text
 		pending_toast_text = ""

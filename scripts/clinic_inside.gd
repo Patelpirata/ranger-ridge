@@ -152,7 +152,7 @@ func _start_planting_cutscene() -> void:
 func _finish_planting_cutscene() -> void:
 	if "act2_planting_cutscene_done" in GameState:
 		GameState.act2_planting_cutscene_done = true
-	_update_clinic_crew_state()
+	# Pemba stays for his report ("You need to see this"); next visit he's in Ranger HQ (9.5).
 	if cutscene:
 		await cutscene.finish()
 		cutscene.queue_free()
@@ -284,6 +284,14 @@ func _on_dialogue_event(event_name: String) -> void:
 		cutscene.handle_event(event_name)
 		return
 	match event_name:
+		"give_rope": # 7.5: Pemba's rope for the carrier sled
+			if not GameState.has_item("rope"):
+				GameState.add_item("rope", 1)
+			if item_toast:
+				item_toast.show_item("Got Rope!", 4, 2.4, GameState.get_item_icon("rope"))
+		"gear_packed": # 13.6: packed for Glacier Pass with Dr. Maya
+			GameState.gear_packed_with_maya = true
+			GameState.check_glacier_prep()
 		"start_assignment_1":
 			if "maya_clinic_intro_done" in GameState:
 				GameState.maya_clinic_intro_done = true
@@ -391,6 +399,10 @@ func _get_current_maya_assignment_id() -> String:
 	var debated := "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
 	if chomolung_saved:
 		return "act3_maya_release_reminder" if debated else "act3_clinic_debate"
+	# 13.6: Dr. Maya checks Rory's pack before Glacier Pass.
+	if bool(GameState.sora_healed) and not bool(GameState.gear_packed_with_maya) \
+			and not bool(GameState.act3_bakhra_cutscene_done):
+		return "act3_pack_gear"
 	if sora_saved and act1_done and "act3_intro_seen" in GameState and bool(GameState.act3_intro_seen):
 		return "act3_maya_pass_reminder"
 

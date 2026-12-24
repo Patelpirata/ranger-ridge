@@ -38,6 +38,13 @@ const ITEM_CATALOG := {
 		"icon_frame": 5,
 		"description": "Scented pouch that lures shy snow leopards out of cover."
 	},
+	"rope": {
+		"name": "Rope",
+		"category": "tool",
+		"icon_frame": 4,
+		"icon_path": "res://assets/sprites/rope.png",
+		"description": "Strong rope from Pemba. Pulls the carrier sled and ties gear down on steep trails."
+	},
 	"wire_cutters": {
 		"name": "Wire Cutters",
 		"category": "tool",
@@ -321,6 +328,8 @@ func get_prop_icon(frame: int) -> AtlasTexture:
 func where_is(who: String) -> String:
 	match who:
 		"maya":
+			if sora_healed and not pens_talk_done and not act3_bakhra_cutscene_done and not chomolung_rescued:
+				return "sanctuary" # 13.5: at the pens with Pemba
 			if act3_debate_done and not leopards_released:
 				return "sanctuary" # Waiting at the north gate for the release
 			return "clinic"
@@ -328,11 +337,14 @@ func where_is(who: String) -> String:
 			if not act1_complete:
 				return "sanctuary"
 			if not act2_foothills_cutscene_done:
-				return "foothills" # On patrol with Rory
+				# 5A: waits by Ranger HQ until Rory talks to him, then heads up for the patrol.
+				return "foothills" if pemba_foothills_talk else "sanctuary"
 			if not act2_clinic_debrief_done:
 				return "clinic" # Debrief
 			if not kanchen_rescued:
 				return "ranger_hq" # Running the night-vision monitor
+			if act2_planting_cutscene_done and not hq_cam5_checked and not tainted_bait_collected:
+				return "ranger_hq" # 9.5: showing Rory the CAM 5 footage
 			if not sora_healed:
 				return "clinic" # Watching over Sora
 			if not act3_bakhra_cutscene_done:
@@ -735,6 +747,12 @@ func bedtime_entry() -> Dictionary:
 
 func is_bedtime() -> bool:
 	return not bedtime_entry().is_empty()
+
+
+## 13.6: all three Glacier Pass steps done (trail map, pack with Maya, Dorje's talk).
+func check_glacier_prep() -> void:
+	if trail_map_studied and gear_packed_with_maya and dorje_chomolung_heard:
+		glacier_prep_done = true
 
 
 func _assignment_flags() -> Dictionary:
