@@ -161,9 +161,12 @@ position = Vector2(0, -1.25)
 shape = SubResource("RectangleShape2D_b8l2g")
 
 [node name="KanchenLeopard" type="Area2D" parent="WorldObjects" unique_id=1771381190]
+y_sort_enabled = true
 position = Vector2(285, 65)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/KanchenLeopard" unique_id=1865201656]
+offset = Vector2(0, -92.5)
+position = Vector2(0, 7.4)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_sbpyy")
 hframes = 8
@@ -186,9 +189,12 @@ vframes = 12
 shape = SubResource("RectangleShape2D_7fyud")
 
 [node name="SoraLeopard" type="Area2D" parent="WorldObjects" unique_id=1007696755]
+y_sort_enabled = true
 position = Vector2(190, 235)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/SoraLeopard" unique_id=1373058526]
+offset = Vector2(0, -93.75)
+position = Vector2(0, 7.5)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_sbpyy")
 hframes = 8
@@ -226,6 +232,7 @@ position = Vector2(312, 40)
 shape = SubResource("RectangleShape2D_ujyrb")
 
 [node name="PlantingCutscene" type="Node2D" parent="WorldObjects" unique_id=2081244218]
+y_sort_enabled = true
 visible = false
 
 [node name="Lina" type="Sprite2D" parent="WorldObjects/PlantingCutscene" unique_id=1384928525]

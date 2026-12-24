@@ -78,10 +78,13 @@ position = Vector2(112, 319)
 zoom = Vector2(1.5, 1.5)
 
 [node name="SnowDrop" type="Area2D" parent="WorldObjects" unique_id=1808919899]
+y_sort_enabled = true
 position = Vector2(355, 37)
 script = ExtResource("4_5bm32")
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/SnowDrop" unique_id=386270418]
+offset = Vector2(0, -97.5)
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_lpspw")
 hframes = 8
@@ -100,10 +103,13 @@ position = Vector2(6, 5.5)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="DorjeNPC" type="Area2D" parent="WorldObjects" unique_id=387197035]
+y_sort_enabled = true
 z_index = 2
 position = Vector2(150, 252)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/DorjeNPC" unique_id=1688779293]
+offset = Vector2(0, -207.5)
+position = Vector2(0, 16.6)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_lpspw")
 centered = false
@@ -175,9 +181,12 @@ position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_d22o8")
 
 [node name="VexNPC" type="Area2D" parent="WorldObjects" unique_id=1391992131]
+y_sort_enabled = true
 position = Vector2(336, 62)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/VexNPC" unique_id=1830023774]
+offset = Vector2(0, -101.25)
+position = Vector2(0, 8.1)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_lpspw")
 hframes = 8
@@ -189,9 +198,12 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_r7y2a")
 
 [node name="LinaNPC" type="Area2D" parent="WorldObjects" unique_id=1092066108]
+y_sort_enabled = true
 position = Vector2(364, 62)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/LinaNPC" unique_id=1951210241]
+offset = Vector2(0, -102.5)
+position = Vector2(0, 8.2)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_lpspw")
 hframes = 8
@@ -203,9 +215,12 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_enj1u")
 
 [node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=1454282732]
+y_sort_enabled = true
 position = Vector2(350, 125)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=1897316491]
+offset = Vector2(0, -97.5)
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_lpspw")
 hframes = 8
@@ -231,6 +246,7 @@ position = Vector2(8.5, 1.5)
 shape = SubResource("RectangleShape2D_1qaca")
 
 [node name="Snares" type="Node2D" parent="WorldObjects" unique_id=541024869]
+y_sort_enabled = true
 
 [node name="Snare1" type="Area2D" parent="WorldObjects/Snares" unique_id=1453767802]
 position = Vector2(200, 107)

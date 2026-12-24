@@ -169,10 +169,12 @@ tile_set = SubResource("TileSet_mp421")
 [node name="WorldObjects" type="Node2D" parent="." unique_id=544987945]
 
 [node name="Jeep" type="Area2D" parent="WorldObjects" unique_id=132007295]
+y_sort_enabled = true
 position = Vector2(88, 104)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Jeep" unique_id=509399032]
-position = Vector2(-54, 1)
+offset = Vector2(0, -287.5)
+position = Vector2(-54, 24)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_d7wee")
 hframes = 4
@@ -184,12 +186,14 @@ position = Vector2(-54, 13)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="MarketStall" type="Sprite2D" parent="WorldObjects" unique_id=567686242]
-position = Vector2(219, 105)
+offset = Vector2(0, -665)
+position = Vector2(219, 118.3)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("3_mp421")
 
 [node name="Pharmacy" type="Sprite2D" parent="WorldObjects" unique_id=1154845693]
-position = Vector2(129, 95)
+offset = Vector2(0, -820)
+position = Vector2(129, 119.6)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("4_w4ugu")
 
@@ -200,9 +204,12 @@ position = Vector2(62, 122)
 zoom = Vector2(1.5, 1.5)
 
 [node name="Krishna" type="Area2D" parent="WorldObjects" unique_id=1929091766]
+y_sort_enabled = true
 position = Vector2(201, 107)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Krishna" unique_id=962227169]
+offset = Vector2(0, -187.5)
+position = Vector2(0, 7.5)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_w28ft")
 hframes = 8
@@ -213,9 +220,12 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_r7y2a")
 
 [node name="Sabitri" type="Area2D" parent="WorldObjects" unique_id=1134015267]
+y_sort_enabled = true
 position = Vector2(170, 103)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Sabitri" unique_id=168572944]
+offset = Vector2(0, -192.5)
+position = Vector2(0, 7.7)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_w28ft")
 hframes = 8
@@ -227,9 +237,12 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_ujyrb")
 
 [node name="HariBaba" type="Area2D" parent="WorldObjects" unique_id=1972455579]
+y_sort_enabled = true
 position = Vector2(72, 94)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/HariBaba" unique_id=147440590]
+offset = Vector2(0, -192.5)
+position = Vector2(0, 7.7)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_w28ft")
 hframes = 8
@@ -241,9 +254,12 @@ position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_l1asa")
 
 [node name="Asha" type="Area2D" parent="WorldObjects" unique_id=1016911796]
+y_sort_enabled = true
 position = Vector2(99, 141)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Asha" unique_id=151934029]
+offset = Vector2(0, -185)
+position = Vector2(0, 7.4)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_w28ft")
 hframes = 8
@@ -255,9 +271,12 @@ position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_b8l2g")
 
 [node name="Bikash" type="Area2D" parent="WorldObjects" unique_id=960153389]
+y_sort_enabled = true
 position = Vector2(116, 140)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Bikash" unique_id=12358037]
+offset = Vector2(0, -195)
+position = Vector2(0, 7.8)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_w28ft")
 hframes = 8

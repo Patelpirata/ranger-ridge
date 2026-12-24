@@ -238,9 +238,12 @@ position = Vector2(89, 139)
 zoom = Vector2(1.5, 1.5)
 
 [node name="TenzinNPC" type="Area2D" parent="WorldObjects" unique_id=1709507571]
+y_sort_enabled = true
 position = Vector2(86, 71)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/TenzinNPC" unique_id=2134469321]
+offset = Vector2(0, -324)
+position = Vector2(0, 8.1)
 scale = Vector2(0.025, 0.025)
 texture = ExtResource("5_rm2ee")
 hframes = 8
@@ -250,7 +253,8 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="Fax" type="Sprite2D" parent="WorldObjects" unique_id=565280297]
-position = Vector2(41, 67)
+offset = Vector2(0, -240)
+position = Vector2(41, 71.8)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("6_rm2ee")
 hframes = 4

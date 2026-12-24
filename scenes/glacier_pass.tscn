@@ -13,7 +13,7 @@
 [ext_resource type="TileSet" uid="uid://bku3xlhdeepji" path="res://assets/tiles/forest_trees.tres" id="8_acxkd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d22o8"]
-size = Vector2(25, 7)
+size = Vector2(25, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
 size = Vector2(14, 7)
@@ -66,7 +66,7 @@ zoom = Vector2(1.5, 1.5)
 position = Vector2(229, 350)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/SouthExit" unique_id=172461187]
-position = Vector2(2.5, 6.5)
+position = Vector2(2.5, 3.5)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="NorthExit" type="Area2D" parent="WorldObjects" unique_id=946575927]

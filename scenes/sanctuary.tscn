@@ -110,7 +110,7 @@ sources/4 = SubResource("TileSetAtlasSource_ftgxa")
 size = Vector2(11, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
-size = Vector2(44, 20)
+size = Vector2(52, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7y2a"]
 size = Vector2(3, 20)
@@ -134,7 +134,7 @@ size = Vector2(10, 15)
 size = Vector2(12, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4te1b"]
-size = Vector2(10, 5)
+size = Vector2(10, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8rb7t"]
 size = Vector2(34.5, 17)
@@ -241,41 +241,47 @@ shape = SubResource("RectangleShape2D_b8l2g")
 debug_color = Color(7.52043e-09, 0.06844782, 0.087294675, 0.42)
 
 [node name="RangerHQ" type="StaticBody2D" parent="WorldObjects" unique_id=173478105]
+y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/RangerHQ" unique_id=495052450]
-position = Vector2(208, 119)
+position = Vector2(208, 137)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_5ila3")
+offset = Vector2(0, -225)
 hframes = 2
 vframes = 2
 frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/RangerHQ" unique_id=308148900]
-position = Vector2(208, 127)
+position = Vector2(208, 136)
 shape = SubResource("RectangleShape2D_b8l2g")
 debug_color = Color(7.52043e-09, 0.06844782, 0.087294675, 0.42)
 
 [node name="Shed" type="StaticBody2D" parent="WorldObjects" unique_id=598453142]
+y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Shed" unique_id=1661790144]
-position = Vector2(354, 89)
+position = Vector2(354, 102)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_5ila3")
+offset = Vector2(0, -162.5)
 hframes = 2
 vframes = 2
 frame = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Shed" unique_id=1179740507]
-position = Vector2(356, 92)
+position = Vector2(353, 101)
 shape = SubResource("RectangleShape2D_b8l2g")
 debug_color = Color(7.52043e-09, 0.06844782, 0.087294675, 0.42)
 
 [node name="WestGate" type="StaticBody2D" parent="WorldObjects" unique_id=1301223396]
+y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/WestGate" unique_id=221063064]
-position = Vector2(10, 287)
+position = Vector2(10, 291)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("5_6coev")
+offset = Vector2(0, -133.3333)
 hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/WestGate" unique_id=1058587884]
@@ -283,11 +289,13 @@ position = Vector2(14, 281)
 shape = SubResource("RectangleShape2D_r7y2a")
 
 [node name="WestGate2" type="StaticBody2D" parent="WorldObjects" unique_id=1213830847]
+y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/WestGate2" unique_id=1783669327]
-position = Vector2(10, 289)
+position = Vector2(10, 315.5)
 scale = Vector2(0.03, 0.03)
 texture = ExtResource("5_6coev")
+offset = Vector2(0, -883.3333)
 hframes = 2
 frame = 1
 
@@ -296,12 +304,14 @@ position = Vector2(2, 309)
 shape = SubResource("RectangleShape2D_enj1u")
 
 [node name="Jeep" type="StaticBody2D" parent="WorldObjects" unique_id=807367246]
+y_sort_enabled = true
 position = Vector2(71, 285)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Jeep" unique_id=1049447407]
-position = Vector2(-8, -6)
+position = Vector2(-8, 16.5)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_bmhrg")
+offset = Vector2(0, -281.25)
 hframes = 4
 vframes = 2
 frame = 1
@@ -311,12 +321,15 @@ position = Vector2(-8.5, 11.25)
 shape = SubResource("RectangleShape2D_ujyrb")
 
 [node name="TrailSign" type="StaticBody2D" parent="WorldObjects" unique_id=638875123]
+y_sort_enabled = true
 position = Vector2(107, 149)
 input_pickable = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/TrailSign" unique_id=640783499]
+position = Vector2(0, 8.1)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("4_f4ksd")
+offset = Vector2(0, -202.5)
 hframes = 2
 vframes = 2
 frame = 2
@@ -346,11 +359,14 @@ position = Vector2(-15, 18)
 shape = SubResource("RectangleShape2D_5k7s8")
 
 [node name="NimaNPC" type="Area2D" parent="WorldObjects" unique_id=317676228]
+y_sort_enabled = true
 position = Vector2(364, 121)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/NimaNPC" unique_id=1818891657]
+position = Vector2(0, 8.2)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -102.5)
 hframes = 8
 vframes = 12
 frame = 40
@@ -360,11 +376,14 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_1qaca")
 
 [node name="DorjeNPC" type="Area2D" parent="WorldObjects" unique_id=1413151843]
+y_sort_enabled = true
 position = Vector2(76, 44)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/DorjeNPC" unique_id=391185253]
+position = Vector2(0, 8.2)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -102.5)
 hframes = 8
 vframes = 12
 frame = 24
@@ -374,17 +393,20 @@ position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_c2k2k")
 
 [node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=417130343]
+y_sort_enabled = true
 position = Vector2(189, 154)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=765143494]
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -97.5)
 hframes = 8
 vframes = 12
 frame = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/PembaNPC" unique_id=1815956542]
-position = Vector2(0, 5.5)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_4te1b")
 
 [node name="NorthGateExit" type="Area2D" parent="WorldObjects" unique_id=1118268298]
@@ -394,9 +416,10 @@ position = Vector2(87, 13)
 shape = SubResource("RectangleShape2D_8rb7t")
 
 [node name="SnowdropEnclosure" type="Sprite2D" parent="WorldObjects" unique_id=930439260]
-position = Vector2(400, 208)
+position = Vector2(400, 215.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -97.5)
 hframes = 8
 vframes = 12
 frame = 64
@@ -405,9 +428,10 @@ move_speed = 25.0
 pause_duration = 1.1
 
 [node name="KanchenEnclosure" type="Sprite2D" parent="WorldObjects" unique_id=934677219]
-position = Vector2(368, 215)
+position = Vector2(368, 222.4)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -92.5)
 hframes = 8
 vframes = 12
 frame = 72
@@ -418,9 +442,10 @@ move_speed = 20.0
 pause_duration = 1.4
 
 [node name="SoraEnclosure" type="Sprite2D" parent="WorldObjects" unique_id=1206962608]
-position = Vector2(360, 200)
+position = Vector2(360, 207.5)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -93.75)
 hframes = 8
 vframes = 12
 frame = 80
@@ -429,6 +454,7 @@ patrol_distance = 14.0
 pause_duration = 1.6
 
 [node name="ChomolungEnclosure" type="Area2D" parent="WorldObjects" unique_id=1416252704]
+y_sort_enabled = true
 position = Vector2(408, 190)
 script = ExtResource("11_ftgxa")
 character_row = 11
@@ -437,8 +463,10 @@ move_speed = 10.0
 pause_duration = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/ChomolungEnclosure" unique_id=2134008589]
+position = Vector2(0, 7.4)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -92.5)
 hframes = 8
 vframes = 12
 frame = 88
@@ -460,11 +488,14 @@ texture = ExtResource("11_1n0jw")
 hframes = 8
 
 [node name="MayaNPC" type="Area2D" parent="WorldObjects" unique_id=1277294509]
+y_sort_enabled = true
 position = Vector2(103, 48)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/MayaNPC" unique_id=72199483]
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_0uj3h")
+offset = Vector2(0, -97.5)
 hframes = 8
 vframes = 12
 frame = 16
@@ -480,19 +511,20 @@ position = Vector2(5, 5.5)
 shape = SubResource("RectangleShape2D_jxot1")
 
 [node name="Dorm" type="StaticBody2D" parent="WorldObjects" unique_id=1427617381]
-position = Vector2(377, 290)
+position = Vector2(377, 315)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Dorm" unique_id=1485657527]
+position = Vector2(0, -25)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("13_4drtg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Dorm" unique_id=693477356]
-position = Vector2(0, 16.5)
+position = Vector2(0, -8.5)
 shape = SubResource("RectangleShape2D_riha4")
 
 [node name="ChimneySmoke" type="CPUParticles2D" parent="WorldObjects/Dorm" unique_id=437326744]
 visible = false
-position = Vector2(14, -20)
+position = Vector2(14, -45)
 amount = 10
 lifetime = 2.5
 preprocess = 2.5
@@ -513,7 +545,6 @@ position = Vector2(377, 317)
 shape = SubResource("RectangleShape2D_jffpj")
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("8_ftgxa")]
-visible = false
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("9_1n0jw")]
 

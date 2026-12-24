@@ -229,9 +229,12 @@ position = Vector2(65, 29.5)
 shape = SubResource("RectangleShape2D_l1asa")
 
 [node name="MayaNPC" type="Area2D" parent="WorldObjects" unique_id=406101626]
+y_sort_enabled = true
 position = Vector2(65, 30)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/MayaNPC" unique_id=1992808696]
+offset = Vector2(0, -97.5)
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
 hframes = 8
@@ -242,9 +245,12 @@ frame = 16
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="DorjeNPC" type="Area2D" parent="WorldObjects" unique_id=1291825233]
+y_sort_enabled = true
 position = Vector2(49, 31)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/DorjeNPC" unique_id=1231433114]
+offset = Vector2(0, -102.5)
+position = Vector2(0, 8.2)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
 hframes = 8
@@ -256,9 +262,12 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_7fyud")
 
 [node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=1159200727]
+y_sort_enabled = true
 position = Vector2(74, 40)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=323373091]
+offset = Vector2(0, -97.5)
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
 hframes = 8
@@ -270,9 +279,12 @@ position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_r7y2a")
 
 [node name="SoraLeopard" type="Area2D" parent="WorldObjects" unique_id=2130991408]
+y_sort_enabled = true
 position = Vector2(40, 21)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/SoraLeopard" unique_id=918927448]
+offset = Vector2(0, -91.25)
+position = Vector2(0, 7.3)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_oiwp1")
 hframes = 8

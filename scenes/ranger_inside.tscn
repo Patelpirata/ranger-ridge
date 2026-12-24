@@ -185,6 +185,7 @@ size = Vector2(6, 5)
 
 [node name="rangerhq" type="Node2D" unique_id=749048912]
 script = ExtResource("1_m2k34")
+ranger_exit_pos = Vector2(202, 155)
 
 [node name="ExitDoor" type="Area2D" parent="." unique_id=298948239]
 position = Vector2(40, 78)
@@ -222,11 +223,14 @@ position = Vector2(7, -6)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=1620829471]
+y_sort_enabled = true
 position = Vector2(41, 35)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=991952885]
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_brqwc")
+offset = Vector2(0, -97.5)
 hframes = 8
 vframes = 12
 frame = 32
@@ -236,11 +240,14 @@ position = Vector2(0, 6.25)
 shape = SubResource("RectangleShape2D_gmi87")
 
 [node name="FaxMachine" type="StaticBody2D" parent="WorldObjects" unique_id=1624657171]
+y_sort_enabled = true
 position = Vector2(56, 20)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FaxMachine" unique_id=812269011]
+position = Vector2(0, 4)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("6_gmi87")
+offset = Vector2(0, -200)
 hframes = 4
 vframes = 2
 frame = 6

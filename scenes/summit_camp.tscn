@@ -272,6 +272,7 @@ position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_5k7s8")
 
 [node name="Snares" type="Node2D" parent="WorldObjects" unique_id=707067881]
+y_sort_enabled = true
 
 [node name="Snare1" type="Area2D" parent="WorldObjects/Snares" unique_id=1910043880]
 position = Vector2(252, 72)
@@ -301,9 +302,12 @@ frame = 2
 shape = SubResource("RectangleShape2D_4te1b")
 
 [node name="Generator" type="Area2D" parent="WorldObjects" unique_id=1517021255]
+y_sort_enabled = true
 position = Vector2(40, 21)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Generator" unique_id=689678629]
+offset = Vector2(0, -204)
+position = Vector2(0, 10.2)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("5_ver77")
 hframes = 4
@@ -314,10 +318,13 @@ frame = 4
 shape = SubResource("RectangleShape2D_8rb7t")
 
 [node name="RadioTable" type="Area2D" parent="WorldObjects" unique_id=548113474]
+y_sort_enabled = true
 position = Vector2(25, 127.99999)
 scale = Vector2(0.05, 0.05)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/RadioTable" unique_id=809646147]
+offset = Vector2(0, -226)
+position = Vector2(0, 226)
 texture = ExtResource("5_ver77")
 hframes = 4
 vframes = 4
@@ -329,9 +336,12 @@ scale = Vector2(0.9999992, 0.9999992)
 shape = SubResource("RectangleShape2D_g8823")
 
 [node name="LedgerCrate" type="Area2D" parent="WorldObjects" unique_id=1714175040]
+y_sort_enabled = true
 position = Vector2(103, 25)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/LedgerCrate" unique_id=346291203]
+offset = Vector2(0, -175)
+position = Vector2(0, 7)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("5_ver77")
 hframes = 4
@@ -397,9 +407,12 @@ position = Vector2(122, 176)
 zoom = Vector2(1.5, 1.5)
 
 [node name="PembaNPC" type="Area2D" parent="WorldObjects" unique_id=1825270429]
+y_sort_enabled = true
 position = Vector2(116, 219)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/PembaNPC" unique_id=1378640750]
+offset = Vector2(0, -97.5)
+position = Vector2(0, 7.8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("8_7e7s4")
 hframes = 8
