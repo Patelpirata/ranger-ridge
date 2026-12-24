@@ -1344,8 +1344,7 @@
 		},
 		{
 			"speaker": "Dr. Maya:",
-			"event": "fax_ledger",
-			"text": "Ranger HQ still has that old fax machine. I'll send Dr. Tenzin every page tonight."
+			"text": "Ranger HQ still has that old fax machine. <player>, send Dr. Tenzin every page tonight."
 		},
 		{
 			"speaker": "Pemba:",
@@ -1367,66 +1366,6 @@
 			"text": "Snowdrop, Kanchen, Sora and Chomolung, going home together. Let's do it."
 		}
 	],
-	"act3_warehouse_raid": [
-		{
-			"speaker": "",
-			"music": "urgent",
-			"event": "show_meanwhile_caption",
-			"text": "Meanwhile, that night in Kathmandu..."
-		},
-		{
-			"speaker": "",
-			"event": "fax_printing",
-			"text": "BZZZT... SCREEEECH. In the back of the little pharmacy with the blue door, an old fax machine prints page after page."
-		},
-		{
-			"speaker": "Dr. Tenzin:",
-			"text": "Names. Routes. Payments. Every trail they use and every person who pays them. Maya, you brilliant woman."
-		},
-		{
-			"speaker": "",
-			"event": "phone_ring",
-			"text": "Ring... ring... ring..."
-		},
-		{
-			"speaker": "Dr. Tenzin (Phone):",
-			"text": "I have it all, Maya. I know the officers at the Wildlife Bureau. I'm driving it over to them myself. Right now."
-		},
-		{
-			"speaker": "",
-			"event": "inspector_arrives",
-			"text": "Within the hour, Inspector Shrestha of the Wildlife Bureau is standing in the little pharmacy, reading every page."
-		},
-		{
-			"speaker": "Inspector Shrestha:",
-			"text": "Doctor, this ledger has an address on the last page. A warehouse near the old city. We go tonight."
-		},
-		{
-			"speaker": "",
-			"event": "trucks_arrive",
-			"text": "Twenty minutes later, a line of Wildlife Bureau trucks rolls quietly into a dark alley."
-		},
-		{
-			"speaker": "",
-			"event": "warehouse_radio",
-			"text": "Somewhere inside the dark warehouse, a radio crackles."
-		},
-		{
-			"speaker": "Boss (Radio):",
-			"text": "...Vex? Lina? ...REPORT."
-		},
-		{
-			"speaker": "Inspector Shrestha:",
-			"stinger": "sting_act_clear",
-			"event": "officers_burst_in",
-			"text": "WILDLIFE BUREAU! Nobody move!"
-		},
-		{
-			"speaker": "",
-			"event": "fade_out",
-			"text": "The doors burst open. And the night goes quiet."
-		}
-	],
 	"act3_maya_pass_reminder": [
 		{
 			"speaker": "Dr. Maya:",
@@ -1440,35 +1379,6 @@
 		}
 	],
 	"act3_release": [
-		{
-			"speaker": "",
-			"event": "radio_on",
-			"text": "At dawn, Pemba twists the dial of Nima's old radio on the edge of the courtyard well. Static... music... then a voice."
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "Morning news bulletin. Criminal syndicate \"the Frost Syndicate\" ARRESTED!"
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "Acting on a ledger delivered by pharmacist Dr. Tenzin, wildlife officers arrested the group's leader, known only as \"the Boss,\" at a warehouse near the old city."
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "Two scouts were arrested earlier by park rangers near Glacier Pass. Officials thanked Sagarmatha Valley Sanctuary and a student ranger for their courage."
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "In the words of one officer: \"Without that ledger, we never would have found them.\""
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "WOOOOO!"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "The Boss is finished. No more snares. No more purple bait. Now we can do what we're here to do."
-		},
 		{
 			"speaker": "",
 			"text": "At the Sanctuary's north gate, Snowdrop, Kanchen, Sora and Chomolung wait in the snow, ears up. The whole team is here."
@@ -1652,7 +1562,7 @@
 		},
 		{
 			"speaker": "Sound Effects",
-			"text": "\"Menu2A\" by ViRiX, CC-BY 3.0 (trimmed)\n\"Goat bleat\" by leone, CC-BY 4.0 (edited)\nPlane flyby by jakobthiesen, CC-BY 3.0\nPencil sounds (CC0): pencil_write by NachtmahrTV,\npencil_erase by damsur"
+			"text": "\"Menu2A\" by ViRiX, CC-BY 3.0 (trimmed)\n\"Goat bleat\" by leone, CC-BY 4.0 (edited)\nPlane flyby by jakobthiesen, CC-BY 3.0\nPencil sounds (CC0): pencil_write by NachtmahrTV,\npencil_erase by damsur\nRadio static: Radio Noise 1 (OpenGameArt)"
 		},
 		{
 			"speaker": "",
@@ -2005,6 +1915,99 @@
 		{
 			"speaker": "Nima:",
 			"text": "For the road, <g:sweet girl|sweet boy>. Don't rush the mountain. But don't dawdle, either."
+		}
+	],
+	"act3_radio_news": [
+		{
+			"speaker": "",
+			"event": "radio_on",
+			"text": "At dawn, Pemba twists the dial of Nima's old radio on the edge of the courtyard well. Static... music... then a voice.",
+			"radio": true
+		},
+		{
+			"speaker": "Radio Kathmandu:",
+			"text": "Morning news bulletin. Criminal syndicate \"the Frost Syndicate\" ARRESTED!"
+		},
+		{
+			"speaker": "Radio Kathmandu:",
+			"text": "Acting on a ledger delivered by pharmacist Dr. Tenzin, wildlife officers arrested the group's leader, known only as \"the Boss,\" at a warehouse near the old city."
+		},
+		{
+			"speaker": "Radio Kathmandu:",
+			"text": "Two scouts were arrested earlier by park rangers near Glacier Pass. Officials thanked Sagarmatha Valley Sanctuary and a student ranger for their courage."
+		},
+		{
+			"speaker": "Radio Kathmandu:",
+			"text": "In the words of one officer: \"Without that ledger, we never would have found them.\""
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "WOOOOO!"
+		},
+		{
+			"speaker": "Dr. Maya:",
+			"text": "The Boss is finished. No more snares. No more purple bait. Now we can do what we're here to do."
+		}
+	],
+	"act3_fax_ledger": [
+		{
+			"speaker": "",
+			"text": "The old fax machine sits in the corner under a layer of dust. Nobody has used it in years."
+		},
+		{
+			"speaker": "",
+			"text": "<player> smacks it twice. It whirs, beeps and screeches like a robot with a sore throat."
+		},
+		{
+			"speaker": "",
+			"text": "Page by page, <player> feeds in the Frost Syndicate's ledger, then the Boss's orders from the radio log."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Every name. Every route. Every payment. Go on, all the way to Kathmandu."
+		}
+	],
+	"act3_tenzin_fax": [
+		{
+			"speaker": "",
+			"music": "urgent",
+			"text": "Meanwhile, in Kathmandu..."
+		},
+		{
+			"speaker": "",
+			"event": "fax_printing",
+			"text": "In the back of a tiny pharmacy with a blue door, an old fax machine prints page after page."
+		},
+		{
+			"speaker": "Dr. Tenzin:",
+			"event": "fax_done",
+			"text": "Names. Routes. Payments. Every trail they use and every person who pays them."
+		},
+		{
+			"speaker": "",
+			"text": "Dr. Tenzin picks up the phone and calls the Sanctuary."
+		},
+		{
+			"speaker": "Dr. Tenzin (Phone):",
+			"text": "I have it all. I know the officers at the Wildlife Bureau. I'm driving it over to them myself. Right now."
+		},
+		{
+			"speaker": "",
+			"text": "Then there is nothing to do but wait."
+		}
+	],
+	"act3_goodnight": [
+		{
+			"speaker": "",
+			"text": "<player> can't sleep. Wrapped in a wool blanket, <g:she|he> sits down in the frosty grass outside Chomolung's fence."
+		},
+		{
+			"speaker": "",
+			"text": "The old leopard opens one eye and looks at <g:her|him>. He doesn't growl. He just watches, calm and steady, as if he already knows."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Tomorrow, you're going home."
 		}
 	]
 }

@@ -135,6 +135,10 @@ func _ready() -> void:
 		_tie_prayer_flags(false) # still fluttering on the gate after the release
 	if _is_release_time():
 		_stage_release()
+	elif _is_radio_morning():
+		_start_radio_morning()
+	elif _is_day9_evening():
+		_start_day9_evening()
 	elif _is_pen_night():
 		_start_pen_night() # last, so nothing above shows the sleeping crew again
 	_set_gate_open(not _gate_should_be_shut())
@@ -409,6 +413,9 @@ func _on_pemba_interacted() -> void:
 
 
 func _on_nima_interacted() -> void:
+	if _is_radio_morning() and not _radio_active:
+		_start_radio_news()
+		return
 	if _is_act3_sendoff():
 		_start_formatted_dialogue("act3_sendoff_nima")
 		return
@@ -574,6 +581,14 @@ func _on_dialogue_finished() -> void:
 		_pen_scene_active = false
 		_end_pen_night()
 		return
+	if _goodnight_active:
+		_goodnight_active = false
+		_end_goodnight()
+		return
+	if _radio_active:
+		_radio_active = false
+		_end_radio_news()
+		return
 	if _release_active:
 		_release_active = false
 		_finish_release()
@@ -596,9 +611,112 @@ func _on_dialogue_finished() -> void:
 # --- Act III: release finale at the north gate ---
 
 func _is_release_time() -> bool:
-	var debated: bool = "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
-	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
-	return debated and not released
+	return bool(GameState.act3_debate_done) and bool(GameState.radio_news_heard) \
+		and not bool(GameState.leopards_released)
+
+
+# --- Act III: Day 9 evening (after the Clinic debate) ---
+# 18.4 Fax the ledger from Ranger HQ (ranger_inside.gd, then the pharmacy cutaway).
+# 18.5 Say goodnight to Chomolung: walk up to his pen. Then Night 7 (Rory writes Day 9 in
+#      the dorm), THE LAST NIGHT caption, and dawn.
+# 18.6 At dawn, everyone's at the well: talk to Nima for the radio news. Then the release.
+
+const DORM_SCENE := "res://scenes/sanctuary_dorm.tscn"
+@export var evening_tint: Color = Color(0.86, 0.74, 0.82)
+var _evening := false
+var _goodnight_active := false
+var _radio_active := false
+
+
+func _is_day9_evening() -> bool:
+	return bool(GameState.act3_debate_done) and not bool(GameState.release_night_shown) \
+		and not bool(GameState.leopards_released)
+
+
+func _start_day9_evening() -> void:
+	_evening = true
+	_night_tint = CanvasModulate.new()
+	_night_tint.color = evening_tint
+	add_child(_night_tint)
+	if pen_trigger:
+		pen_trigger.monitoring = true
+		if not pen_trigger.body_entered.is_connected(_on_pen_trigger_entered):
+			pen_trigger.body_entered.connect(_on_pen_trigger_entered)
+	var msg := "Say goodnight to Chomolung." if bool(GameState.ledger_sent_to_tenzin) \
+		else "Send the ledger to Dr. Tenzin. The fax is in Ranger HQ."
+	if item_toast:
+		item_toast.call_deferred("show_item", msg, 3, 3.0)
+
+
+func _start_goodnight() -> void:
+	_goodnight_active = true
+	_stop_and_freeze_player()
+	var cam: Camera2D = player.get_node_or_null("Camera2D") if player else null
+	if cam and chomolung_enclosure:
+		var look := (chomolung_enclosure.global_position - player.global_position) * 0.6
+		create_tween().tween_property(cam, "offset", look, 1.2).set_trans(Tween.TRANS_SINE)
+	await get_tree().create_timer(1.0).timeout
+	if is_inside_tree() and dialogue_box:
+		dialogue_box.start_dialogue(DialogueLoader.get_conversation("act3_goodnight"))
+
+
+## Goodnight said: to bed for Night 7 (Day 9), then THE LAST NIGHT caption, then dawn.
+func _end_goodnight() -> void:
+	GameState.chomolung_goodnight = true
+	GameState.release_night_shown = true
+	GameState.night_caption = {
+		"title": "THE LAST NIGHT",
+		"subtitle": "Snowdrop, Kanchen, Sora and Chomolung sleep in their pens one last time. At sunrise, they go home.",
+	}
+	is_transitioning = true
+	GameState.logbook_night = {"entry": "day9_night", "next": _night_transition_scene()}
+	ScreenManager.go(DORM_SCENE)
+
+
+func _night_transition_scene() -> String:
+	for path in ["res://scenes/act_transition_night.tscn", "res://scenes/act_transistion_night.tscn"]:
+		if ResourceLoader.exists(path):
+			return path
+	return "res://scenes/sanctuary.tscn"
+
+
+func _is_radio_morning() -> bool:
+	return bool(GameState.act3_debate_done) and bool(GameState.release_night_shown) \
+		and not bool(GameState.radio_news_heard) and not bool(GameState.leopards_released)
+
+
+func _start_radio_morning() -> void:
+	if item_toast:
+		item_toast.call_deferred("show_item", "Everyone's gathered at the well. Talk to Nima.", 3, 3.0)
+
+
+func _start_radio_news() -> void:
+	_radio_active = true
+	_stop_and_freeze_player()
+	_start_formatted_dialogue("act3_radio_news")
+
+
+func _end_radio_news() -> void:
+	GameState.radio_news_heard = true
+	GameState.syndicate_arrested = true
+	if player and "is_frozen" in player:
+		player.is_frozen = false
+	_stage_release()
+	_set_gate_open(not _gate_should_be_shut())
+	GameState.autosave()
+
+
+func _stop_and_freeze_player() -> void:
+	if player == null:
+		return
+	if "has_tap_target" in player:
+		player.has_tap_target = false
+	if "is_moving_to_tap" in player:
+		player.is_moving_to_tap = false
+	if "target_position" in player:
+		player.target_position = player.global_position
+	if "is_frozen" in player:
+		player.is_frozen = true
 
 
 func _gather_point() -> Vector2:
@@ -835,9 +953,17 @@ func _night_turn_back(message: String) -> void:
 
 
 func _on_pen_trigger_entered(body: Node) -> void:
-	if not _pen_night or _pen_scene_active or is_transitioning:
-		return
 	if body != player and body.name != "Player":
+		return
+	if _evening and not _goodnight_active and not is_transitioning:
+		if dialogue_box and dialogue_box.is_active:
+			return
+		if bool(GameState.ledger_sent_to_tenzin):
+			_start_goodnight()
+		else:
+			_night_turn_back("Send the ledger to Dr. Tenzin first. The fax is in Ranger HQ.")
+		return
+	if not _pen_night or _pen_scene_active or is_transitioning:
 		return
 	if dialogue_box and dialogue_box.is_active:
 		return

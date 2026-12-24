@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="6_6n7nh"]
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="7_3fjp2"]
 [ext_resource type="TileSet" uid="uid://bku3xlhdeepji" path="res://assets/tiles/forest_trees.tres" id="7_5bm32"]
+[ext_resource type="Texture2D" uid="uid://c4nwp7kd4v8dj" path="res://assets/tiles/camp_objects.png" id="7_6n7nh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enj1u"]
 radius = 4.1231055
@@ -43,6 +44,9 @@ size = Vector2(81, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1qaca"]
 size = Vector2(37, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2k2k"]
+size = Vector2(11, 8.5)
 
 [node name="Foothills" type="Node2D" unique_id=1267890454]
 script = ExtResource("1_s7twh")
@@ -219,6 +223,92 @@ position = Vector2(532, -6)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/NorthRidgeExit" unique_id=180174033]
 position = Vector2(8.5, 1.5)
 shape = SubResource("RectangleShape2D_1qaca")
+
+[node name="Snares" type="Node2D" parent="WorldObjects" unique_id=541024869]
+
+[node name="Snare1" type="Area2D" parent="WorldObjects/Snares" unique_id=1453767802]
+position = Vector2(200, 107)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Snares/Snare1" unique_id=1709738309]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_6n7nh")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Snares/Snare1" unique_id=1377993778]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_c2k2k")
+
+[node name="Snare2" type="Area2D" parent="WorldObjects/Snares" unique_id=1794077599]
+position = Vector2(281, 93)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Snares/Snare2" unique_id=1240763080]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_6n7nh")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Snares/Snare2" unique_id=1428886311]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_c2k2k")
+
+[node name="Snare3" type="Area2D" parent="WorldObjects/Snares" unique_id=1462349749]
+position = Vector2(165, 161)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Snares/Snare3" unique_id=663639300]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_6n7nh")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Snares/Snare3" unique_id=682039259]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_c2k2k")
+
+[node name="Snare4" type="Area2D" parent="WorldObjects/Snares" unique_id=264474354]
+position = Vector2(238, 224)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Snares/Snare4" unique_id=621333876]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_6n7nh")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Snares/Snare4" unique_id=1280184286]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_c2k2k")
+
+[node name="Snare5" type="Area2D" parent="WorldObjects/Snares" unique_id=329479387]
+position = Vector2(350, 74)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Snares/Snare5" unique_id=1724528000]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_6n7nh")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Snares/Snare5" unique_id=32575060]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_c2k2k")
+
+[node name="Snare6" type="Area2D" parent="WorldObjects/Snares" unique_id=2018331672]
+position = Vector2(394, 171)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Snares/Snare6" unique_id=1396689252]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_6n7nh")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Snares/Snare6" unique_id=1629388964]
+position = Vector2(0.5, -0.25)
+shape = SubResource("RectangleShape2D_c2k2k")
 
 [node name="Forest Layer" type="TileMapLayer" parent="." unique_id=2057808123]
 y_sort_enabled = true

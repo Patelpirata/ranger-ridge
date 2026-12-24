@@ -1,8 +1,17 @@
 extends GameScene
 ## Dr. Tenzin's pharmacy (Act II): get the antitoxin, then head back out to the plaza.
 ## Attach to the PharmacyInside root node.
+##
+## Act III cutaway: after Rory faxes the ledger from Ranger HQ, this scene opens with no
+## Rory: "Meanwhile, in Kathmandu...", the fax prints every page, Dr. Tenzin reads them and
+## phones the Sanctuary. Then back to the Sanctuary for the night (GameState.fax_return_pos).
+## Optional: WorldObjects/Fax (Sprite2D, warehouse_props.png, hframes 4, vframes 2):
+## frame 6 idle, frame 7 printing.
 
 const PLAZA_SCENE := "res://scenes/kathmandu_plaza.tscn"
+const SANCTUARY_SCENE := "res://scenes/sanctuary.tscn"
+const FRAME_FAX := 6
+const FRAME_FAX_PRINTING := 7
 
 @export var entry_pos: Vector2 = Vector2(88, 149) # Where Rory stands after walking in
 @export var exit_pos: Vector2 = Vector2(88, 168) # Centre of the bottom archway
@@ -16,13 +25,19 @@ const PLAZA_SCENE := "res://scenes/kathmandu_plaza.tscn"
 @onready var tenzin: CollisionObject2D = get_node_or_null("WorldObjects/TenzinNPC")
 @onready var dialogue_box = get_node_or_null("DialogueBox")
 @onready var item_toast = get_node_or_null("ItemToast")
+@onready var fax: Sprite2D = get_node_or_null("WorldObjects/Fax")
 
 var is_transitioning: bool = false
+var _cutaway := false
+var _fax_tween: Tween
 var spawn_grace: bool = true
 var pending_toast: String = ""
 
 
 func _ready() -> void:
+	_cutaway = bool(GameState.ledger_sent_to_tenzin) and not bool(GameState.tenzin_fax_seen)
+	if fax:
+		fax.frame = FRAME_FAX
 	if not _apply_incoming_spawn() and player:
 		player.global_position = entry_pos
 		if "facing_col" in player:
@@ -44,6 +59,49 @@ func _ready() -> void:
 
 	_fade_in(0.6)
 	get_tree().create_timer(0.4).timeout.connect(func() -> void: spawn_grace = false)
+	if _cutaway:
+		_start_cutaway()
+
+
+# --- Act III: the ledger arrives (cutaway, no Rory) ---
+
+func _start_cutaway() -> void:
+	is_transitioning = true # no exit, no menus
+	if player:
+		player.visible = false
+		if "is_frozen" in player:
+			player.is_frozen = true
+		if camera and tenzin:
+			camera.global_position = tenzin.global_position # look at Dr. Tenzin, not the door
+	MusicManager.play("indoors")
+	await get_tree().create_timer(0.8).timeout
+	if is_inside_tree() and dialogue_box:
+		dialogue_box.start_dialogue(DialogueLoader.get_conversation("act3_tenzin_fax"))
+
+
+func _end_cutaway() -> void:
+	GameState.tenzin_fax_seen = true
+	_set_fax_printing(false)
+	if GameState.fax_return_pos != Vector2.ZERO: # outside Ranger HQ
+		GameState.next_spawn_pos = GameState.fax_return_pos
+		GameState.next_facing_offset = 0
+	GameState.fax_return_pos = Vector2.ZERO
+	ScreenManager.go(SANCTUARY_SCENE)
+
+
+func _set_fax_printing(on: bool) -> void:
+	if fax == null:
+		return
+	if _fax_tween:
+		_fax_tween.kill()
+		_fax_tween = null
+	fax.frame = FRAME_FAX
+	if on:
+		_fax_tween = create_tween().set_loops()
+		_fax_tween.tween_callback(func() -> void: fax.frame = FRAME_FAX_PRINTING)
+		_fax_tween.tween_interval(0.18)
+		_fax_tween.tween_callback(func() -> void: fax.frame = FRAME_FAX)
+		_fax_tween.tween_interval(0.18)
 
 
 # --- Spawn, camera, fade ---
@@ -141,12 +199,21 @@ func _on_tenzin_input_event(_viewport: Node, event: InputEvent, _shape_idx: int)
 
 
 func _on_dialogue_event(event_name: String) -> void:
+	match event_name:
+		"fax_printing":
+			_set_fax_printing(true)
+		"fax_done":
+			_set_fax_printing(false)
 	if event_name == "give_sora_antidote" and not GameState.has_item("sora_antidote"):
 		GameState.add_item("sora_antidote", 1)
 		pending_toast = "Got Antitoxin Serum!"
 
 
 func _on_dialogue_finished() -> void:
+	if _cutaway:
+		_cutaway = false
+		_end_cutaway()
+		return
 	_set_player_frozen(false)
 	if pending_toast != "" and item_toast:
 		item_toast.show_item(pending_toast, GameState.get_item_icon_frame("sora_antidote"), 2.8)

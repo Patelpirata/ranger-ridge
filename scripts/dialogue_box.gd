@@ -31,6 +31,11 @@ static var _portrait_cache: Dictionary = {}
 var _normal_font: Font
 var _italic_font: FontVariation
 var _normal_color: Color
+## Radio static under any line spoken over a radio: a speaker with "(Radio)" or starting
+## "Radio " (e.g. "Boss (Radio):", "Radio Kathmandu:"), or a line with "radio": true.
+const RADIO_SFX := "res://audio/sfx/radio_static.ogg"
+@export var radio_volume_db: float = -14.0
+var _radio: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -88,6 +93,7 @@ func _show_line(index: int) -> void:
 	next_indicator.visible = false
 
 	line_shown.emit(index, speaker)
+	_update_radio(entry, speaker)
 
 	if text_tween:
 		text_tween.kill()
@@ -124,7 +130,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		is_active = false
 		visible = false
+		_stop_radio()
 		dialogue_finished.emit()
+
+
+# --- Radio static ---
+
+func _update_radio(entry: Dictionary, speaker: String) -> void:
+	var on := bool(entry.get("radio", false)) or speaker.contains("(Radio)") or speaker.begins_with("Radio ")
+	if not on:
+		_stop_radio()
+		return
+	if _radio == null:
+		if not ResourceLoader.exists(RADIO_SFX):
+			return
+		_radio = AudioStreamPlayer.new()
+		_radio.stream = load(RADIO_SFX)
+		if "loop" in _radio.stream:
+			_radio.stream.loop = true
+		_radio.bus = "SFX" # follows Settings > Sounds
+		add_child(_radio)
+	_radio.volume_db = radio_volume_db
+	if not _radio.playing:
+		_radio.play(randf() * 40.0) # somewhere in the 55 s of static, so it never sounds the same
+
+
+func _stop_radio() -> void:
+	if _radio and _radio.playing:
+		_radio.stop()
 
 
 # --- Speaker portraits ---

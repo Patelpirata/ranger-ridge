@@ -163,9 +163,33 @@ var chomolung_pen_visited: bool = false # the night visit to Chomolung's pen (be
 var release_night_shown: bool = false # the "night before the release" transition has played
 var nima_snack_given: bool = false # Nima's tea and flatbread before the Kathmandu drive (D8)
 var north_gate_opened: bool = false # Rory first swung the north gate open in Act I
+# Flags for the assignments added from the novella (logbook.json). Saved and reset together.
+const ASSIGNMENT_FLAGS := [
+	"pemba_gear_collected", "snowdrop_morning_visit", "pemba_foothills_talk", "snares_removed",
+	"has_carrier_sled", "hq_cam5_checked", "pens_talk_done", "trail_map_studied",
+	"gear_packed_with_maya", "dorje_chomolung_heard", "glacier_prep_done",
+	"ledger_sent_to_tenzin", "tenzin_fax_seen", "chomolung_goodnight", "radio_news_heard",
+]
+var pemba_gear_collected := false
+var snowdrop_morning_visit := false
+var pemba_foothills_talk := false
+var snares_removed := false
+var has_carrier_sled := false
+var hq_cam5_checked := false
+var pens_talk_done := false
+var trail_map_studied := false
+var gear_packed_with_maya := false
+var dorje_chomolung_heard := false
+var glacier_prep_done := false
+var ledger_sent_to_tenzin := false
+var tenzin_fax_seen := false # the pharmacy cutaway after the fax has played
+## Where Rory stands outside Ranger HQ after the pharmacy cutaway (not saved).
+var fax_return_pos := Vector2.ZERO
+var chomolung_goodnight := false
+var radio_news_heard := false
 var nights_written: Array = [] # D12: ids of the bedtime logbook entries Rory has written
-var ledger_faxed: bool = false # Dr. Maya faxed the ledger to Dr. Tenzin (the warehouse raid)
-var syndicate_arrested: bool = false # the warehouse raid has played
+var ledger_faxed: bool = false # old saves only (the warehouse raid, now cut): read as ledger_sent_to_tenzin
+var syndicate_arrested: bool = false # heard on Nima's radio at dawn (18.6)
 
 ## One-shot caption for the next night transition (title, subtitle); cleared once shown.
 var night_caption: Dictionary = {}
@@ -393,6 +417,8 @@ func reset_to_defaults() -> void:
 	nima_snack_given = false
 	north_gate_opened = false
 	nights_written = []
+	for flag in ASSIGNMENT_FLAGS:
+		set(flag, false)
 	syndicate_arrested = false
 	chomolung_pen_visited = false
 	night_caption = {}
@@ -505,6 +531,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"nima_snack_given": nima_snack_given,
 		"north_gate_opened": north_gate_opened,
 		"nights_written": nights_written,
+		"assignment_flags": _assignment_flags(),
 		"syndicate_arrested": syndicate_arrested,
 		"chomolung_pen_visited": chomolung_pen_visited,
 		"saved_at": int(Time.get_unix_time_from_system()),
@@ -581,6 +608,12 @@ func load_game() -> bool:
 	nima_snack_given = bool(parsed.get("nima_snack_given", false))
 	north_gate_opened = bool(parsed.get("north_gate_opened", false))
 	nights_written = Array(parsed.get("nights_written", []))
+	var flags: Variant = parsed.get("assignment_flags", {})
+	for flag in ASSIGNMENT_FLAGS:
+		set(flag, bool(flags.get(flag, false)) if flags is Dictionary else false)
+	if ledger_faxed: # saved before the raid was cut: the fax and cutaway are done
+		ledger_sent_to_tenzin = true
+		tenzin_fax_seen = true
 	syndicate_arrested = bool(parsed.get("syndicate_arrested", false))
 	chomolung_pen_visited = bool(parsed.get("chomolung_pen_visited", false))
 
@@ -695,6 +728,13 @@ func bedtime_entry() -> Dictionary:
 
 func is_bedtime() -> bool:
 	return not bedtime_entry().is_empty()
+
+
+func _assignment_flags() -> Dictionary:
+	var out := {}
+	for flag in ASSIGNMENT_FLAGS:
+		out[flag] = bool(get(flag))
+	return out
 
 
 func mark_night_written(entry_id: String) -> void:

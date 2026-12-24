@@ -1,5 +1,5 @@
 {
-	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left.",
+	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left. Objectives: \"show\" = hidden until met; \"until\" = passed over once met (older saves, or a new assignment the story has moved past); \"off\": true = hidden while its gameplay isn't built yet.",
 	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
 	"counter_empty_suffix": ". (For now.)",
 	"counter_suffix": ".",
@@ -14,7 +14,7 @@
 		{
 			"title": "Meet Dr. Maya in the Clinic",
 			"done": "maya_clinic_intro_done",
-			"hint": "The building with the white cross on the door."
+			"hint": "The building with the red cross on the door."
 		},
 		{
 			"title": "Meet the sanctuary crew",
@@ -36,28 +36,77 @@
 			]
 		},
 		{
+			"title": "Gear up with Pemba at the north gate",
+			"done": "pemba_gear_collected",
+			"hint": "“You can’t go up there empty-handed.”",
+			"show": "night:day1_night",
+			"until": "foothills_camera_checked|snowdrop_rescued",
+			"off": true,
+			"steps": [
+				{
+					"text": "Wire cutters",
+					"done": "item:wire_cutters"
+				},
+				{
+					"text": "Two spare trail cameras",
+					"done": "pemba_gear_collected"
+				}
+			]
+		},
+		{
 			"title": "Find out what's happening in the Pine Foothills",
 			"done": "snowdrop_rescued",
 			"hint": "Heel, roll, toe. Toss the bait near fresh tracks, duck behind a boulder, and wait.",
 			"steps": [
 				{
-					"text": "Check the trail camera",
+					"text": "Swap the trail camera",
 					"done": "foothills_camera_checked"
 				},
 				{
 					"text": "Disarm the wire snare and rescue the young leopard",
 					"done": "snowdrop_rescued"
 				}
-			]
+			],
+			"show": "night:day1_night|foothills_camera_checked|snowdrop_rescued"
 		},
 		{
 			"title": "Bring Snowdrop to Dr. Maya",
 			"done": "act1_complete"
 		},
 		{
+			"title": "Visit Snowdrop before breakfast",
+			"done": "snowdrop_morning_visit",
+			"hint": "Don’t get too close. Just watch.",
+			"show": "night:day2_night",
+			"until": "act2_foothills_cutscene_done",
+			"off": true,
+			"steps": [
+				{
+					"text": "Watch her from the fence",
+					"done": "snowdrop_morning_visit"
+				}
+			]
+		},
+		{
+			"title": "Talk with Pemba",
+			"done": "pemba_foothills_talk",
+			"hint": "His cameras caught more in the foothills.",
+			"show": "act1_complete",
+			"until": "act2_foothills_cutscene_done",
+			"off": true
+		},
+		{
 			"title": "Patrol the Pine Foothills",
 			"done": "act2_foothills_cutscene_done",
 			"hint": "Someone is cutting the camera wires again."
+		},
+		{
+			"title": "Remove snares",
+			"done": "snares_removed",
+			"hint": "Remove the 6 snares laid by the Frost Syndicate.",
+			"show": "act2_foothills_cutscene_done",
+			"until": "act2_clinic_debrief_done|kanchen_rescued",
+			"off": true
 		},
 		{
 			"title": "Debrief in the Clinic",
@@ -69,6 +118,20 @@
 			"done": "hq_footage_checked|kanchen_rescued"
 		},
 		{
+			"title": "Get Sled out of the Shed",
+			"done": "has_carrier_sled",
+			"hint": "Pemba mentions Kanchen is too big.",
+			"show": "act2_clinic_debrief_done",
+			"until": "kanchen_rescued",
+			"off": true,
+			"steps": [
+				{
+					"text": "Go to Shed, grab sled",
+					"done": "has_carrier_sled"
+				}
+			]
+		},
+		{
 			"title": "Find Kanchen on Rhododendron Ridge",
 			"done": "kanchen_rescued",
 			"hint": "Goggles on in the whiteout. If he steals the bait, set it deeper and try again."
@@ -76,6 +139,14 @@
 		{
 			"title": "Dr. Maya radioed: come straight back to the Clinic",
 			"done": "act2_planting_cutscene_done|tainted_bait_collected"
+		},
+		{
+			"title": "Watch Pemba’s CAM 5 footage in Ranger HQ",
+			"done": "hq_cam5_checked",
+			"hint": "“You need to see this. Now.”",
+			"show": "act2_planting_cutscene_done",
+			"until": "tainted_bait_collected|sora_healed",
+			"off": true
 		},
 		{
 			"title": "Find Sora on the Ridge",
@@ -105,6 +176,36 @@
 			"title": "Bring the antitoxin back to Sora",
 			"done": "sora_healed",
 			"hint": "Keep the cooler upright."
+		},
+		{
+			"title": "Talk with Pemba at the pens",
+			"done": "pens_talk_done",
+			"hint": "Snowdrop’s pacing the fence again.",
+			"show": "sora_healed",
+			"until": "act3_bakhra_cutscene_done|summit_camp_cleared",
+			"off": true
+		},
+		{
+			"title": "Get ready for Glacier Pass",
+			"done": "glacier_prep_done",
+			"hint": "Thermal Goggles, radio, Alpine Bait, wire cutters, rope, first aid kit. Extra socks, because Nima insisted.",
+			"show": "sora_healed",
+			"until": "act3_bakhra_cutscene_done|summit_camp_cleared",
+			"off": true,
+			"steps": [
+				{
+					"text": "Study the trail map in Ranger HQ",
+					"done": "trail_map_studied"
+				},
+				{
+					"text": "Pack your gear with Dr. Maya",
+					"done": "gear_packed_with_maya"
+				},
+				{
+					"text": "Hear Elder Dorje on Chomolung",
+					"done": "dorje_chomolung_heard"
+				}
+			]
 		},
 		{
 			"title": "Climb to Glacier Pass",
@@ -157,6 +258,27 @@
 		{
 			"title": "Meet Dr. Maya, Pemba and Elder Dorje in the Clinic",
 			"done": "act3_debate_done"
+		},
+		{
+			"title": "Fax the Ledger to Tenzin",
+			"done": "ledger_sent_to_tenzin",
+			"hint": "Dr Maya mentioned Tenzin knows the wildlife officers in Kathmandu.",
+			"show": "act3_debate_done",
+			"until": "leopards_released"
+		},
+		{
+			"title": "Say goodnight to Chomolung",
+			"done": "chomolung_goodnight",
+			"hint": "“Tomorrow, you’re going home.”",
+			"show": "ledger_sent_to_tenzin",
+			"until": "leopards_released"
+		},
+		{
+			"title": "Hear the morning news on Nima’s radio",
+			"done": "radio_news_heard",
+			"hint": "Everyone’s gathered at the well.",
+			"show": "release_night_shown",
+			"until": "leopards_released"
 		},
 		{
 			"title": "Meet everyone at the north gate",

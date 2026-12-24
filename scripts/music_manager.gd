@@ -31,7 +31,6 @@ const SCENE_TRACKS := {
 	"res://scenes/act_transistion_night.tscn": "night",
 	"res://scenes/act2_transition.tscn": "night",
 	"res://scenes/ridge.tscn": "ridge",
-	"res://scenes/warehouse_raid.tscn": "syndicate",
 	"res://scenes/jeep_drive.tscn": "urgent",
 	"res://scenes/kathmandu_plaza.tscn": "kathmandu",
 	"res://scenes/pharmacy_inside.tscn": "kathmandu",

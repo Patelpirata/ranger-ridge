@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://u28wa63j5yph" path="res://assets/sprites/overworld_walk_sheet.png" id="5_brqwc"]
 [ext_resource type="PackedScene" uid="uid://dscgh46t7rs7s" path="res://scenes/item_toast.tscn" id="5_ying0"]
 [ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="6_05t2h"]
+[ext_resource type="Texture2D" uid="uid://duhydfwqv8ipi" path="res://assets/tiles/warehouse_props.png" id="6_gmi87"]
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="7_g3ypq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
@@ -179,6 +180,9 @@ size = Vector2(6, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmi87"]
 size = Vector2(10, 13)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1asa"]
+size = Vector2(6, 5)
+
 [node name="rangerhq" type="Node2D" unique_id=749048912]
 script = ExtResource("1_m2k34")
 
@@ -231,13 +235,30 @@ frame = 32
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_gmi87")
 
+[node name="FaxMachine" type="StaticBody2D" parent="WorldObjects" unique_id=1624657171]
+position = Vector2(56, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObjects/FaxMachine" unique_id=812269011]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("6_gmi87")
+hframes = 4
+vframes = 2
+frame = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/FaxMachine" unique_id=1832034300]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_l1asa")
+
 [node name="PropsLayer2" type="TileMapLayer" parent="." unique_id=15430214]
 scale = Vector2(0.0625, 0.0625)
 tile_map_data = PackedByteArray("AAABAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAADAAMAAAAAAAQAAAADAAMAABAFAAQAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAEAAEAAGABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD//wQAAQAAAAAAAAD//wMAAQAAAAAAAAD//wIAAQAAAAAAAAD//wEAAQAAAAAAAAD//wAAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAACAAQAAAACAAMAAAADAAAAAAAGAAcAAAA=")
 tile_set = SubResource("TileSet_1mp48")
 
 [node name="ItemToast" parent="." unique_id=1904891338 instance=ExtResource("5_ying0")]
+visible = false
 
 [node name="DialogueBox" parent="." unique_id=35460585 instance=ExtResource("6_05t2h")]
+visible = false
 
 [node name="FieldLogbookUI" parent="." unique_id=1953074778 instance=ExtResource("7_g3ypq")]
+visible = false

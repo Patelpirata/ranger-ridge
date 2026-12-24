@@ -50,6 +50,7 @@ All from [OpenGameArt.org](https://opengameart.org).
 | [Plane flyby](https://opengameart.org/node/132364) | jakobthiesen | [CC-BY 3.0][by3] | `plane_flyby.ogg` | |
 | [pencil_write](https://opengameart.org/node/132692) (from *Pencil Sounds*) | NachtmahrTV | [CC0][cc0] | `pencil_write.ogg` | |
 | [pencil_erase](https://opengameart.org/node/132692) (from *Pencil Sounds*) | damsur | [CC0][cc0] | `pencil_erase.ogg` | |
+| [Radio Noise 1](https://opengameart.org/content/radio-noise-1) (`radio_noise_loop.wav`) | Not listed on the page | Not listed on the page | `radio_static.ogg` (static under radio lines in dialogue) | Converted to OGG |
 
 Some of the sounds in this project were created by ViRiX Dreamcore [soundcloud.com/virix](https://soundcloud.com/virix)
 

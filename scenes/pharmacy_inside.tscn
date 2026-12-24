@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bltqqopkt4enn" path="res://scenes/field_logbook_ui.tscn" id="3_70x2a"]
 [ext_resource type="PackedScene" uid="uid://cagoquqiujhff" path="res://scenes/dialogue_box.tscn" id="4_wuuom"]
 [ext_resource type="Texture2D" uid="uid://5pfskqufmvlv" path="res://assets/sprites/tenzin.png" id="5_rm2ee"]
+[ext_resource type="Texture2D" uid="uid://duhydfwqv8ipi" path="res://assets/tiles/warehouse_props.png" id="6_rm2ee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5p3q6"]
 texture = ExtResource("1_70x2a")
@@ -247,6 +248,14 @@ hframes = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/TenzinNPC" unique_id=1429337029]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_d22o8")
+
+[node name="Fax" type="Sprite2D" parent="WorldObjects" unique_id=565280297]
+position = Vector2(41, 67)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("6_rm2ee")
+hframes = 4
+vframes = 2
+frame = 6
 
 [node name="PropsLayer2" type="TileMapLayer" parent="." unique_id=1321776585]
 scale = Vector2(0.0625, 0.0625)

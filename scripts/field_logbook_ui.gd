@@ -433,6 +433,8 @@ func _fill_tasks() -> void:
 	var current: Dictionary = {}
 	var finished: Array[String] = []
 	for objective: Dictionary in _data.get("objectives", []):
+		if not _objective_listed(objective):
+			continue
 		if _met(str(objective.get("done", ""))):
 			finished.append(_say(str(objective.get("title", ""))))
 		elif current.is_empty():
@@ -455,6 +457,19 @@ func _fill_tasks() -> void:
 		finished.reverse() # Newest first
 		for title in finished:
 			_content.add_child(_check_row(title, true, COL_INK_SOFT))
+
+
+## "off": not built yet. "show": hidden until met. "until": passed over once met,
+## unless it was done (so older saves and skipped side tasks don't hold up the list).
+func _objective_listed(objective: Dictionary) -> bool:
+	if bool(objective.get("off", false)):
+		return false
+	if not _met(str(objective.get("show", ""))):
+		return false
+	var until := str(objective.get("until", ""))
+	if until != "" and _met(until) and not _met(str(objective.get("done", ""))):
+		return false
+	return true
 
 
 func _step_row(step: Dictionary) -> Control:
