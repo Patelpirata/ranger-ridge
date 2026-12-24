@@ -328,6 +328,10 @@ func _on_north_gate_entered(body: Node) -> void:
 		_block_north_gate()
 		return
 
+	if _gear_up_due():
+		_night_turn_back("Pemba's waving you over by Ranger HQ.")
+		return
+
 	is_transitioning = true
 	if not _gate_is_open():
 		# Act I: Rory swings the gate open herself the first time through.
@@ -386,7 +390,17 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 	is_transitioning = true
 	ScreenManager.go("res://scenes/jeep_drive.tscn")
 
+## 2.5 Gear up!: the morning after Night 1, Pemba (in his usual spot by Ranger HQ) hands
+## over the wire cutters and two spare trail cameras before Rory heads up the north trail.
+func _gear_up_due() -> bool:
+	return GameState.nights_written.has("day1_night") and not bool(GameState.pemba_gear_collected) \
+		and not bool(GameState.foothills_camera_checked) and not bool(GameState.snowdrop_rescued)
+
+
 func _on_pemba_interacted() -> void:
+	if _gear_up_due():
+		_start_formatted_dialogue("act1_pemba_gear")
+		return
 	if _is_act3_sendoff():
 		_start_formatted_dialogue("act3_sendoff_pemba")
 		return
@@ -538,6 +552,8 @@ func _on_dialogue_event(event_name: String) -> void:
 			GameState.set_item_count("alpine_bait", 3)
 			pending_toast_text = "Got Alpine Bait (x3)!"
 			pending_toast_frame = 5
+		"gear_up_done":
+			GameState.pemba_gear_collected = true
 		"give_act1_gear":
 			if not GameState.has_item("wire_cutters"):
 				GameState.add_item("wire_cutters", 1)

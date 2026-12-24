@@ -190,6 +190,7 @@ size = Vector2(13, 10)
 
 [node name="Clinic" type="Node2D" unique_id=749048912]
 script = ExtResource("1_4afd6")
+sanctuary_exit_pos = Vector2(138, 280)
 sora_tilt_top_width = 0.75
 sora_tilt_height = 0.7
 

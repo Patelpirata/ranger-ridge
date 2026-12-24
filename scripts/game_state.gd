@@ -42,6 +42,7 @@ const ITEM_CATALOG := {
 		"name": "Wire Cutters",
 		"category": "tool",
 		"icon_frame": 4,
+		"icon_path": "res://assets/sprites/wirecutters.png",
 		"description": "Heavy-duty cutters for disarming illegal wire snares."
 	},
 	"solar_camera": {
@@ -187,6 +188,7 @@ var tenzin_fax_seen := false # the pharmacy cutaway after the fax has played
 var fax_return_pos := Vector2.ZERO
 var chomolung_goodnight := false
 var radio_news_heard := false
+var snares_cut: Array = [] # 5.5: names of the Foothills snares already cut ("Snare1"...)
 var nights_written: Array = [] # D12: ids of the bedtime logbook entries Rory has written
 var ledger_faxed: bool = false # old saves only (the warehouse raid, now cut): read as ledger_sent_to_tenzin
 var syndicate_arrested: bool = false # heard on Nima's radio at dawn (18.6)
@@ -419,6 +421,7 @@ func reset_to_defaults() -> void:
 	nights_written = []
 	for flag in ASSIGNMENT_FLAGS:
 		set(flag, false)
+	snares_cut = []
 	syndicate_arrested = false
 	chomolung_pen_visited = false
 	night_caption = {}
@@ -532,6 +535,7 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"north_gate_opened": north_gate_opened,
 		"nights_written": nights_written,
 		"assignment_flags": _assignment_flags(),
+		"snares_cut": snares_cut,
 		"syndicate_arrested": syndicate_arrested,
 		"chomolung_pen_visited": chomolung_pen_visited,
 		"saved_at": int(Time.get_unix_time_from_system()),
@@ -611,6 +615,9 @@ func load_game() -> bool:
 	var flags: Variant = parsed.get("assignment_flags", {})
 	for flag in ASSIGNMENT_FLAGS:
 		set(flag, bool(flags.get(flag, false)) if flags is Dictionary else false)
+	snares_cut = Array(parsed.get("snares_cut", []))
+	if snowdrop_rescued and not has_item("wire_cutters"): # saved before Gear up! existed
+		add_item("wire_cutters", 1)
 	if ledger_faxed: # saved before the raid was cut: the fax and cutaway are done
 		ledger_sent_to_tenzin = true
 		tenzin_fax_seen = true

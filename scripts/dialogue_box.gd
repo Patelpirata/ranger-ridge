@@ -36,6 +36,11 @@ var _normal_color: Color
 const RADIO_SFX := "res://audio/sfx/radio_static.ogg"
 @export var radio_volume_db: float = -14.0
 var _radio: AudioStreamPlayer
+## A line with "sfx": "phone_ring" plays audio/sfx/phone_ring.ogg once; it stops when the
+## next line shows (the call is answered) or the dialogue ends.
+const SFX_DIR := "res://audio/sfx/"
+@export var line_sfx_volume_db: float = -6.0
+var _line_sfx: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -94,6 +99,7 @@ func _show_line(index: int) -> void:
 
 	line_shown.emit(index, speaker)
 	_update_radio(entry, speaker)
+	_play_line_sfx(str(entry.get("sfx", "")))
 
 	if text_tween:
 		text_tween.kill()
@@ -131,7 +137,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		is_active = false
 		visible = false
 		_stop_radio()
+		_play_line_sfx("")
 		dialogue_finished.emit()
+
+
+# --- Line sounds ---
+
+func _play_line_sfx(sfx_name: String) -> void:
+	if _line_sfx and _line_sfx.playing:
+		_line_sfx.stop()
+	if sfx_name == "":
+		return
+	var path := SFX_DIR + sfx_name + ".ogg"
+	if not ResourceLoader.exists(path):
+		push_warning("DialogueBox: no sound at " + path)
+		return
+	if _line_sfx == null:
+		_line_sfx = AudioStreamPlayer.new()
+		_line_sfx.bus = "SFX" # follows Settings > Sounds
+		add_child(_line_sfx)
+	_line_sfx.stream = load(path)
+	_line_sfx.volume_db = line_sfx_volume_db
+	_line_sfx.play()
 
 
 # --- Radio static ---

@@ -178,7 +178,7 @@ sources/1 = SubResource("TileSetAtlasSource_002bp")
 size = Vector2(6, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmi87"]
-size = Vector2(10, 13)
+size = Vector2(10, 2.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1asa"]
 size = Vector2(6, 5)
@@ -232,7 +232,7 @@ vframes = 12
 frame = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/PembaNPC" unique_id=1930229304]
-position = Vector2(0, -0.5)
+position = Vector2(0, 6.25)
 shape = SubResource("RectangleShape2D_gmi87")
 
 [node name="FaxMachine" type="StaticBody2D" parent="WorldObjects" unique_id=1624657171]

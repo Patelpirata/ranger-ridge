@@ -36,12 +36,18 @@
 			]
 		},
 		{
-			"title": "Gear up with Pemba at the north gate",
+			"title": "Rest for the night",
+			"done": "night:day1_night",
+			"hint": "Your room is in the dorm. Tap the bed when you're ready to write up Day 1.",
+			"show": "met_pemba_greeting&met_nima_greeting&met_dorje_greeting",
+			"until": "foothills_camera_checked|snowdrop_rescued"
+		},
+		{
+			"title": "Gear up!",
 			"done": "pemba_gear_collected",
-			"hint": "“You can’t go up there empty-handed.”",
+			"hint": "Pemba's by Ranger HQ. “You can’t go up there empty-handed.”",
 			"show": "night:day1_night",
 			"until": "foothills_camera_checked|snowdrop_rescued",
-			"off": true,
 			"steps": [
 				{
 					"text": "Wire cutters",
@@ -67,11 +73,12 @@
 					"done": "snowdrop_rescued"
 				}
 			],
-			"show": "night:day1_night|foothills_camera_checked|snowdrop_rescued"
+			"show": "pemba_gear_collected|foothills_camera_checked|snowdrop_rescued"
 		},
 		{
 			"title": "Bring Snowdrop to Dr. Maya",
-			"done": "act1_complete"
+			"done": "act1_complete",
+			"show": "snowdrop_rescued"
 		},
 		{
 			"title": "Visit Snowdrop before breakfast",
@@ -106,7 +113,13 @@
 			"hint": "Remove the 6 snares laid by the Frost Syndicate.",
 			"show": "act2_foothills_cutscene_done",
 			"until": "act2_clinic_debrief_done|kanchen_rescued",
-			"off": true
+			"steps": [
+				{
+					"text": "Cut the snares",
+					"count_of": "snares_cut",
+					"total": 6
+				}
+			]
 		},
 		{
 			"title": "Debrief in the Clinic",
@@ -361,7 +374,8 @@
 			"bedtime": true,
 			"intro": "That night, <player> sits on the new bed with the wool blanket around <g:her|his> shoulders like a cape. Outside the little window, the stars are brighter than <g:she|he>'s ever seen them.",
 			"outro": "<player> draws a tiny snow leopard in the corner, curled up with its tail over its nose.",
-			"until": "foothills_camera_checked|snowdrop_rescued"
+			"until": "foothills_camera_checked|snowdrop_rescued",
+			"morning": "Morning! Pemba's looking for you by Ranger HQ."
 		},
 		{
 			"id": "day2_foothills",

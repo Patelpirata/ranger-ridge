@@ -19,6 +19,8 @@ extends GameScene
 @onready var pemba_npc: Area2D = get_node_or_null("WorldObjects/PembaNPC")
 @onready var act2_ambush_trigger: Area2D = get_node_or_null("WorldObjects/Act2AmbushTrigger")
 @onready var north_ridge_exit: Area2D = get_node_or_null("WorldObjects/NorthRidgeExit")
+## 5.5 Remove snares: the Syndicate's six snares (Area2D children of WorldObjects/Snares).
+@onready var snares_root: Node = get_node_or_null("WorldObjects/Snares")
 
 @onready var dialogue_box = get_node_or_null("DialogueBox")
 @onready var item_toast = get_node_or_null("ItemToast")
@@ -43,6 +45,7 @@ func _ready() -> void:
 	_sync_state_from_gamestate()
 	_init_visuals()
 	_connect_signals()
+	_setup_snares()
 	_apply_incoming_spawn()
 	_stop_player_walk()
 	var logbook_ui := get_node_or_null("FieldLogbookUI")
@@ -196,6 +199,13 @@ func _on_trail_camera_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 	if not _is_left_click_in_range(event, trail_camera, 52.0):
 		return
 	_consume_click()
+	if camera_checked:
+		return
+	if not GameState.has_item("solar_camera"):
+		if item_toast:
+			item_toast.show_item("You need a spare camera from Pemba.", 6, 2.2)
+		return
+	GameState.remove_item("solar_camera", 1) # swapped for the broken one
 	camera_checked = true
 	if "foothills_camera_checked" in GameState:
 		GameState.foothills_camera_checked = true
@@ -402,8 +412,61 @@ func _on_dialogue_event(event_name: String) -> void:
 				GameState.act2_foothills_cutscene_done = true
 			if pemba_npc:
 				pemba_npc.visible = false
+			_refresh_snares()
 			if item_toast:
-				item_toast.show_item("Report to Dr. Maya & Dorje at the Clinic!", 3, 2.6)
+				item_toast.show_item("The Syndicate left snares on this trail. Cut all six!", 4, 2.8)
+
+
+# --- 5.5 Remove snares ---
+# After the patrol with Pemba, the six snares show on the trail. Tap one when Rory is close
+# (she needs the wire cutters) to cut it. All six: snares_removed. Cut snares stay cut
+# (GameState.snares_cut). Before the patrol they're hidden.
+
+const SNARE_TOTAL := 6
+
+
+func _setup_snares() -> void:
+	if snares_root == null:
+		return
+	for snare in snares_root.get_children():
+		if snare is CollisionObject2D and not snare.input_event.is_connected(_on_field_snare_clicked):
+			snare.input_event.connect(_on_field_snare_clicked.bind(snare))
+	_refresh_snares()
+
+
+func _refresh_snares() -> void:
+	if snares_root == null:
+		return
+	var out := bool(GameState.act2_foothills_cutscene_done) and not bool(GameState.snares_removed)
+	for snare in snares_root.get_children():
+		if not snare is CollisionObject2D:
+			continue
+		var show_it := out and not GameState.snares_cut.has(str(snare.name))
+		snare.visible = show_it
+		(snare as CollisionObject2D).input_pickable = show_it
+
+
+func _on_field_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, snare: CollisionObject2D) -> void:
+	if not _is_left_click_in_range(event, snare, 48.0):
+		return
+	_consume_click()
+	if not GameState.has_item("wire_cutters"):
+		if item_toast:
+			item_toast.show_item("You need wire cutters for that.", 4, 2.2, GameState.get_item_icon("wire_cutters"))
+		return
+	snare.input_pickable = false
+	GameState.snares_cut.append(str(snare.name))
+	var fade := create_tween()
+	fade.tween_property(snare, "modulate:a", 0.0, 0.35)
+	fade.tween_callback(func() -> void: snare.visible = false)
+	var cut := GameState.snares_cut.size()
+	if cut >= SNARE_TOTAL:
+		GameState.snares_removed = true
+		if item_toast:
+			item_toast.show_item("All six snares cut! Report to the Clinic.", 4, 2.8)
+		GameState.autosave()
+	elif item_toast:
+		item_toast.show_item("Snare cut (%d/%d)" % [cut, SNARE_TOTAL], 4, 1.8)
 
 
 func _on_dialogue_finished() -> void:

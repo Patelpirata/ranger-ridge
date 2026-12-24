@@ -11,11 +11,12 @@ script = ExtResource("1_g2els")
 move_speed = 55.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=748214922]
+position = Vector2(0, -8)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_qhqgy")
 hframes = 8
 vframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=138488611]
-position = Vector2(0, 6.5)
+position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_d22o8")

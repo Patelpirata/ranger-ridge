@@ -18,7 +18,8 @@
 	"prologue_call_home": [
 		{
 			"speaker": "",
-			"text": "RING... <player> calls Mama first."
+			"text": "RING... <player> calls Mama first.",
+			"sfx": "phone_ring"
 		},
 		{
 			"speaker": "Mama (Phone):",
@@ -42,7 +43,8 @@
 		},
 		{
 			"speaker": "",
-			"text": "RING... RING... RING... RING... RING... Papa picks up on the fifth ring, like always."
+			"text": "RING... RING... RING... RING... RING... Papa picks up on the fifth ring, like always.",
+			"sfx": "phone_ring"
 		},
 		{
 			"speaker": "Papa (Phone):",
@@ -297,6 +299,14 @@
 		{
 			"speaker": "<player>:",
 			"text": "The solar trail camera's sensor cable has been cleanly severed. The Frost Syndicate didn't want anyone watching this trail."
+		},
+		{
+			"speaker": "",
+			"text": "<player> unstraps the broken camera and straps one of Pemba's spares to the tree. Strap around the tree. Lens toward the trail. Green button. The little light blinks green."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "Got you. Keep watching."
 		}
 	],
 	"act1_snare_disarmed": [
@@ -543,7 +553,8 @@
 		{
 			"speaker": "",
 			"event": "call_dr_tenzin",
-			"text": "RING... RING... Dr. Maya dials her clinic phone on speaker."
+			"text": "RING... RING... Dr. Maya dials her clinic phone on speaker.",
+			"sfx": "phone_ring"
 		},
 		{
 			"speaker": "Dr. Maya:",
@@ -1985,7 +1996,8 @@
 		},
 		{
 			"speaker": "",
-			"text": "Dr. Tenzin picks up the phone and calls the Sanctuary."
+			"text": "Dr. Tenzin picks up the phone and calls the Sanctuary.",
+			"sfx": "phone_ring"
 		},
 		{
 			"speaker": "Dr. Tenzin (Phone):",
@@ -2008,6 +2020,30 @@
 		{
 			"speaker": "<player>:",
 			"text": "Tomorrow, you're going home."
+		}
+	],
+	"act1_pemba_gear": [
+		{
+			"speaker": "Pemba:",
+			"text": "Wait, wait, wait! You can't go up there empty-handed."
+		},
+		{
+			"speaker": "",
+			"event": "give_act1_gear",
+			"text": "Pemba hands <player> a pair of wire cutters with red rubber handles, and two small green boxes with solar panels on top."
+		},
+		{
+			"speaker": "Pemba:",
+			"text": "Spare trail cameras. If you find one of ours that's broken, swap it out. Strap around the tree, lens at the trail, press the green button. Easy."
+		},
+		{
+			"speaker": "<player>:",
+			"text": "And the wire cutters?"
+		},
+		{
+			"speaker": "Pemba:",
+			"event": "gear_up_done",
+			"text": "...Hopefully you won't need those."
 		}
 	]
 }

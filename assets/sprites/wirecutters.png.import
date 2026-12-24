@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kti62u8yexw3"
-path.s3tc="res://.godot/imported/warehouse_backdrop.png-d7af614bcb81c88a1ed793d1c4775658.s3tc.ctex"
-path.etc2="res://.godot/imported/warehouse_backdrop.png-d7af614bcb81c88a1ed793d1c4775658.etc2.ctex"
+uid="uid://cprhhvksrrrhe"
+path.s3tc="res://.godot/imported/wirecutters.png-8fe0dc6c8939be22ad8f1f4a02a48060.s3tc.ctex"
+path.etc2="res://.godot/imported/wirecutters.png-8fe0dc6c8939be22ad8f1f4a02a48060.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/tiles/warehouse_backdrop.png"
-dest_files=["res://.godot/imported/warehouse_backdrop.png-d7af614bcb81c88a1ed793d1c4775658.s3tc.ctex", "res://.godot/imported/warehouse_backdrop.png-d7af614bcb81c88a1ed793d1c4775658.etc2.ctex"]
+source_file="res://assets/sprites/wirecutters.png"
+dest_files=["res://.godot/imported/wirecutters.png-8fe0dc6c8939be22ad8f1f4a02a48060.s3tc.ctex", "res://.godot/imported/wirecutters.png-8fe0dc6c8939be22ad8f1f4a02a48060.etc2.ctex"]
 
 [params]
 

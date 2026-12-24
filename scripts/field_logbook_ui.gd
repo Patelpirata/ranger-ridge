@@ -475,7 +475,13 @@ func _objective_listed(objective: Dictionary) -> bool:
 func _step_row(step: Dictionary) -> Control:
 	var text := _say(str(step.get("text", "")))
 	var done := false
-	if step.has("count"):
+	if step.has("count_of"): # a GameState list, e.g. "snares_cut"
+		var total_of := int(step.get("total", 1))
+		var list: Variant = GameState.get(str(step["count_of"]))
+		var n_of := mini(list.size() if list is Array else 0, total_of)
+		text += " (%d/%d)" % [n_of, total_of]
+		done = n_of >= total_of
+	elif step.has("count"):
 		var total := int(step.get("total", 1))
 		var n := mini(_camp_count(str(step["count"])), total)
 		text += " (%d/%d)" % [n, total]
