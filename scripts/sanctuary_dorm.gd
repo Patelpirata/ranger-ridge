@@ -3,12 +3,16 @@ extends Node2D
 ##
 ## When a bedtime logbook entry is due (GameState.bedtime_entry(), from data/logbook.json),
 ## tapping the bed asks "Rest for the night?" with Save and sleep / Sleep / Not yet. Then:
-## fade to night, Rory in bed writing the entry (intro, the entry's lines, outro), lights
-## out, and morning in the same room with Rory beside the bed. Nothing due: "Not sleepy yet."
+## fade to night, the camera settles on Rory in bed, the intro narration plays in the
+## dialogue box, and her Field Logbook page slides up and she writes the entry line by line
+## (pencil sounds). Crossed-out numbers are written as ~old~ in logbook.json, e.g.
+##   "Snow leopards in the sanctuary: ~0~ 1."
+## Then the page slides away, the outro narration plays, lights out, and morning in the same
+## room with Rory beside the bed. Nothing due: "Not sleepy yet."
 ##
 ## Another scene can also send Rory straight to bed for one entry, skipping the room:
 ##   GameState.logbook_night = {"entry": "day10", "next": "res://scenes/epilogue.tscn"}
-##   get_tree().change_scene_to_file("res://scenes/sanctuary_dorm.tscn")
+##   ScreenManager.go("res://scenes/sanctuary_dorm.tscn")
 ##
 ## Scene (build in the editor):
 ##   SanctuaryDorm (Node2D, this script)
@@ -22,6 +26,9 @@ extends Node2D
 ##   ├── ExitDoor (Area2D)               CollisionShape2D at the door
 ##   ├── DialogueBox, ItemToast, FieldLogbookUI   (instances, as in the other rooms)
 
+const WRITE_SFX := "res://audio/sfx/pencil_write.ogg"
+const ERASE_SFX := "res://audio/sfx/pencil_erase.ogg"
+
 @export var sanctuary_scene := "res://scenes/sanctuary.tscn"
 ## Where Rory appears in the Sanctuary when she walks out (outside the dorm door).
 @export var exit_spawn_pos := Vector2(347, 113)
@@ -32,6 +39,22 @@ extends Node2D
 @export var night_tint := Color(0.72, 0.68, 0.82)
 @export var lights_out_tint := Color(0.3, 0.3, 0.42)
 @export var toast_frame := 3
+
+@export_group("Logbook page")
+## Letters written per second.
+@export var write_speed := 26.0
+## Pause after a crossed-out number, while the eraser sound plays.
+@export var strike_pause := 0.5
+@export var pencil_volume_db := -8.0
+## Seconds for the camera to settle on the bed.
+@export var camera_ease_time := 1.2
+
+@export_group("Lantern")
+## A soft warm glow beside the bed while she writes. It goes out at lights out.
+@export var lantern_glow := true
+@export var lantern_offset := Vector2(-16, -10) # from the bed
+@export var lantern_radius := 30.0
+@export var lantern_color := Color(1.0, 0.78, 0.45, 0.32)
 
 @onready var player: Node2D = get_node_or_null("WorldObjects/Player")
 @onready var bed: CollisionObject2D = get_node_or_null("WorldObjects/Bed")
@@ -47,6 +70,10 @@ var _entry: Dictionary = {}
 var _direct: Dictionary = {}   # GameState.logbook_night request (straight to bed)
 var _sleeping := false
 var _exiting := false
+var _phase := ""               # "intro", "page", "outro" while the night plays
+var _bed_cam: Camera2D
+var _lantern: Sprite2D
+var _page_layer: CanvasLayer
 
 
 func _ready() -> void:
@@ -159,44 +186,78 @@ func _sleep(entry: Dictionary, direct: bool) -> void:
 		rory_in_bed.frame = 0 if int(GameState.rory_row) == 1 else 1 # 0 girl, 1 boy
 		rory_in_bed.visible = true
 	_tint.color = night_tint
+	_light_lantern()
+	_settle_camera_on_bed()
 	await create_tween().tween_property(_fade, "color:a", 0.0, fade_time).finished
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.6).timeout
 	if not is_inside_tree():
 		return
-	if dialogue_box:
-		dialogue_box.start_dialogue(_entry_lines(entry))
-	else:
-		_on_dialogue_finished()
-
-
-## intro (narration), "Day 1, night." and each line as the Field Logbook, outro (narration).
-## The last line turns the lantern down.
-func _entry_lines(entry: Dictionary) -> Array[Dictionary]:
-	var lines: Array[Dictionary] = []
 	var intro := str(entry.get("intro", ""))
-	if intro != "":
-		lines.append({"speaker": "", "text": DialogueLoader.fill_tokens(intro)})
-	var title := str(entry.get("title", ""))
-	if title != "":
-		lines.append({"speaker": "Field Logbook:", "text": DialogueLoader.fill_tokens(title + ".")})
-	for line in entry.get("lines", []):
-		lines.append({"speaker": "Field Logbook:", "text": DialogueLoader.fill_tokens(str(line))})
-	var outro := str(entry.get("outro", ""))
-	if outro != "":
-		lines.append({"speaker": "", "text": DialogueLoader.fill_tokens(outro)})
-	if not lines.is_empty():
-		lines[-1]["event"] = "lights_out"
-	return lines
+	if intro != "" and dialogue_box:
+		_phase = "intro"
+		dialogue_box.start_dialogue([{"speaker": "", "text": DialogueLoader.fill_tokens(intro)}])
+	else:
+		_show_page()
+
+
+## The page with her entry. When she's done, it slides away and the outro plays.
+func _show_page() -> void:
+	_phase = "page"
+	var lines: Array[String] = []
+	for line in _entry.get("lines", []):
+		lines.append(DialogueLoader.fill_tokens(str(line)))
+	var title := DialogueLoader.fill_tokens(str(_entry.get("title", "")))
+	if title != "" and not title.ends_with("."):
+		title += "."
+	_page_layer = CanvasLayer.new()
+	_page_layer.layer = 25 # under the fade
+	add_child(_page_layer)
+	var page := LogbookPage.new()
+	page.write_speed = write_speed
+	page.strike_pause = strike_pause
+	page.write_sound = _load_sound(WRITE_SFX)
+	page.erase_sound = _load_sound(ERASE_SFX)
+	page.volume_db = pencil_volume_db
+	_page_layer.add_child(page)
+	await page.play(title, lines)
+	_page_layer.queue_free()
+	_page_layer = null
+	if not is_inside_tree():
+		return
+	var outro := str(_entry.get("outro", ""))
+	if outro != "" and dialogue_box:
+		_phase = "outro"
+		dialogue_box.start_dialogue([{"speaker": "", "text": DialogueLoader.fill_tokens(outro), "event": "lights_out"}])
+	else:
+		_lights_out()
+		await get_tree().create_timer(1.0).timeout
+		_finish_night()
 
 
 func _on_dialogue_event(event_name: String) -> void:
 	if event_name == "lights_out":
-		create_tween().tween_property(_tint, "color", lights_out_tint, 1.4)
+		_lights_out()
+
+
+func _lights_out() -> void:
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(_tint, "color", lights_out_tint, 1.4)
+	if _lantern:
+		tw.tween_property(_lantern, "modulate:a", 0.0, 1.0)
 
 
 func _on_dialogue_finished() -> void:
 	if not _sleeping:
 		return
+	match _phase:
+		"intro":
+			_show_page()
+		"outro":
+			_finish_night()
+
+
+func _finish_night() -> void:
+	_phase = ""
 	GameState.mark_night_written(str(_entry.get("id", "")))
 	await get_tree().create_timer(0.6).timeout
 	await create_tween().tween_property(_fade, "color:a", 1.0, fade_time).finished
@@ -207,7 +268,7 @@ func _on_dialogue_finished() -> void:
 			GameState.next_spawn_pos = _direct.spawn
 		if _direct.has("facing"):
 			GameState.next_facing_offset = int(_direct.facing)
-		get_tree().call_deferred("change_scene_to_file", str(_direct.get("next", sanctuary_scene)))
+		ScreenManager.go(str(_direct.get("next", sanctuary_scene)))
 		return
 
 	# Morning, in the same room.
@@ -215,6 +276,10 @@ func _on_dialogue_finished() -> void:
 		rory_in_bed.visible = false
 	_set_bed_sprite_visible(true)
 	_tint.color = Color.WHITE
+	if _lantern:
+		_lantern.queue_free()
+		_lantern = null
+	_release_camera()
 	if player:
 		if wake_spot:
 			player.global_position = wake_spot.global_position
@@ -227,6 +292,67 @@ func _on_dialogue_finished() -> void:
 	_sleeping = false
 	_toast(str(_entry.get("morning", "Morning!")))
 	GameState.autosave()
+
+
+# --- Camera and lantern ---
+
+## A camera of its own eases onto the bed, leaving room for the page: the bed sits in the
+## top part of a tall screen, or the left part of a wide one.
+func _settle_camera_on_bed() -> void:
+	if bed == null:
+		return
+	var vp := get_viewport_rect().size
+	var from_cam := get_viewport().get_camera_2d()
+	_bed_cam = Camera2D.new()
+	_bed_cam.position_smoothing_enabled = false
+	add_child(_bed_cam)
+	var zoom := from_cam.zoom if from_cam else Vector2.ONE
+	_bed_cam.zoom = zoom
+	_bed_cam.global_position = from_cam.get_screen_center_position() if from_cam else _bed_point()
+	_bed_cam.make_current()
+	var shift := Vector2(vp.x * 0.25, 0) if vp.x > vp.y else Vector2(0, vp.y * 0.25)
+	var target := _bed_point() + shift / zoom
+	create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT) \
+		.tween_property(_bed_cam, "global_position", target, camera_ease_time)
+
+
+func _release_camera() -> void:
+	if _bed_cam:
+		_bed_cam.queue_free()
+		_bed_cam = null
+	var cam: Camera2D = null
+	if player:
+		cam = player.get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.make_current()
+
+
+func _light_lantern() -> void:
+	if not lantern_glow or bed == null:
+		return
+	var grad := Gradient.new()
+	grad.set_color(0, Color.WHITE)
+	grad.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 64
+	tex.height = 64
+	_lantern = Sprite2D.new()
+	_lantern.texture = tex
+	_lantern.scale = Vector2.ONE * (lantern_radius * 2.0 / 64.0)
+	_lantern.self_modulate = lantern_color
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_lantern.material = mat
+	_lantern.z_index = 5
+	_lantern.global_position = bed.global_position + lantern_offset
+	add_child(_lantern)
+	var flicker := _lantern.create_tween().set_loops()
+	flicker.tween_property(_lantern, "scale", _lantern.scale * 1.06, 0.9).set_trans(Tween.TRANS_SINE)
+	flicker.tween_property(_lantern, "scale", _lantern.scale, 0.9).set_trans(Tween.TRANS_SINE)
 
 
 func _set_bed_sprite_visible(on: bool) -> void:
@@ -247,7 +373,7 @@ func _on_exit_door_entered(body: Node) -> void:
 	_exiting = true
 	GameState.next_spawn_pos = exit_spawn_pos
 	GameState.next_facing_offset = exit_facing
-	get_tree().call_deferred("change_scene_to_file", sanctuary_scene)
+	ScreenManager.go(sanctuary_scene)
 
 
 # --- Helpers ---
@@ -258,6 +384,10 @@ func _find_entry(entry_id: String) -> Dictionary:
 			return entry
 	push_warning("sanctuary_dorm: no journal entry '%s' in logbook.json" % entry_id)
 	return {}
+
+
+func _load_sound(path: String) -> AudioStream:
+	return load(path) as AudioStream if ResourceLoader.exists(path) else null
 
 
 func _stop_player() -> void:
@@ -299,3 +429,241 @@ class RestMenu extends MenuOverlay:
 			var b := button(pair[0], theme_colors.chosen if pair[1] == "save" else theme_colors.button)
 			b.pressed.connect(chose.emit.bind(pair[1]))
 			body.add_child(b)
+
+
+## Rory's Field Logbook page: slides up (or in from the right on a wide screen), writes the
+## title and each line letter by letter with a pencil sound, then slides away.
+## A tap finishes the line being written; the next tap writes the next line.
+class LogbookPage extends Control:
+	signal _tapped
+
+	const LEATHER := Color("#5B3A22")
+	const EDGE := Color("#D9B77A")
+	const PAPER := Color("#F3E7CC")
+	const RULE := Color(0.55, 0.42, 0.28, 0.22)
+	const INK := Color("#3A2A1C")
+	const ACCENT := Color("#7A4A26")
+	const STRIKE := "#a0302a"
+	const FONT_TITLE := 9
+	const FONT_LINE := 8
+
+	var write_speed := 26.0
+	var strike_pause := 0.5
+	var write_sound: AudioStream
+	var erase_sound: AudioStream
+	var volume_db := -8.0
+
+	var _book: PanelContainer
+	var _paper: RuledLines
+	var _list: VBoxContainer
+	var _hint: Label
+	var _pencil: AudioStreamPlayer
+	var _eraser: AudioStreamPlayer
+	var _writing := false
+	var _skip := false
+	var _wide := false
+	var _shown_pos := Vector2.ZERO
+	var _hidden_pos := Vector2.ZERO
+
+	func _ready() -> void:
+		set_anchors_preset(Control.PRESET_FULL_RECT)
+		mouse_filter = Control.MOUSE_FILTER_STOP # taps anywhere move the writing on
+		_pencil = _player(write_sound)
+		_eraser = _player(erase_sound)
+		if _pencil.stream:
+			_pencil.finished.connect(_on_pencil_finished)
+
+	func _on_pencil_finished() -> void:
+		if _writing:
+			_pencil.play() # keep scratching until the line is done
+
+	func _player(stream: AudioStream) -> AudioStreamPlayer:
+		var p := AudioStreamPlayer.new()
+		p.stream = stream
+		p.bus = "SFX" # follows Settings > Sounds
+		p.volume_db = volume_db
+		add_child(p)
+		return p
+
+	func play(title: String, lines: Array[String]) -> void:
+		var vp := get_viewport_rect().size
+		_wide = vp.x > vp.y
+		_build(vp)
+		var labels: Array[RichTextLabel] = []
+		var parsed: Array[Dictionary] = []
+		if title != "":
+			parsed.append(_parse(title))
+			labels.append(_add_line(parsed[-1].bbcode, FONT_TITLE, ACCENT))
+		for line in lines:
+			parsed.append(_parse(line))
+			labels.append(_add_line(parsed[-1].bbcode, FONT_LINE, INK))
+		await get_tree().process_frame # let the lines measure themselves
+		_fit(vp)
+		_book.position = _hidden_pos
+		await create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) \
+			.tween_property(_book, "position", _shown_pos, 0.6).finished
+		for i in labels.size():
+			await _write(labels[i], parsed[i])
+			_hint.visible = true
+			await _tapped
+			_hint.visible = false
+		await create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN) \
+			.tween_property(_book, "position", _hidden_pos, 0.5).finished
+
+	## Letter by letter. After a crossed-out part, the eraser sound and a short pause.
+	func _write(label: RichTextLabel, line: Dictionary) -> void:
+		label.visible = true
+		var total: int = line.length
+		var pauses: Array = line.pauses
+		_skip = false
+		_writing = true
+		if _pencil.stream:
+			_pencil.play(randf() * 0.3)
+		var step := 1.0 / maxf(write_speed, 1.0)
+		var shown := 0
+		while shown < total and not _skip:
+			shown += 1
+			label.visible_characters = shown
+			if pauses.has(shown):
+				_pencil.stop()
+				if _eraser.stream:
+					_eraser.play()
+				await _wait(strike_pause)
+				if _pencil.stream and not _skip:
+					_pencil.play(randf() * 0.3)
+			else:
+				await _wait(step)
+		label.visible_characters = -1
+		_writing = false
+		_pencil.stop()
+
+	## A timer that a tap can cut short.
+	func _wait(seconds: float) -> void:
+		var t := 0.0
+		while t < seconds and not _skip:
+			await get_tree().process_frame
+			t += get_process_delta_time()
+
+	func _gui_input(event: InputEvent) -> void:
+		var pressed: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+			or (event is InputEventScreenTouch and event.pressed)
+		if pressed:
+			accept_event()
+			_on_tap()
+
+	func _unhandled_input(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_accept"):
+			get_viewport().set_input_as_handled()
+			_on_tap()
+
+	func _on_tap() -> void:
+		if _writing:
+			_skip = true
+		else:
+			_tapped.emit()
+
+	## "~0~ 1" → the 0 crossed out in red. Returns bbcode, the letter count and where to pause.
+	func _parse(text: String) -> Dictionary:
+		var bb := ""
+		var count := 0
+		var pauses: Array[int] = []
+		var parts := text.split("~")
+		for i in parts.size():
+			var part: String = parts[i]
+			var safe := part.replace("[", "[lb]")
+			count += part.length()
+			if i % 2 == 1 and part != "":
+				bb += "[color=%s][s]%s[/s][/color]" % [STRIKE, safe]
+				pauses.append(count)
+			else:
+				bb += safe
+		return {"bbcode": bb, "length": count, "pauses": pauses}
+
+	func _build(vp: Vector2) -> void:
+		_book = PanelContainer.new()
+		_book.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var leather := StyleBoxFlat.new()
+		leather.bg_color = LEATHER
+		leather.border_color = EDGE
+		leather.set_border_width_all(1)
+		leather.set_corner_radius_all(4)
+		leather.set_content_margin_all(4)
+		_book.add_theme_stylebox_override("panel", leather)
+		add_child(_book)
+
+		var sheet := PanelContainer.new()
+		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var paper := StyleBoxFlat.new()
+		paper.bg_color = PAPER
+		paper.set_corner_radius_all(2)
+		paper.content_margin_left = 8
+		paper.content_margin_right = 8
+		paper.content_margin_top = 6
+		paper.content_margin_bottom = 12
+		sheet.add_theme_stylebox_override("panel", paper)
+		_book.add_child(sheet)
+
+		_paper = RuledLines.new()
+		_paper.rule_color = RULE
+		_paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sheet.add_child(_paper)
+
+		_list = VBoxContainer.new()
+		_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_list.add_theme_constant_override("separation", 3)
+		sheet.add_child(_list)
+
+		_hint = Label.new()
+		_hint.text = "tap"
+		_hint.add_theme_font_size_override("font_size", 8)
+		_hint.add_theme_color_override("font_color", Color(INK, 0.5))
+		_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_hint.visible = false
+		_book.add_child(_hint)
+		_hint.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_hint.size_flags_vertical = Control.SIZE_SHRINK_END
+
+		var width := minf(vp.x * 0.48, 210.0) if _wide else vp.x - 12.0
+		_book.custom_minimum_size.x = width
+		_book.size.x = width
+
+	func _add_line(bbcode: String, font_size: int, color: Color) -> RichTextLabel:
+		var rtl := RichTextLabel.new()
+		rtl.bbcode_enabled = true
+		rtl.fit_content = true
+		rtl.scroll_active = false
+		rtl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		rtl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rtl.add_theme_font_size_override("normal_font_size", font_size)
+		rtl.add_theme_color_override("default_color", color)
+		rtl.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+		rtl.text = bbcode
+		rtl.visible_characters = 0
+		_list.add_child(rtl)
+		return rtl
+
+	## Height to fit every line, kept between 40% and 80% of the screen.
+	func _fit(vp: Vector2) -> void:
+		var content := _list.get_combined_minimum_size().y + 22.0
+		var h := clampf(content, vp.y * 0.4, vp.y * 0.8) if not _wide else vp.y - 12.0
+		_book.custom_minimum_size.y = h
+		_book.size = Vector2(_book.size.x, h)
+		_paper.line_step = float(FONT_LINE) + 4.0
+		if _wide:
+			_shown_pos = Vector2(vp.x - _book.size.x - 6.0, 6.0)
+			_hidden_pos = Vector2(vp.x + 4.0, 6.0)
+		else:
+			_shown_pos = Vector2(6.0, vp.y - h + 4.0) # the bottom edge tucks off screen
+			_hidden_pos = Vector2(6.0, vp.y + 4.0)
+
+
+## Faint ruled lines across the page.
+class RuledLines extends Control:
+	var rule_color := Color(0, 0, 0, 0.2)
+	var line_step := 12.0
+
+	func _draw() -> void:
+		var y := line_step + 4.0
+		while y < size.y:
+			draw_line(Vector2(0, y), Vector2(size.x, y), rule_color, 1.0)
+			y += line_step

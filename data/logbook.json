@@ -1,5 +1,5 @@
 {
-	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day).",
+	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left.",
 	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
 	"counter_empty_suffix": ". (For now.)",
 	"counter_suffix": ".",
@@ -256,11 +256,14 @@
 			"unlock": "snowdrop_rescued",
 			"title": "Day 2, night",
 			"lines": [
-				"Snow leopards in the sanctuary: 1.",
+				"Snow leopards in the sanctuary: ~0~ 1.",
 				"Her name is Snowdrop.",
 				"Nima was right. The calm ranger notices.",
-				"More leopards are sick up on Rhododendron Ridge."
-			]
+				"More leopards are sick up on Rhododendron Ridge.",
+				"Tomorrow, we go higher."
+			],
+			"bedtime": true,
+			"until": "act2_foothills_cutscene_done"
 		},
 		{
 			"id": "day3",
@@ -361,6 +364,48 @@
 				"Best number ever.",
 				"Goats in the sanctuary: 1."
 			]
+		}
+	],
+	"days": [
+		{
+			"day": 1,
+			"when": ""
+		},
+		{
+			"day": 2,
+			"when": "night:day1_night|foothills_camera_checked|snowdrop_rescued"
+		},
+		{
+			"day": 3,
+			"when": "night:day2_night|act2_foothills_cutscene_done"
+		},
+		{
+			"day": 4,
+			"when": "night:day3_night|hq_footage_checked|kanchen_rescued"
+		},
+		{
+			"day": 5,
+			"when": "night:day4_night|tainted_bait_collected|kathmandu_unlocked"
+		},
+		{
+			"day": 6,
+			"when": "sora_healed"
+		},
+		{
+			"day": 7,
+			"when": "night:day6"
+		},
+		{
+			"day": 8,
+			"when": "act3_bakhra_cutscene_done|summit_camp_cleared|chomolung_rescued"
+		},
+		{
+			"day": 9,
+			"when": "night:day8_night|chomolung_pen_visited|act3_debate_done"
+		},
+		{
+			"day": 10,
+			"when": "night:day9_night|syndicate_arrested|leopards_released"
 		}
 	]
 }

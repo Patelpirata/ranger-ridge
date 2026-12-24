@@ -651,17 +651,31 @@ func autosave() -> bool:
 # nights_written. The Sanctuary shows "Time to rest" and the north gate waits until then.
 
 const LOGBOOK_PATH := "res://data/logbook.json"
-var _journal_cache: Array = []
+var _logbook_cache: Dictionary = {}
 
 
-func journal_entries() -> Array:
-	if _journal_cache.is_empty():
+func _logbook() -> Dictionary:
+	if _logbook_cache.is_empty():
 		var f := FileAccess.open(LOGBOOK_PATH, FileAccess.READ)
 		if f:
 			var data: Variant = JSON.parse_string(f.get_as_text())
 			if data is Dictionary:
-				_journal_cache = data.get("journal", [])
-	return _journal_cache
+				_logbook_cache = data
+	return _logbook_cache
+
+
+func journal_entries() -> Array:
+	return _logbook().get("journal", [])
+
+
+## The semester day, for the top of the Field Logbook: the highest entry in
+## logbook.json "days" whose "when" is met.
+func current_day() -> int:
+	var day := 1
+	for entry: Dictionary in _logbook().get("days", []):
+		if requirement_met(str(entry.get("when", ""))):
+			day = maxi(day, int(entry.get("day", 1)))
+	return day
 
 
 ## The bedtime entry Rory should write tonight, or {} if none is due.
@@ -711,6 +725,8 @@ func _requirement_one(req: String) -> bool:
 		return has_item(req.substr(5))
 	if req.begins_with("camp:"):
 		return bool(summit_camp_progress.get(req.substr(5), false))
+	if req.begins_with("night:"):
+		return nights_written.has(req.substr(6))
 	if req in self:
 		return bool(get(req))
 	return false

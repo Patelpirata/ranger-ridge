@@ -48,6 +48,8 @@ All from [OpenGameArt.org](https://opengameart.org).
 | [Menu2A](https://opengameart.org/content/ui-and-item-sound-effect-jingles-sample-2) (UI and Item Sound Effect Jingles Sample 2) | ViRiX | [CC-BY 3.0][by3] | `sting_item.ogg` | Trimmed to 1.5 s |
 | [Goat bleat](https://opengameart.org/content/goat-bleat) | leone | [CC-BY 4.0][by4] | `sting_bakhra.ogg` | Trimmed, noise-reduced and edited for volume |
 | [Plane flyby](https://opengameart.org/node/132364) | jakobthiesen | [CC-BY 3.0][by3] | `plane_flyby.ogg` | |
+| [pencil_write](https://opengameart.org/node/132692) (from *Pencil Sounds*) | NachtmahrTV | [CC0][cc0] | `pencil_write.ogg` | |
+| [pencil_erase](https://opengameart.org/node/132692) (from *Pencil Sounds*) | damsur | [CC0][cc0] | `pencil_erase.ogg` | |
 
 Some of the sounds in this project were created by ViRiX Dreamcore [soundcloud.com/virix](https://soundcloud.com/virix)
 

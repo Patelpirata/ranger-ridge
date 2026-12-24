@@ -49,6 +49,7 @@ var _screen: CanvasLayer
 var _root: Control
 var _counter_label: Label
 var _page_title: Label
+var _day_label: Label
 var _scroll: ScrollContainer
 var _content: VBoxContainer
 var _tab_buttons: Array[Button] = []
@@ -237,6 +238,8 @@ func _met_one(req: String) -> bool:
 		return GameState.has_item(req.substr(5))
 	if req.begins_with("camp:"):
 		return bool(GameState.summit_camp_progress.get(req.substr(5), false))
+	if req.begins_with("night:"):
+		return GameState.nights_written.has(req.substr(6))
 	if req in GameState:
 		return bool(GameState.get(req))
 	push_warning("Field Logbook: unknown requirement '%s'" % req)
@@ -252,6 +255,18 @@ func _camp_count(prefix: String) -> int:
 
 
 ## Fills <player> and <g:girl|boy>, the same way the dialogue does.
+## "Snow leopards: ~0~ 1." → "Snow leopards: 1." (the bedtime page shows the crossing out).
+func _without_crossed_out(text: String) -> String:
+	if not text.contains("~"):
+		return text
+	var parts := text.split("~")
+	var kept := ""
+	for i in parts.size():
+		if i % 2 == 0:
+			kept += parts[i]
+	return kept.replace("  ", " ").replace(" .", ".")
+
+
 func _say(text: String) -> String:
 	return DialogueLoader.fill_tokens(text)
 
@@ -354,7 +369,15 @@ func _build_header() -> Control:
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 0)
-	titles.add_child(_label("FIELD LOGBOOK", FONT_TITLE, COL_STITCH))
+	# "FIELD LOGBOOK" with the semester day at the right: "DAY 3".
+	var title_row := HBoxContainer.new()
+	var book_title := _label("FIELD LOGBOOK", FONT_TITLE, COL_STITCH)
+	book_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_row.add_child(book_title)
+	_day_label = _label("", FONT_SMALL, COL_STITCH)
+	_day_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	title_row.add_child(_day_label)
+	titles.add_child(title_row)
 	_counter_label = _label("", FONT_SMALL, COL_PAGE)
 	titles.add_child(_counter_label)
 	header.add_child(titles)
@@ -369,6 +392,8 @@ func _show_page(page: int) -> void:
 		_set_tab_active(_tab_buttons[i], i == page)
 	_page_title.text = PAGE_TITLES[page]
 	_update_counter()
+	if _day_label:
+		_day_label.text = "DAY %d" % GameState.current_day()
 
 	for child in _content.get_children():
 		_content.remove_child(child)
@@ -522,7 +547,7 @@ func _fill_journal() -> void:
 	for entry in entries:
 		_content.add_child(_label(_say(str(entry.get("title", ""))), FONT_BODY, COL_ACCENT))
 		for line in entry.get("lines", []):
-			_content.add_child(_label(_say(str(line)), FONT_BODY, COL_INK))
+			_content.add_child(_label(_say(_without_crossed_out(str(line))), FONT_BODY, COL_INK))
 		_content.add_child(_rule())
 
 

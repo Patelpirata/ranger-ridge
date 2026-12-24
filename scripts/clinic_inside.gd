@@ -206,7 +206,12 @@ func _on_exit_door_body_entered(body: Node) -> void:
 
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
-		ScreenManager.go(_resolve_night_transition_scene())
+		if not GameState.nights_written.has("day2_night"):
+			# Night 2: Rory writes in bed (crossing out the 0), then the Act I night caption.
+			GameState.logbook_night = {"entry": "day2_night", "next": _resolve_night_transition_scene()}
+			ScreenManager.go("res://scenes/sanctuary_dorm.tscn")
+		else:
+			ScreenManager.go(_resolve_night_transition_scene())
 	elif debated and not released and not GameState.syndicate_arrested \
 			and ResourceLoader.exists(WAREHOUSE_SCENE):
 		# K14: that night in Kathmandu, the ledger leads to the warehouse raid.
