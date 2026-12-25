@@ -14,6 +14,12 @@ extends GameScene
 ## Bakhra knocks them into a snowbank, and the blizzard rolls in (summit_camp_cleared = true).
 ##
 ## Progress is kept in GameState.summit_camp_progress so leaving and coming back keeps it.
+##
+## The camp arrest (K12): leaving Glacier Pass by the south exit with Chomolung sets
+## GameState.camp_arrest_next and comes here first. Rory is hidden; Vex and Lina sit by the
+## LedgerCrate with Pemba and Bakhra; Captain Gurung and two park rangers march up from the
+## trail ("act3_camp_arrest"), cuff them and lead them away. Then vex_lina_arrested = true and
+## on down to the Ridge. The rangers are made in code from their sheets.
  
 @onready var ground_layer: TileMapLayer = get_node_or_null("GroundLayer")
 @onready var player: CharacterBody2D = get_node_or_null("WorldObjects/Player")
@@ -85,6 +91,17 @@ var _playing_cleared_scene: bool = false
 var _storm_rect: ColorRect
 var _ret_arrive: Vector2 = Vector2.ZERO
 var _ret_dir: float = 1.0 # Vex and Lina always come in from the right
+
+const GURUNG_SHEET := "res://assets/sprites/captain_gurung.png"
+const RANGER_SHEET := "res://assets/sprites/park_ranger.png"
+const VEX_CUFFED := "res://assets/sprites/vex_cuffed.png"
+const LINA_CUFFED := "res://assets/sprites/lina_cuffed.png"
+## Where the arrest is staged, from the LedgerCrate (Vex and Lina sit just below it).
+@export var arrest_cam_offset: Vector2 = Vector2(0, 36)
+@export var arrest_walk_speed: float = 40.0
+var _arrest_next: Dictionary = {}
+var _rangers: Array[Sprite2D] = [] # Gurung first
+var _arrest_center: Vector2 = Vector2.ZERO
  
  
 func _ready() -> void:
@@ -94,6 +111,12 @@ func _ready() -> void:
 	_init_visuals()
 	_connect_signals()
 	_stop_player_walk()
+
+	if not GameState.camp_arrest_next.is_empty():
+		_arrest_next = GameState.camp_arrest_next.duplicate()
+		GameState.camp_arrest_next = {}
+		_start_arrest.call_deferred()
+		return
  
 	if not _progress.get("arrived", false) and not _flag("summit_camp_cleared"):
 		_mark("arrived")
@@ -617,6 +640,17 @@ func _on_dialogue_event(event_name: String) -> void:
 			_anim_storm_rolls_in()
 			if "summit_camp_cleared" in GameState:
 				GameState.summit_camp_cleared = true
+		"rangers_arrive":
+			_arrest_rangers_arrive()
+		"cuff_vex_lina":
+			_arrest_cuff()
+		"bakhra_bleats":
+			if ret_bakhra and not _arrest_next.is_empty():
+				var hop := create_tween()
+				hop.tween_property(ret_bakhra, "position:y", ret_bakhra.position.y - 4.0, 0.1)
+				hop.tween_property(ret_bakhra, "position:y", ret_bakhra.position.y, 0.1)
+		"rangers_leave":
+			_arrest_lead_away()
 		"give_radio_log":
 			GameState.add_item("radio_log")
 			_mark("radio")
@@ -626,6 +660,9 @@ func _on_dialogue_event(event_name: String) -> void:
  
  
 func _on_dialogue_finished() -> void:
+	if not _arrest_next.is_empty():
+		_finish_arrest()
+		return
 	_set_player_frozen(false)
 	_opening_cage = null
 	if _cages_line_pending:
@@ -716,3 +753,125 @@ func _release_critter(cage: CollisionObject2D) -> void:
 	# Gone: the marmot down its burrow, the yak off over the snow.
 	t.tween_property(critter, "modulate:a", 0.0, 0.35)
 	t.tween_callback(critter.queue_free)
+
+
+# --- The camp arrest (K12) ---
+
+func _start_arrest() -> void:
+	is_transitioning = true # no exits or triggers while it plays
+	if player:
+		_set_player_frozen(true)
+		player.visible = false
+	var crate := ledger_crate.global_position if ledger_crate else Vector2(103, 25)
+	_arrest_center = crate + arrest_cam_offset
+	# Vex and Lina dripping on the crate, Pemba keeping watch, Bakhra close by.
+	if return_root:
+		return_root.visible = true
+	if ret_vex:
+		ret_vex.global_position = crate + Vector2(-8, 14)
+		_set_facing(ret_vex, vex_sheet_row, 0)
+	if ret_lina:
+		ret_lina.global_position = crate + Vector2(8, 14)
+		_set_facing(ret_lina, lina_sheet_row, 0)
+	if ret_bakhra:
+		ret_bakhra.global_position = crate + Vector2(-30, 22)
+		_set_facing(ret_bakhra, bakhra_sheet_row, 6)
+	if pemba_npc:
+		pemba_npc.visible = true
+		if pemba_npc is Area2D:
+			(pemba_npc as Area2D).input_pickable = false
+		pemba_npc.global_position = crate + Vector2(28, 20)
+		_set_facing(pemba_npc, pemba_sheet_row, 4)
+	# The camera holds on the crate.
+	if cutscene_cam:
+		if player_cam:
+			cutscene_cam.limit_left = player_cam.limit_left
+			cutscene_cam.limit_top = player_cam.limit_top
+			cutscene_cam.limit_right = player_cam.limit_right
+			cutscene_cam.limit_bottom = player_cam.limit_bottom
+		cutscene_cam.global_position = _arrest_center
+		cutscene_cam.enabled = true
+		cutscene_cam.make_current()
+	# Gurung and two rangers wait just out of sight down the trail.
+	for i in 3:
+		var spr := Sprite2D.new()
+		spr.texture = load(GURUNG_SHEET if i == 0 else RANGER_SHEET)
+		spr.hframes = 8
+		spr.scale = Vector2(0.08, 0.08)
+		spr.offset = Vector2(0, -97.5) # feet on the ground line, like the crew
+		spr.frame = 2 # facing up the trail
+		spr.visible = false
+		var world := get_node_or_null("WorldObjects")
+		(world if world else self).add_child(spr)
+		spr.global_position = _arrest_center + [Vector2(0, 110), Vector2(-18, 122), Vector2(18, 122)][i]
+		_rangers.append(spr)
+	await get_tree().create_timer(0.6).timeout
+	if is_inside_tree() and not _play_dialogue("act3_camp_arrest"):
+		_finish_arrest()
+
+
+## Walks a sprite to a spot, stepping through two frames (base, base + 1).
+func _arrest_walk(spr: Sprite2D, dest: Vector2, base: int, flip: bool = false) -> Tween:
+	spr.flip_h = flip
+	var from := spr.global_position
+	var secs := clampf(from.distance_to(dest) / arrest_walk_speed, 0.4, 5.0)
+	var t := create_tween()
+	t.tween_method(func(p: float) -> void:
+		spr.global_position = from.lerp(dest, p)
+		spr.frame = base + (int(p * secs / 0.22) % 2), 0.0, 1.0, secs)
+	t.tween_callback(func() -> void: spr.frame = base)
+	return t
+
+
+func _arrest_rangers_arrive() -> void:
+	var spots := [Vector2(0, 30), Vector2(-18, 36), Vector2(18, 36)]
+	var crate := _arrest_center - arrest_cam_offset
+	for i in _rangers.size():
+		_rangers[i].visible = true
+		_arrest_walk(_rangers[i], crate + spots[i], 2) # up: frames 2-3
+
+
+func _arrest_cuff() -> void:
+	for pair in [[ret_vex, VEX_CUFFED], [ret_lina, LINA_CUFFED]]:
+		var spr := pair[0] as Sprite2D
+		if spr == null or not ResourceLoader.exists(pair[1]):
+			continue
+		spr.texture = load(pair[1])
+		spr.hframes = 4
+		spr.vframes = 1
+		spr.frame = 0
+
+
+func _arrest_lead_away() -> void:
+	var down := Vector2(0, 150)
+	# The rangers turn and lead; Vex and Lina shuffle along between them.
+	for i in _rangers.size():
+		_arrest_walk(_rangers[i], _rangers[i].global_position + down, 0) # down: frames 0-1
+	for actor in [ret_vex, ret_lina]:
+		var spr := actor as Sprite2D
+		if spr:
+			var w := create_tween()
+			w.tween_interval(0.4)
+			w.tween_callback(func() -> void: _arrest_walk(spr, spr.global_position + down, 0 if spr.hframes == 4 else spr.frame))
+	# Bakhra tags along a few steps... then turns round and heads the other way.
+	if ret_bakhra:
+		var b := ret_bakhra as Sprite2D
+		var start := b.global_position
+		var t := create_tween()
+		t.tween_interval(0.8)
+		t.tween_property(b, "global_position", start + Vector2(10, 26), 1.2)
+		t.tween_interval(0.5)
+		t.tween_callback(_set_facing.bind(b, bakhra_sheet_row, 2))
+		t.tween_property(b, "global_position", start + Vector2(-20, -40), 1.6)
+
+
+func _finish_arrest() -> void:
+	GameState.vex_lina_arrested = true
+	await get_tree().create_timer(1.6).timeout
+	if not is_inside_tree():
+		return
+	var next := _arrest_next
+	_arrest_next = {}
+	GameState.next_spawn_pos = next.get("spawn", Vector2.ZERO)
+	GameState.next_facing_offset = int(next.get("facing", 0))
+	ScreenManager.go(str(next.get("scene", pass_scene_path)))

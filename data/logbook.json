@@ -1,5 +1,5 @@
 {
-	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left. Objectives: \"show\" = hidden until met; \"until\" = passed over once met (older saves, or a new assignment the story has moved past); \"off\": true = hidden while its gameplay isn't built yet.",
+	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left. Objectives: \"show\" = hidden until met; \"until\" = passed over once met (older saves, or a new assignment the story has moved past); \"off\": true = hidden while its gameplay isn't built yet. \"field\": true = a daytime entry: written the moment its unlock is met (a toast, then the Field Logbook opens on the Journal page); optional \"toast\" for the toast's words.",
 	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
 	"counter_empty_suffix": ". (For now.)",
 	"counter_suffix": ".",
@@ -351,13 +351,14 @@
 	"journal": [
 		{
 			"id": "day1",
-			"unlock": "",
+			"unlock": "has_field_logbook",
 			"title": "Day 1",
 			"lines": [
 				"Sagarmatha Valley Sanctuary.",
 				"Snow leopards in the sanctuary: 0.",
 				"(For now.)"
-			]
+			],
+			"field": true
 		},
 		{
 			"id": "day1_night",
@@ -383,7 +384,8 @@
 				"Dorje's lesson: heel, roll, toe.",
 				"Trail camera cable: cut clean. NOT an animal.",
 				"Something is afoot on this mountain."
-			]
+			],
+			"field": true
 		},
 		{
 			"id": "day2_night",
@@ -426,7 +428,8 @@
 				"Purple bait = sedative. Way too strong.",
 				"Bag tag says GLACIER PASS. Hidden camp.",
 				"Also: there is a goat."
-			]
+			],
+			"field": true
 		},
 		{
 			"id": "day6",
@@ -441,6 +444,19 @@
 			]
 		},
 		{
+			"id": "day8_glacier",
+			"unlock": "act3_bakhra_cutscene_done",
+			"field": true,
+			"title": "Day 8, Glacier Pass",
+			"lines": [
+				"Dorje told me about Chomolung. Oldest. Biggest. Notched ear.",
+				"Heard a goat. Then a ROAR.",
+				"Followed boot prints and hoofprints.",
+				"Found the Syndicate camp.",
+				"Cages. Lots of cages."
+			]
+		},
+		{
 			"id": "day8_camp",
 			"unlock": "summit_camp_cleared",
 			"title": "Day 8, Summit Camp",
@@ -449,7 +465,8 @@
 				"Got the ledger. Got the Boss's orders.",
 				"Vex and Lina: BONK. Bakhra: hero.",
 				"Chomolung is out there, limping. Blizzard coming."
-			]
+			],
+			"field": true
 		},
 		{
 			"id": "day8_night",

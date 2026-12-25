@@ -8,7 +8,7 @@ extends Node2D
 @onready var boy_button: Button = $CharacterSelect/BoyButton
 @onready var girl_button: Button = $CharacterSelect/GirlButton
 @onready var name_entry_ui = get_node_or_null("NameEntryUI")
-@onready var ground_layer: TileMapLayer = $GroundLayer
+@onready var ground_layer: TileMapLayer = get_node_or_null("GroundLayer")
 @onready var props_layer: TileMapLayer = get_node_or_null("PropsLayer")
 @onready var himalayan_backdrop: TextureRect = $HimalayanBackdrop
 @onready var clinic_sprite: Sprite2D = get_node_or_null("ClinicSprite")
@@ -16,11 +16,11 @@ extends Node2D
 @onready var gate_front_sprite: Sprite2D = get_node_or_null("GateFrontSprite")
 @onready var letter_sprite: Sprite2D = $LetterSprite
 @onready var plane_sprite: Sprite2D = $PlaneSprite
-@onready var jeep_sprite: Sprite2D = $JeepSprite
+@onready var jeep_sprite: Sprite2D = get_node_or_null("JeepSprite") # unused: the arrival plays in sanctuary.tscn
 @onready var horn_label: Label = get_node_or_null("JeepSprite/HornLabel")
 @onready var horn_sfx: AudioStreamPlayer = get_node_or_null("HornSFX")
-@onready var rory_sprite: Sprite2D = $RorySprite
-@onready var maya_sprite: Sprite2D = $MayaSprite
+@onready var rory_sprite: Sprite2D = get_node_or_null("RorySprite") # unused, can be deleted
+@onready var maya_sprite: Sprite2D = get_node_or_null("MayaSprite") # unused, can be deleted
 @onready var item_toast = get_node_or_null("ItemToast")
 
 var has_field_logbook: bool = false
@@ -68,23 +68,15 @@ var _tiles_extended: bool = false
 
 
 func _ready() -> void:
-	ground_layer.visible = false
-	if props_layer:
-		props_layer.visible = false
+	# The old stand-in Sanctuary (ground, clinic, gates, Jeep, Rory, Maya) is hidden if it's
+	# still in the scene; the arrival now plays in sanctuary.tscn. These nodes can be deleted.
+	for old_node in [ground_layer, props_layer, clinic_sprite, gate_back_sprite, gate_front_sprite,
+			jeep_sprite, rory_sprite, maya_sprite]:
+		if old_node:
+			old_node.visible = false
 	himalayan_backdrop.visible = false
-	if clinic_sprite:
-		clinic_sprite.visible = false
-	if gate_back_sprite:
-		gate_back_sprite.visible = false
-	if gate_front_sprite:
-		gate_front_sprite.visible = false
 	letter_sprite.visible = false
 	plane_sprite.visible = false
-	jeep_sprite.visible = false
-	if horn_label:
-		horn_label.visible = false
-	rory_sprite.visible = false
-	maya_sprite.visible = false
 
 	boy_button.pressed.connect(func(): _on_gender_selected(0))
 	girl_button.pressed.connect(func(): _on_gender_selected(1))
@@ -101,21 +93,10 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_wide)
 
 
-func _process(delta: float) -> void:
-	if maya_is_walking:
-		walk_timer += delta
-		if walk_timer >= 0.16:
-			walk_timer = 0.0
-			walk_step = 1 - walk_step
-			# Frames 20 and 21 are Dr. Maya's Left-facing walk cycle
-			maya_sprite.frame = 20 + walk_step
-
-
 func _on_gender_selected(rory_row: int) -> void:
 	selected_rory_row = rory_row
 	if "rory_row" in GameState:
 		GameState.rory_row = rory_row
-	rory_sprite.frame = selected_rory_row * 8
 	character_select.visible = false
 
 	if name_entry_ui and name_entry_ui.has_method("open_name_entry"):
@@ -176,125 +157,6 @@ func _on_event(event_name: String) -> void:
 			create_tween().tween_property(plane_sprite, "position:x", fly_to, 3.5 * (fly_to - plane_sprite.position.x) / 240.0)
 			# The flyby sound, with the music dipped while it plays (audio/sfx/plane_flyby.ogg).
 			MusicManager.play_stinger("plane_flyby", -8.0)
-		"drive_jeep":
-			_use_zoom = true
-			_fit_wide()
-			himalayan_backdrop.visible = false
-			plane_sprite.visible = false
-			ground_layer.visible = true
-			if props_layer:
-				props_layer.visible = true
-			if clinic_sprite:
-				clinic_sprite.visible = true
-			if gate_back_sprite:
-				gate_back_sprite.visible = true
-			if gate_front_sprite:
-				gate_front_sprite.visible = true
-			maya_sprite.visible = false
-			maya_has_entered = false
-			rory_sprite.visible = false
-
-			if jeep_tween:
-				jeep_tween.kill()
-			jeep_sprite.visible = true
-			jeep_sprite.position = Vector2(-_shift - 30.0, 172)
-			jeep_tween = create_tween()
-			jeep_tween.tween_property(jeep_sprite, "position:x", 64.0, 2.0 * (64.0 - jeep_sprite.position.x) / 94.0)
-		"rory_exits_jeep":
-			_finish_jeep_drive()
-			rory_sprite.visible = true
-			rory_sprite.position = Vector2(82, 176)
-			_rory_look_around()
-		"honk_horn":
-			_finish_jeep_drive()
-			_trigger_horn_and_maya_entrance()
-		"maya_approaches":
-			if not maya_has_entered:
-				_spawn_and_walk_maya()
-		"give_logbook":
-			has_field_logbook = true
-			pending_logbook_toast = true
-
-
-func _finish_jeep_drive() -> void:
-	if jeep_tween and jeep_tween.is_running():
-		jeep_tween.kill()
-	jeep_sprite.visible = true
-	jeep_sprite.position.x = 64.0
-
-
-func _rory_look_around() -> void:
-	rory_is_looking_around = true
-	var base_frame: int = selected_rory_row * 8
-	rory_sprite.frame = base_frame + 0 # Facing Down
-
-	await get_tree().create_timer(0.45).timeout
-	if not rory_is_looking_around:
-		return
-	rory_sprite.frame = base_frame + 4 # Look Left
-
-	await get_tree().create_timer(0.65).timeout
-	if not rory_is_looking_around:
-		return
-	rory_sprite.frame = base_frame + 6 # Look Right
-
-	await get_tree().create_timer(0.65).timeout
-	if not rory_is_looking_around:
-		return
-	rory_sprite.frame = base_frame + 0 # Settle facing Down
-	rory_is_looking_around = false
-
-
-const HORN_SOUND := "res://audio/sfx/jeep_horn.ogg"
-
-func _trigger_horn_and_maya_entrance() -> void:
-	# The scene needs no HornSFX node: one is made here if the sound file exists.
-	if horn_sfx == null and ResourceLoader.exists(HORN_SOUND):
-		horn_sfx = AudioStreamPlayer.new()
-		horn_sfx.name = "HornSFX"
-		horn_sfx.stream = load(HORN_SOUND)
-		add_child(horn_sfx)
-	if horn_sfx and horn_sfx.stream:
-		horn_sfx.bus = "SFX" # follows Settings > Sounds
-		horn_sfx.play()
-	if horn_label:
-		horn_label.visible = true
-
-	var bounce := create_tween()
-	bounce.tween_property(jeep_sprite, "position:y", 169.0, 0.1)
-	bounce.tween_property(jeep_sprite, "position:y", 172.0, 0.1)
-
-	await get_tree().create_timer(1.0).timeout
-	if horn_label:
-		horn_label.visible = false
-
-	await get_tree().create_timer(1.2).timeout
-	if not maya_has_entered:
-		_spawn_and_walk_maya()
-
-
-func _spawn_and_walk_maya() -> void:
-	_finish_jeep_drive()
-	if not rory_sprite.visible:
-		rory_sprite.visible = true
-		rory_sprite.position = Vector2(82, 176)
-
-	maya_has_entered = true
-	rory_is_looking_around = false
-	maya_sprite.visible = true
-	maya_sprite.position = maya_start_pos
-	maya_sprite.frame = 20 # Facing Left
-
-	# Rory turns Right (+6) to face Dr. Maya as she approaches
-	rory_sprite.frame = (selected_rory_row * 8) + 6
-
-	maya_is_walking = true
-	var walk_tween := create_tween()
-	walk_tween.tween_property(maya_sprite, "position", maya_end_pos, 1.2)
-	walk_tween.finished.connect(func():
-		maya_is_walking = false
-		maya_sprite.frame = 20
-	)
 
 
 func _on_stage_finished() -> void:
@@ -304,19 +166,13 @@ func _on_stage_finished() -> void:
 		"prologue_call_home":
 			_end_dorm_then_flight()
 		"prologue_flight":
-			_play_stage("prologue_jeep_arrival")
-		"prologue_jeep_arrival":
-			_play_stage("act1_arrival_maya")
-		"act1_arrival_maya":
-			if "rory_row" in GameState:
-				GameState.rory_row = selected_rory_row
-			if "has_field_logbook" in GameState:
-				GameState.has_field_logbook = has_field_logbook
-			if pending_logbook_toast and item_toast:
-				pending_logbook_toast = false
-				item_toast.show_item("Got Field Logbook!", 3, 3.0)
-				await item_toast.toast_finished
-			get_tree().change_scene_to_file("res://scenes/sanctuary.tscn")
+			# The arrival plays in the real Sanctuary: the Jeep drives in through the west
+			# gate, Rory steps out and Dr. Maya walks over (sanctuary_hub.gd).
+			GameState.rory_row = selected_rory_row
+			GameState.next_spawn_pos = Vector2.ZERO
+			GameState.next_facing_offset = -1
+			GameState.arrival_pending = true
+			ScreenManager.go("res://scenes/sanctuary.tscn")
 
 
 # --- Dorm opening: Rory reads the letter, then calls home ---
@@ -430,7 +286,8 @@ func _fit_wide() -> void:
 		sky.size = Vector2(vp.x, maxf(vp.y, 320.0)) / _zoom
 	if _shift > 0.0 and not _tiles_extended:
 		_tiles_extended = true
-		_extend_tiles(ground_layer)
+		if ground_layer:
+			_extend_tiles(ground_layer)
 		if props_layer:
 			_extend_tiles(props_layer)
 	if himalayan_backdrop.visible:

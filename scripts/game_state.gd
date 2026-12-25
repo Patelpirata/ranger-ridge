@@ -167,6 +167,9 @@ var summit_camp_progress: Dictionary = {} # { task_key: true } for the summit ca
 var chomolung_rescued: bool = false
 var act3_debate_done: bool = false
 var leopards_released: bool = false
+var vex_lina_arrested: bool = false # K9: the camp arrest played (Glacier Pass south exit)
+## Set by the Glacier Pass south exit for the camp arrest: where to go afterwards. Not saved.
+var camp_arrest_next: Dictionary = {}
 var chomolung_pen_visited: bool = false # the night visit to Chomolung's pen (before the debate)
 var release_night_shown: bool = false # the "night before the release" transition has played
 var nima_snack_given: bool = false # Nima's tea and flatbread before the Kathmandu drive (D8)
@@ -193,6 +196,9 @@ var ledger_sent_to_tenzin := false
 var tenzin_fax_seen := false # the pharmacy cutaway after the fax has played
 ## Where Rory stands outside Ranger HQ after the pharmacy cutaway (not saved).
 var fax_return_pos := Vector2.ZERO
+## The prologue's arrival in the Sanctuary is still to play (Jeep, Rory, Dr. Maya). Not
+## saved: a save made before Dr. Maya hands over the logbook plays it again on load.
+var arrival_pending := false
 var chomolung_goodnight := false
 var radio_news_heard := false
 var snares_cut: Array = [] # 5.5: names of the Foothills snares already cut ("Snare1"...)
@@ -223,6 +229,7 @@ const AUTOSAVE_DELAY := 0.6 # seconds after arriving, so Rory is in place
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
+	_start_field_checks()
 	_migrate_old_save()
 	GameSettings.load_settings() # volumes, text speed and save slot from user://settings.cfg
 	current_slot = clampi(GameSettings.save_slot, 1, SLOT_COUNT)
@@ -436,6 +443,8 @@ func reset_to_defaults() -> void:
 	snares_cut = []
 	syndicate_arrested = false
 	chomolung_pen_visited = false
+	vex_lina_arrested = false
+	camp_arrest_next = {}
 	night_caption = {}
 	logbook_night = {}
 
@@ -546,10 +555,12 @@ func save_game(current_scene_path: String = "", player_pos: Vector2 = Vector2.ZE
 		"nima_snack_given": nima_snack_given,
 		"north_gate_opened": north_gate_opened,
 		"nights_written": nights_written,
+		"field_entries_v1": true,
 		"assignment_flags": _assignment_flags(),
 		"snares_cut": snares_cut,
 		"syndicate_arrested": syndicate_arrested,
 		"chomolung_pen_visited": chomolung_pen_visited,
+		"vex_lina_arrested": vex_lina_arrested,
 		"saved_at": int(Time.get_unix_time_from_system()),
 		"scene_path": current_scene_path,
 		"player_x": player_pos.x,
@@ -628,6 +639,11 @@ func load_game() -> bool:
 	for flag in ASSIGNMENT_FLAGS:
 		set(flag, bool(flags.get(flag, false)) if flags is Dictionary else false)
 	snares_cut = Array(parsed.get("snares_cut", []))
+	if not parsed.has("field_entries_v1"): # saved before daytime entries popped up
+		for entry: Dictionary in journal_entries():
+			if bool(entry.get("field", false)) and requirement_met(str(entry.get("unlock", ""))):
+				mark_night_written(str(entry.get("id", "")))
+	arrival_pending = not has_field_logbook and not maya_clinic_intro_done
 	if snowdrop_rescued and not has_item("wire_cutters"): # saved before Gear up! existed
 		add_item("wire_cutters", 1)
 	if ledger_faxed: # saved before the raid was cut: the fax and cutaway are done
@@ -635,6 +651,9 @@ func load_game() -> bool:
 		tenzin_fax_seen = true
 	syndicate_arrested = bool(parsed.get("syndicate_arrested", false))
 	chomolung_pen_visited = bool(parsed.get("chomolung_pen_visited", false))
+	# Saves from before the camp arrest: already past it once Chomolung was home.
+	vex_lina_arrested = bool(parsed.get("vex_lina_arrested", bool(parsed.get("chomolung_pen_visited", false)) \
+		or bool(parsed.get("act3_debate_done", false))))
 
 	var saved_scene: String = str(parsed.get("scene_path", ""))
 	if saved_scene != "":
@@ -749,6 +768,84 @@ func is_bedtime() -> bool:
 	return not bedtime_entry().is_empty()
 
 
+# --- D13: daytime (field) logbook entries ---
+# A journal entry with "field": true is written the moment its "unlock" is met, out in the
+# world: a short toast ("Field Logbook: Day 5"), then the Field Logbook opens on its Journal
+# page with the new entry on top. It waits for a quiet moment: a play scene, no dialogue,
+# menu or cutscene, Rory free to move, for FIELD_CALM_CHECKS checks in a row.
+
+const FIELD_CHECK_EVERY := 0.75
+const FIELD_CALM_CHECKS := 3
+const FIELD_TOAST_FRAME := 3 # the logbook on the props sheet
+var _field_calm := 0
+var _field_busy := false
+
+
+func _start_field_checks() -> void:
+	var timer := Timer.new()
+	timer.wait_time = FIELD_CHECK_EVERY
+	timer.autostart = true
+	timer.timeout.connect(_check_field_entry)
+	add_child(timer)
+
+
+func _field_entry_due() -> Dictionary:
+	for entry: Dictionary in journal_entries():
+		if bool(entry.get("field", false)) and not nights_written.has(str(entry.get("id", ""))) \
+				and requirement_met(str(entry.get("unlock", ""))):
+			return entry
+	return {}
+
+
+func _scene_is_calm(scene: Node) -> bool:
+	if scene == null or get_tree().paused or not has_field_logbook:
+		return false
+	if not AUTOSAVE_SCENES.has(scene.scene_file_path) or scene.scene_file_path.ends_with("sanctuary_dorm.tscn"):
+		return false
+	if get_tree().get_first_node_in_group("menu_overlay"):
+		return false
+	var box := scene.get_node_or_null("DialogueBox")
+	if box and "is_active" in box and bool(box.is_active):
+		return false
+	var logbook := scene.get_node_or_null("FieldLogbookUI")
+	if logbook == null or not logbook.has_method("open_journal") or (logbook.has_method("is_open") and logbook.is_open()):
+		return false
+	var player := scene.get_node_or_null("WorldObjects/Player")
+	if player == null or not player.visible or ("is_frozen" in player and bool(player.is_frozen)):
+		return false
+	return true
+
+
+func _check_field_entry() -> void:
+	if _field_busy:
+		return
+	var scene := get_tree().current_scene
+	if not _scene_is_calm(scene) or _field_entry_due().is_empty():
+		_field_calm = 0
+		return
+	_field_calm += 1
+	if _field_calm < FIELD_CALM_CHECKS:
+		return
+	_field_calm = 0
+	_field_busy = true
+	await _show_field_entry(scene, _field_entry_due())
+	_field_busy = false
+
+
+func _show_field_entry(scene: Node, entry: Dictionary) -> void:
+	mark_night_written(str(entry.get("id", "")))
+	var toast := scene.get_node_or_null("ItemToast")
+	if toast and toast.has_method("show_item"):
+		var line := str(entry.get("toast", "Field Logbook: " + str(entry.get("title", ""))))
+		toast.show_item(DialogueLoader.fill_tokens(line), FIELD_TOAST_FRAME, 2.2)
+	await get_tree().create_timer(1.2).timeout
+	if not is_instance_valid(scene) or not scene.is_inside_tree() or get_tree().current_scene != scene:
+		return
+	var logbook := scene.get_node_or_null("FieldLogbookUI")
+	if logbook and logbook.has_method("open_journal"):
+		logbook.open_journal()
+
+
 ## 13.6: all three Glacier Pass steps done (trail map, pack with Maya, Dorje's talk).
 func check_glacier_prep() -> void:
 	if trail_map_studied and gear_packed_with_maya and dorje_chomolung_heard:
@@ -760,6 +857,25 @@ func _assignment_flags() -> Dictionary:
 	for flag in ASSIGNMENT_FLAGS:
 		out[flag] = bool(get(flag))
 	return out
+
+
+## Sends Rory straight to bed in the dorm for these logbook pages (skipping any already
+## written). With next_scene she goes on there afterwards; without it she wakes up in her room
+## (morning = the toast). Returns false, and does nothing, when every page is written.
+func send_to_bed(entry_ids: Array, next_scene: String = "", morning: String = "") -> bool:
+	var due: Array = []
+	for entry_id in entry_ids:
+		if not nights_written.has(str(entry_id)):
+			due.append(str(entry_id))
+	if due.is_empty():
+		return false
+	logbook_night = {"entries": due}
+	if next_scene != "":
+		logbook_night["next"] = next_scene
+	if morning != "":
+		logbook_night["morning"] = morning
+	ScreenManager.go("res://scenes/sanctuary_dorm.tscn")
+	return true
 
 
 func mark_night_written(entry_id: String) -> void:

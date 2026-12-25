@@ -138,6 +138,8 @@ func _ready() -> void:
 		_start_road_snack.call_deferred()
 	if bool(GameState.leopards_released):
 		_tie_prayer_flags(false) # still fluttering on the gate after the release
+	if GameState.arrival_pending:
+		_start_arrival.call_deferred()
 	if snowdrop_pen_trigger:
 		snowdrop_pen_trigger.body_entered.connect(_on_snowdrop_pen_entered)
 	if _pens_talk_due():
@@ -576,6 +578,16 @@ func _on_dialogue_event(event_name: String) -> void:
 			GameState.set_item_count("alpine_bait", 3)
 			pending_toast_text = "Got Alpine Bait (x3)!"
 			pending_toast_frame = 5
+		"drive_jeep":
+			_arrival_drive_in()
+		"rory_exits_jeep":
+			_arrival_rory_steps_out()
+		"honk_horn":
+			_arrival_honk()
+		"maya_approaches":
+			_arrival_maya_walks_over()
+		"give_logbook":
+			GameState.has_field_logbook = true
 		"gear_up_done":
 			GameState.pemba_gear_collected = true
 		"pemba_ready_done":
@@ -619,6 +631,9 @@ func _on_release_event(event_name: String) -> void:
 
 
 func _on_dialogue_finished() -> void:
+	if _arrival_stage != "":
+		_arrival_next()
+		return
 	if _night_welcome_active:
 		_night_welcome_active = false
 		_end_night_welcome()
@@ -662,6 +677,148 @@ func _on_dialogue_finished() -> void:
 		_check_bedtime(3.0) # after that toast has had its moment
 	else:
 		_check_bedtime(0.4)
+
+
+# --- Prologue arrival: the Jeep drives in through the west gate ---
+# Set up by prologue.gd (GameState.arrival_pending). The Jeep starts outside the west gate
+# and pulls into its parking spot (where it sits in the scene), Rory steps out and looks
+# around, the horn beeps, Dr. Maya walks over from the Clinic and hands over the Field
+# Logbook (act1_arrival_maya), then walks back inside.
+
+const ARRIVAL_DRIVE_FROM := Vector2(-150, 0) # how far outside the west gate the Jeep starts
+const ARRIVAL_RORY_OFFSET := Vector2(17, 4)  # where Rory steps out, beside the Jeep
+const ARRIVAL_MAYA_GAP := Vector2(16, 0)     # where Dr. Maya stops, beside Rory
+var _arrival_stage := ""
+var _arrival_park := Vector2.ZERO
+var _arrival_maya_door := Vector2.ZERO
+var _arrival_maya_in := false
+var _arrival_jeep_tween: Tween
+
+
+func _start_arrival() -> void:
+	GameState.arrival_pending = false
+	if jeep == null or player == null:
+		return
+	_arrival_stage = "drive"
+	_arrival_park = jeep.global_position
+	jeep.global_position = _arrival_park + ARRIVAL_DRIVE_FROM
+	player.global_position = _arrival_park + ARRIVAL_RORY_OFFSET
+	player.visible = false
+	_stop_and_freeze_player()
+	if "facing_col" in player:
+		player.facing_col = 0
+	var clinic := get_node_or_null("WorldObjects/Clinic") as Node2D
+	_arrival_maya_door = (clinic.global_position + Vector2(0, 4)) if clinic else _arrival_park + Vector2(60, -10)
+	if maya_release:
+		maya_release.visible = false
+	await get_tree().create_timer(0.5).timeout
+	if is_inside_tree():
+		_start_formatted_dialogue("prologue_jeep_arrival")
+
+
+func _arrival_drive_in() -> void:
+	if jeep == null:
+		return
+	_arrival_jeep_tween = create_tween()
+	_arrival_jeep_tween.tween_property(jeep, "global_position", _arrival_park, 2.4) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _arrival_park_now() -> void:
+	if _arrival_jeep_tween and _arrival_jeep_tween.is_running():
+		_arrival_jeep_tween.kill()
+	if jeep:
+		jeep.global_position = _arrival_park
+
+
+func _arrival_rory_steps_out() -> void:
+	_arrival_park_now()
+	if player == null:
+		return
+	player.visible = true
+	if not ("facing_col" in player):
+		return
+	for col in [0, 4, 6, 0]: # looks around at the mountains
+		player.facing_col = col
+		await get_tree().create_timer(0.55).timeout
+		if not is_inside_tree() or _arrival_maya_in:
+			return
+
+
+func _arrival_honk() -> void:
+	_arrival_park_now()
+	if player:
+		player.visible = true
+	if ResourceLoader.exists("res://audio/sfx/jeep_horn.ogg"):
+		var horn := AudioStreamPlayer.new()
+		horn.stream = load("res://audio/sfx/jeep_horn.ogg")
+		horn.bus = "SFX"
+		add_child(horn)
+		horn.play()
+		horn.finished.connect(horn.queue_free)
+	var spr := _sprite_of(jeep)
+	if spr:
+		var home := spr.position
+		var bounce := create_tween()
+		bounce.tween_property(spr, "position", home + Vector2(0, -3), 0.1)
+		bounce.tween_property(spr, "position", home, 0.1)
+	await get_tree().create_timer(1.2).timeout
+	if is_inside_tree():
+		_arrival_maya_walks_over()
+
+
+func _arrival_maya_walks_over() -> void:
+	if _arrival_maya_in or maya_release == null or player == null:
+		return
+	_arrival_maya_in = true
+	if "facing_col" in player:
+		player.facing_col = 6 # turns to Dr. Maya
+	maya_release.global_position = _arrival_maya_door
+	maya_release.visible = true
+	_arrival_walk(maya_release, MAYA_ROW, player.global_position + ARRIVAL_MAYA_GAP, 1.4, 4)
+
+
+func _arrival_next() -> void:
+	match _arrival_stage:
+		"drive":
+			_arrival_park_now()
+			_arrival_maya_walks_over()
+			_arrival_stage = "welcome"
+			await get_tree().create_timer(0.6).timeout
+			if is_inside_tree():
+				_start_formatted_dialogue("act1_arrival_maya")
+		"welcome":
+			_arrival_stage = ""
+			if item_toast:
+				item_toast.show_item("Got Field Logbook!", 3, 3.0)
+			if maya_release:
+				var back := _arrival_walk(maya_release, MAYA_ROW, _arrival_maya_door, 1.4, 6)
+				back.tween_callback(_arrival_maya_inside)
+			if player and "is_frozen" in player:
+				player.is_frozen = false
+			GameState.autosave()
+
+
+func _arrival_maya_inside() -> void:
+	if maya_release:
+		maya_release.visible = GameState.is_here("maya", "sanctuary")
+
+
+## Walks an NPC (shared walk sheet, 8 columns per row) to a point, stepping as it goes,
+## then stands facing end_col. Returns the tween, so more can be chained on it.
+func _arrival_walk(npc: Node2D, row: int, to: Vector2, duration: float, end_col: int) -> Tween:
+	var tw := create_tween()
+	tw.tween_method(_arrival_walk_step.bind(npc, row, npc.global_position, to, duration), 0.0, 1.0, duration)
+	tw.tween_callback(_set_sheet_frame.bind(_sprite_of(npc), row, end_col))
+	return tw
+
+
+func _arrival_walk_step(t: float, npc: Node2D, row: int, from: Vector2, to: Vector2, duration: float) -> void:
+	npc.global_position = from.lerp(to, t)
+	var col := 6 if to.x >= from.x else 4
+	var spr := _sprite_of(npc)
+	if spr:
+		_set_sheet_frame(spr, row, col + (int(t * duration / 0.2) % 2))
 
 
 # --- 2.5 / 5A / 4.5: the mornings of Act I and early Act II ---

@@ -161,6 +161,17 @@ func open_logbook() -> void:
 	_show_page(Page.TASKS)
 
 
+## Opens straight on the Journal page (D13: a new daytime entry was just written).
+func open_journal() -> void:
+	open_logbook()
+	if _root and _root.visible:
+		_show_page(Page.JOURNAL)
+
+
+func is_open() -> bool:
+	return _root != null and _root.visible
+
+
 func close_logbook() -> void:
 	if is_instance_valid(_menu):
 		_menu.queue_free()

@@ -833,6 +833,11 @@ func _on_south_exit_entered(body: Node) -> void:
 	if not _can_use_exit(body):
 		return
 	is_transitioning = true
+	if chomolung_rescued and not bool(GameState.vex_lina_arrested):
+		# K12/K14: "Meanwhile, back at the Summit Camp..." first, then on down to the Ridge.
+		GameState.camp_arrest_next = {"scene": ridge_scene_path, "spawn": ridge_return_pos, "facing": 0}
+		ScreenManager.go(camp_scene_path)
+		return
 	GameState.next_spawn_pos = ridge_return_pos
 	GameState.next_facing_offset = 0 # Face down, away from the pass
 	ScreenManager.go(ridge_scene_path)

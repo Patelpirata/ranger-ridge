@@ -13,6 +13,10 @@ extends Node2D
 ## Another scene can also send Rory straight to bed for one entry, skipping the room:
 ##   GameState.logbook_night = {"entry": "day10", "next": "res://scenes/epilogue.tscn"}
 ##   ScreenManager.go("res://scenes/sanctuary_dorm.tscn")
+## (or GameState.send_to_bed(["day10"], "res://scenes/epilogue.tscn")).
+## "entries": ["day8_night", "day8_late"] writes several pages in one night, each with its own
+## intro and outro; lights out after the last. Leave out "next" to wake up here in the room,
+## with the "morning" toast (from the request, or the last entry).
 ##
 ## Scene (build in the editor):
 ##   SanctuaryDorm (Node2D, this script)
@@ -26,6 +30,10 @@ extends Node2D
 ##   ├── ExitDoor (Area2D)               CollisionShape2D at the door
 ##   ├── DialogueBox, ItemToast, FieldLogbookUI   (instances, as in the other rooms)
 
+# Sabitri's prayer flags over the window: hung on Night 5 (Day 6), taken to the north gate
+# for the release. Added over the Room sprite by code, in the Room's own pixels.
+const WINDOW_FLAGS := "res://assets/tiles/dorm_window_flags.png"
+const WINDOW_FLAGS_POS := Vector2(-452, -348) # from the centre of sanctuary_dorm.png
 const WRITE_SFX := "res://audio/sfx/pencil_write.ogg"
 const ERASE_SFX := "res://audio/sfx/pencil_erase.ogg"
 
@@ -67,6 +75,8 @@ const ERASE_SFX := "res://audio/sfx/pencil_erase.ogg"
 var _fade: ColorRect
 var _tint: CanvasModulate
 var _entry: Dictionary = {}
+var _window_flags: Sprite2D
+var _queue: Array[Dictionary] = [] # pages still to write tonight, after _entry
 var _direct: Dictionary = {}   # GameState.logbook_night request (straight to bed)
 var _sleeping := false
 var _exiting := false
@@ -83,6 +93,7 @@ func _ready() -> void:
 	add_child(_tint)
 	if rory_in_bed:
 		rory_in_bed.visible = false
+	_add_window_flags()
 	if bed:
 		bed.input_pickable = true # a StaticBody2D ignores taps unless this is on
 		bed.input_event.connect(_on_bed_input_event)
@@ -96,10 +107,20 @@ func _ready() -> void:
 	if not GameState.logbook_night.is_empty():
 		_direct = GameState.logbook_night.duplicate()
 		GameState.logbook_night = {}
-		var entry := _find_entry(str(_direct.get("entry", "")))
-		if not entry.is_empty():
-			_sleep(entry, true)
+		var ids: Array = _direct.get("entries", [_direct.get("entry", "")])
+		var pages: Array[Dictionary] = []
+		for entry_id in ids:
+			var found := _find_entry(str(entry_id))
+			if not found.is_empty() and not GameState.nights_written.has(str(entry_id)):
+				pages.append(found)
+		if not pages.is_empty():
+			_queue = pages.slice(1)
+			_sleep(pages[0], true)
 			return
+		if _direct.has("next"): # all written already (a replayed save): just go on
+			ScreenManager.go(str(_direct.next))
+			return
+		_direct = {}
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.5)
 
 
@@ -189,6 +210,11 @@ func _sleep(entry: Dictionary, direct: bool) -> void:
 	_light_lantern()
 	_settle_camera_on_bed()
 	await create_tween().tween_property(_fade, "color:a", 0.0, fade_time).finished
+	if str(entry.get("id", "")) == "day6" and _window_flags and not _window_flags.visible \
+			and GameState.has_item("prayer_flags"):
+		_window_flags.modulate.a = 0.0 # she hangs them up before she writes
+		_window_flags.visible = true
+		await create_tween().tween_property(_window_flags, "modulate:a", 1.0, 0.8).finished
 	await get_tree().create_timer(0.6).timeout
 	if not is_inside_tree():
 		return
@@ -227,11 +253,31 @@ func _show_page() -> void:
 	var outro := str(_entry.get("outro", ""))
 	if outro != "" and dialogue_box:
 		_phase = "outro"
-		dialogue_box.start_dialogue([{"speaker": "", "text": DialogueLoader.fill_tokens(outro), "event": "lights_out"}])
+		var line := {"speaker": "", "text": DialogueLoader.fill_tokens(outro)}
+		if _queue.is_empty():
+			line["event"] = "lights_out"
+		dialogue_box.start_dialogue([line])
+	elif not _queue.is_empty():
+		_next_page()
 	else:
 		_lights_out()
 		await get_tree().create_timer(1.0).timeout
 		_finish_night()
+
+
+## The next page of the same night (Day 8: the night page, then the short "late" one).
+func _next_page() -> void:
+	GameState.mark_night_written(str(_entry.get("id", "")))
+	_entry = _queue.pop_front()
+	await get_tree().create_timer(0.6).timeout
+	if not is_inside_tree():
+		return
+	var intro := str(_entry.get("intro", ""))
+	if intro != "" and dialogue_box:
+		_phase = "intro"
+		dialogue_box.start_dialogue([{"speaker": "", "text": DialogueLoader.fill_tokens(intro)}])
+	else:
+		_show_page()
 
 
 func _on_dialogue_event(event_name: String) -> void:
@@ -253,7 +299,10 @@ func _on_dialogue_finished() -> void:
 		"intro":
 			_show_page()
 		"outro":
-			_finish_night()
+			if _queue.is_empty():
+				_finish_night()
+			else:
+				_next_page()
 
 
 func _finish_night() -> void:
@@ -262,13 +311,13 @@ func _finish_night() -> void:
 	await get_tree().create_timer(0.6).timeout
 	await create_tween().tween_property(_fade, "color:a", 1.0, fade_time).finished
 
-	if not _direct.is_empty():
-		# Sent here for one entry: go on to the next scene.
+	if _direct.has("next"):
+		# Sent here for the night: go on to the next scene.
 		if _direct.has("spawn"):
 			GameState.next_spawn_pos = _direct.spawn
 		if _direct.has("facing"):
 			GameState.next_facing_offset = int(_direct.facing)
-		ScreenManager.go(str(_direct.get("next", sanctuary_scene)))
+		ScreenManager.go(str(_direct.next))
 		return
 
 	# Morning, in the same room.
@@ -290,7 +339,8 @@ func _finish_night() -> void:
 	if player and "is_frozen" in player:
 		player.is_frozen = false
 	_sleeping = false
-	_toast(str(_entry.get("morning", "Morning!")))
+	_toast(str(_direct.get("morning", _entry.get("morning", "Morning!"))))
+	_direct = {}
 	GameState.autosave()
 
 
@@ -377,6 +427,19 @@ func _on_exit_door_entered(body: Node) -> void:
 
 
 # --- Helpers ---
+
+func _add_window_flags() -> void:
+	var room := get_node_or_null("Room") as Sprite2D
+	if room == null or not ResourceLoader.exists(WINDOW_FLAGS):
+		return
+	_window_flags = Sprite2D.new()
+	_window_flags.name = "WindowFlags"
+	_window_flags.texture = load(WINDOW_FLAGS)
+	_window_flags.position = WINDOW_FLAGS_POS
+	room.add_child(_window_flags)
+	_window_flags.visible = GameState.nights_written.has("day6") and GameState.has_item("prayer_flags") \
+		and not bool(GameState.leopards_released)
+
 
 func _find_entry(entry_id: String) -> Dictionary:
 	for entry: Dictionary in GameState.journal_entries():

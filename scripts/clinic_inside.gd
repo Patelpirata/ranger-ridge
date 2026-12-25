@@ -202,6 +202,11 @@ func _on_exit_door_body_entered(body: Node) -> void:
 
 	# After the debate it's evening: the fax in Ranger HQ, goodnight to Chomolung, Night 7
 	# (sanctuary_hub.gd), so leaving the Clinic just goes back outside (the last branch).
+	# Night 3: after the debrief Rory writes Day 3 in bed and wakes in her room (HQ next).
+	if bool(GameState.act2_clinic_debrief_done) and not bool(GameState.hq_footage_checked) \
+			and not bool(GameState.kanchen_rescued) \
+			and GameState.send_to_bed(["day3_night"], "", "Morning! Check the night-vision monitor in Ranger HQ."):
+		return
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
 		if not GameState.nights_written.has("day2_night"):
@@ -210,6 +215,9 @@ func _on_exit_door_body_entered(body: Node) -> void:
 			ScreenManager.go("res://scenes/sanctuary_dorm.tscn")
 		else:
 			ScreenManager.go(_resolve_night_transition_scene())
+	elif sora_done and not act3_seen and not bool(GameState.pens_talk_done):
+		# Pemba at the pens first; Night 5 and the Act II caption follow (sanctuary_hub.gd).
+		ScreenManager.go("res://scenes/sanctuary.tscn")
 	elif sora_done and not act3_seen:
 		if ResourceLoader.exists(act2_transition_scene):
 			GameState.act3_intro_seen = true
@@ -254,6 +262,11 @@ func _on_pemba_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) 
  
 func _play_formatted_dialogue(quest_id: String) -> void:
 	if not dialogue_box:
+		return
+	if quest_id == "act2_clinic_debrief" and not bool(GameState.snares_removed):
+		# 5.5: the debrief waits until all six foothills snares are cut.
+		if item_toast:
+			item_toast.show_item("Cut all six snares in the Pine Foothills first.", 3, 2.6)
 		return
 	var raw_lines: Array = DialogueLoader.get_conversation(quest_id)
 	if raw_lines.is_empty():
