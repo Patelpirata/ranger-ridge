@@ -138,7 +138,7 @@ func _on_event(event_name: String) -> void:
 		"show_letter_popup":
 			# The letter arrives as an item toast (props_sheet frame 2 = letter).
 			if item_toast:
-				item_toast.show_item("Got Acceptance Letter!", 2, 4.0)
+				item_toast.show_item(DialogueLoader.toast("got_acceptance_letter"), 2, 4.0)
 			else:
 				letter_sprite.visible = true
 		"close_letter_popup":

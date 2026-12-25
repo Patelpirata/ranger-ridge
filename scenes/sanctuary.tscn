@@ -323,7 +323,6 @@ shape = SubResource("RectangleShape2D_ujyrb")
 [node name="TrailSign" type="StaticBody2D" parent="WorldObjects" unique_id=638875123]
 y_sort_enabled = true
 position = Vector2(107, 149)
-input_pickable = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/TrailSign" unique_id=640783499]
 position = Vector2(0, 8.1)

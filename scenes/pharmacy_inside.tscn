@@ -211,6 +211,7 @@ size = Vector2(6, 15)
 
 [node name="PharmacyInside" type="Node2D" unique_id=1258340934]
 script = ExtResource("1_5p3q6")
+plaza_return_pos = Vector2(129, 120)
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=991411909]
 scale = Vector2(0.0625, 0.0625)
@@ -242,10 +243,10 @@ y_sort_enabled = true
 position = Vector2(86, 71)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/TenzinNPC" unique_id=2134469321]
-offset = Vector2(0, -324)
 position = Vector2(0, 8.1)
 scale = Vector2(0.025, 0.025)
 texture = ExtResource("5_rm2ee")
+offset = Vector2(0, -324)
 hframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/TenzinNPC" unique_id=1429337029]
@@ -253,10 +254,10 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="Fax" type="Sprite2D" parent="WorldObjects" unique_id=565280297]
-offset = Vector2(0, -240)
 position = Vector2(41, 71.8)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("6_rm2ee")
+offset = Vector2(0, -240)
 hframes = 4
 vframes = 2
 frame = 6

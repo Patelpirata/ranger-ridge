@@ -125,11 +125,11 @@ func _exit_tree() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var is_open := _root != null and _root.visible
+	var open_now := _root != null and _root.visible
 	# Q6: Esc on a computer, Back on Android: closes the logbook, or opens it as the
 	# pause menu (Save and Settings are in it). An open pop-up closes first on its own.
 	if event.is_action_pressed("ui_cancel"):
-		if is_open:
+		if open_now:
 			close_logbook()
 			get_viewport().set_input_as_handled()
 		elif _can_open():
@@ -140,7 +140,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var key := event as InputEventKey
 	if key.keycode == KEY_L or key.physical_keycode == KEY_L:
-		if is_open:
+		if open_now:
 			close_logbook()
 		elif _can_open():
 			open_logbook()

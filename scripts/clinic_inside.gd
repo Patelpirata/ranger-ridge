@@ -192,7 +192,6 @@ func _on_exit_door_body_entered(body: Node) -> void:
 	if not is_inside_tree():
 		return
 
-	var sora_done: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
 	var act3_seen: bool = "act3_intro_seen" in GameState and bool(GameState.act3_intro_seen)
 	# Once Chomolung is rescued, Act III is well underway: never replay the Act II -> III intro.
 	var act3_underway: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
@@ -202,11 +201,6 @@ func _on_exit_door_body_entered(body: Node) -> void:
 
 	# After the debate it's evening: the fax in Ranger HQ, goodnight to Chomolung, Night 7
 	# (sanctuary_hub.gd), so leaving the Clinic just goes back outside (the last branch).
-	# Night 3: after the debrief Rory writes Day 3 in bed and wakes in her room (HQ next).
-	if bool(GameState.act2_clinic_debrief_done) and not bool(GameState.hq_footage_checked) \
-			and not bool(GameState.kanchen_rescued) \
-			and GameState.send_to_bed(["day3_night"], "", "Morning! Check the night-vision monitor in Ranger HQ."):
-		return
 	if pending_act1_night_transition:
 		pending_act1_night_transition = false
 		if not GameState.nights_written.has("day2_night"):
@@ -215,17 +209,9 @@ func _on_exit_door_body_entered(body: Node) -> void:
 			ScreenManager.go("res://scenes/sanctuary_dorm.tscn")
 		else:
 			ScreenManager.go(_resolve_night_transition_scene())
-	elif sora_done and not act3_seen and not bool(GameState.pens_talk_done):
-		# Pemba at the pens first; Night 5 and the Act II caption follow (sanctuary_hub.gd).
-		ScreenManager.go("res://scenes/sanctuary.tscn")
-	elif sora_done and not act3_seen:
-		if ResourceLoader.exists(act2_transition_scene):
-			GameState.act3_intro_seen = true
-			ScreenManager.go(act2_transition_scene)
-		else:
-			push_warning("Act II transition scene not found at " + act2_transition_scene)
-			ScreenManager.go("res://scenes/sanctuary.tscn")
 	else:
+		# (After Sora is healed this goes outside too: the Act II caption now follows
+		# Night 5 in the dorm, after the talk at the pens.)
 		ScreenManager.go("res://scenes/sanctuary.tscn")
 
 func _on_maya_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -252,7 +238,9 @@ func _on_pemba_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if player and pemba_npc and player.global_position.distance_to(pemba_npc.global_position) <= 48.0:
 			_face_npc_toward_player(pemba_npc, pemba_sprite, 4)
-			if _is_pemba_reporting():
+			if bool(GameState.sora_healed) and not bool(GameState.pens_talk_done):
+				_play_formatted_dialogue("act2_meet_at_pens_pemba")
+			elif _is_pemba_reporting():
 				_play_formatted_dialogue("act2_pemba_find_sora")
 			elif _is_pemba_in_clinic():
 				_play_formatted_dialogue("act2_pemba_kathmandu")
@@ -266,7 +254,7 @@ func _play_formatted_dialogue(quest_id: String) -> void:
 	if quest_id == "act2_clinic_debrief" and not bool(GameState.snares_removed):
 		# 5.5: the debrief waits until all six foothills snares are cut.
 		if item_toast:
-			item_toast.show_item("Cut all six snares in the Pine Foothills first.", 3, 2.6)
+			item_toast.show_item(DialogueLoader.toast("clinic_snares_first"), 3, 2.6)
 		return
 	var raw_lines: Array = DialogueLoader.get_conversation(quest_id)
 	if raw_lines.is_empty():
@@ -301,7 +289,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			if not GameState.has_item("rope"):
 				GameState.add_item("rope", 1)
 			if item_toast:
-				item_toast.show_item("Got Rope!", 4, 2.4, GameState.get_item_icon("rope"))
+				item_toast.show_item(DialogueLoader.toast("got_rope"), 4, 2.4, GameState.get_item_icon("rope"))
 		"gear_packed": # 13.6: packed for Glacier Pass with Dr. Maya
 			GameState.gear_packed_with_maya = true
 			GameState.check_glacier_prep()
@@ -322,7 +310,7 @@ func _on_dialogue_event(event_name: String) -> void:
 				else:
 					GameState.has_thermal_goggles = true
 				if item_toast:
-					item_toast.show_item("Got Thermal Goggles!", 7, 2.6)
+					item_toast.show_item(DialogueLoader.toast("got_thermal_goggles"), 7, 2.6)
 		"step_maya":
 			_debate_step(maya_npc)
 		"step_pemba":
@@ -347,7 +335,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			if newly_healed:
 				pending_act2_transition = true
 				if item_toast:
-					item_toast.show_item("Sora is healed!", 3, 2.6)
+					item_toast.show_item(DialogueLoader.toast("clinic_sora_healed"), 3, 2.6)
  
  
 func _on_dialogue_finished() -> void:
@@ -366,7 +354,7 @@ func _on_dialogue_finished() -> void:
 		_update_clinic_crew_state()
 	elif active_conversation_id == "act2_maya_kathmandu_brief":
 		if item_toast:
-			item_toast.show_item("Hurry to the Jeep outside the Clinic!", 3, 2.8)
+			item_toast.show_item(DialogueLoader.toast("clinic_hurry_to_jeep"), 3, 2.8)
 	elif active_conversation_id == "act2_maya_sora_healed":
 		_sora_leaves_bed()
 	elif active_conversation_id == "act3_clinic_debate":
@@ -412,9 +400,12 @@ func _get_current_maya_assignment_id() -> String:
 	var debated := "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
 	if chomolung_saved:
 		return "act3_maya_release_reminder" if debated else "act3_clinic_debate"
-	# 13.6: Dr. Maya checks Rory's pack before Glacier Pass.
+	# After the antitoxin: everyone meets at the pens (13.5) before anything else.
+	if bool(GameState.sora_healed) and not bool(GameState.pens_talk_done):
+		return "act2_meet_at_pens_maya"
+	# 13.6: Dr. Maya checks Rory's pack before Glacier Pass (the morning after Night 5).
 	if bool(GameState.sora_healed) and not bool(GameState.gear_packed_with_maya) \
-			and not bool(GameState.act3_bakhra_cutscene_done):
+			and not bool(GameState.act3_bakhra_cutscene_done) and GameState.nights_written.has("day6"):
 		return "act3_pack_gear"
 	if sora_saved and act1_done and "act3_intro_seen" in GameState and bool(GameState.act3_intro_seen):
 		return "act3_maya_pass_reminder"
@@ -585,4 +576,4 @@ func _crew_heads_to_gate() -> void:
 		t.tween_callback(_set_npc_present.bind(npc, false))
 		t.tween_callback(func(): npc.modulate.a = 1.0)
 	if item_toast:
-		item_toast.show_item("Meet everyone at the Sanctuary's north gate!", 3, 3.0)
+		item_toast.show_item(DialogueLoader.toast("clinic_meet_at_gate"), 3, 3.0)

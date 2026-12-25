@@ -127,7 +127,7 @@ func _check_monitor() -> void:
 	var kanchen_saved: bool = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
 	if not has_goggles or kanchen_saved:
 		if item_toast:
-			item_toast.show_item("The monitor feed is quiet.", 6, 2.2)
+			item_toast.show_item(DialogueLoader.toast("hq_monitor_quiet"), 6, 2.2)
 		return
 
 	if dialogue_box:
@@ -153,7 +153,7 @@ func _on_fax_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) ->
 	var ready_to_send := bool(GameState.act3_debate_done) and not bool(GameState.ledger_sent_to_tenzin)
 	if not ready_to_send:
 		if item_toast:
-			item_toast.show_item("An old fax machine, under a layer of dust.", 6, 2.2)
+			item_toast.show_item(DialogueLoader.toast("hq_fax_machine"), 6, 2.2)
 		return
 	_faxing = true
 	if "is_frozen" in player:
@@ -194,11 +194,12 @@ func _on_trail_map_input_event(_viewport: Node, event: InputEvent, _shape_idx: i
 		player.has_tap_target = false
 	if "is_moving_to_tap" in player:
 		player.is_moving_to_tap = false
-	var preparing := bool(GameState.sora_healed) and not bool(GameState.act3_bakhra_cutscene_done)
+	var preparing := bool(GameState.sora_healed) and not bool(GameState.act3_bakhra_cutscene_done) \
+		and GameState.nights_written.has("day6")
 	if preparing and not bool(GameState.trail_map_studied):
 		dialogue_box.start_dialogue(DialogueLoader.get_conversation("act3_trail_map"))
 	elif item_toast:
-		item_toast.show_item("The big paper map of the valley. Red pins mark Pemba's cameras.", 3, 2.6)
+		item_toast.show_item(DialogueLoader.toast("hq_trail_map"), 3, 2.6)
 
 
 func _on_dialogue_event(event_name: String) -> void:
@@ -212,7 +213,7 @@ func _on_dialogue_event(event_name: String) -> void:
 	elif event_name == "give_rope":
 		if not GameState.has_item("rope"):
 			GameState.add_item("rope", 1)
-		_pending_toast = "Got Rope!"
+		_pending_toast = DialogueLoader.toast("got_rope")
 		_pending_icon = GameState.get_item_icon("rope")
 
 

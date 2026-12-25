@@ -836,7 +836,7 @@ func _show_field_entry(scene: Node, entry: Dictionary) -> void:
 	mark_night_written(str(entry.get("id", "")))
 	var toast := scene.get_node_or_null("ItemToast")
 	if toast and toast.has_method("show_item"):
-		var line := str(entry.get("toast", "Field Logbook: " + str(entry.get("title", ""))))
+		var line := str(entry.get("toast", DialogueLoader.toast("field_logbook_entry") % str(entry.get("title", ""))))
 		toast.show_item(DialogueLoader.fill_tokens(line), FIELD_TOAST_FRAME, 2.2)
 	await get_tree().create_timer(1.2).timeout
 	if not is_instance_valid(scene) or not scene.is_inside_tree() or get_tree().current_scene != scene:

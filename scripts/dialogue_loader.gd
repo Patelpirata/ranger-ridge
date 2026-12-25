@@ -47,6 +47,18 @@ static func get_text(conversation_id: String, fallback: String = "") -> String:
 	return fill_tokens(str(_conversations[conversation_id][0].get("text", fallback)))
 
 
+## A toast line from dialogue.json "toasts" (D6), tokens filled in. Lines with %d or %s
+## are formatted by the caller: DialogueLoader.toast("camp_cage_count") % [done, total].
+## A missing key shows the key itself, so it is easy to spot.
+static func toast(key: String) -> String:
+	_ensure_loaded()
+	var all: Variant = _conversations.get("toasts", {})
+	if typeof(all) != TYPE_DICTIONARY or not (all as Dictionary).has(key):
+		push_warning("dialogue.json has no toast \"%s\"" % key)
+		return key
+	return fill_tokens(str(all[key]))
+
+
 static func has_conversation(conversation_id: String) -> bool:
 	_ensure_loaded()
 	return _conversations.has(conversation_id)

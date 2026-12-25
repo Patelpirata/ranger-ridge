@@ -18,6 +18,8 @@ var caption: Label
 var container: SubViewportContainer
 var sub_viewport: SubViewport
 var cam: Camera2D
+## How close the "Meanwhile on Rhododendron Ridge" view is (1 = the whole viewport's worth).
+@export var view_zoom: float = 2.0
 var ridge: Node2D
 var props: Node2D
 var vex: Sprite2D
@@ -163,7 +165,7 @@ func _build_feed() -> void:
 	sub_viewport.add_child(ridge)
 
 	cam = Camera2D.new()
-	cam.zoom = Vector2(render_scale, render_scale)
+	cam.zoom = Vector2(render_scale, render_scale) * view_zoom
 	sub_viewport.add_child(cam)
 	cam.make_current()
 

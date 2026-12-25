@@ -187,7 +187,7 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 	_consume_click()
 	if not GameState.has_item("sora_antidote"):
 		if item_toast:
-			item_toast.show_item("Get the serum from Dr. Tenzin first!", 3, 2.4)
+			item_toast.show_item(DialogueLoader.toast("plaza_serum_first"), 3, 2.4)
 		return
 	is_transitioning = true
 	ScreenManager.go(DRIVE_SCENE) # Drives home to the Clinic
@@ -220,7 +220,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			if not GameState.has_item("prayer_flags"):
 				GameState.add_item("prayer_flags")
 				if item_toast:
-					item_toast.show_item("Got Prayer Flags!", GameState.get_item_icon_frame("prayer_flags"), 3.0, GameState.get_item_icon("prayer_flags"))
+					item_toast.show_item(DialogueLoader.toast("got_prayer_flags"), GameState.get_item_icon_frame("prayer_flags"), 3.0, GameState.get_item_icon("prayer_flags"))
 
 
 # --- Dialogue & helpers ---

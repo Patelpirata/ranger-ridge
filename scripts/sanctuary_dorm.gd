@@ -56,6 +56,8 @@ const ERASE_SFX := "res://audio/sfx/pencil_erase.ogg"
 @export var pencil_volume_db := -8.0
 ## Seconds for the camera to settle on the bed.
 @export var camera_ease_time := 1.2
+## Space on screen between Rory's bed and her logbook page while she writes.
+@export var page_gap := 4.0
 
 @export_group("Lantern")
 ## A soft warm glow beside the bed while she writes. It goes out at lights out.
@@ -122,6 +124,12 @@ func _ready() -> void:
 			return
 		_direct = {}
 	create_tween().tween_property(_fade, "color:a", 0.0, 0.5)
+	# A night is due (the logbook says "Rest for the night"): coming in starts it.
+	var due := GameState.bedtime_entry()
+	if not due.is_empty():
+		await get_tree().create_timer(0.8).timeout
+		if is_inside_tree() and not _sleeping:
+			_sleep(due, false)
 
 
 # --- The bed ---
@@ -139,7 +147,7 @@ func _on_bed_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) ->
 	_stop_player()
 	var entry := GameState.bedtime_entry()
 	if entry.is_empty():
-		_toast("Not sleepy yet. There's still work to do!")
+		_toast(DialogueLoader.toast("dorm_not_sleepy"))
 		return
 	_ask_to_rest(entry)
 
@@ -179,7 +187,7 @@ func _on_save_slot_chosen(slot: int, slots: SlotMenu, entry: Dictionary) -> void
 	GameState.set_current_slot(slot)
 	var ok := GameState.save_game(scene_file_path, player.global_position if player else Vector2.ZERO)
 	slots.close()
-	_toast(("Slot %d saved" % slot) if ok else "Couldn't save")
+	_toast((DialogueLoader.toast("save_slot_saved") % slot) if ok else DialogueLoader.toast("save_failed"))
 	await get_tree().create_timer(0.8).timeout
 	_sleep(entry, false)
 
@@ -245,6 +253,7 @@ func _show_page() -> void:
 	page.erase_sound = _load_sound(ERASE_SFX)
 	page.volume_db = pencil_volume_db
 	_page_layer.add_child(page)
+	page.placed.connect(_bring_bed_to_page)
 	await page.play(title, lines)
 	_page_layer.queue_free()
 	_page_layer = null
@@ -311,6 +320,13 @@ func _finish_night() -> void:
 	await get_tree().create_timer(0.6).timeout
 	await create_tween().tween_property(_fade, "color:a", 1.0, fade_time).finished
 
+	if _direct.is_empty() and str(_entry.get("next", "")) != "" and ResourceLoader.exists(str(_entry.next)):
+		# This night ends in a caption (Night 5: the Act II caption, then morning outside).
+		for flag in _entry.get("sets", []):
+			if str(flag) in GameState:
+				GameState.set(str(flag), true)
+		ScreenManager.go(str(_entry.next))
+		return
 	if _direct.has("next"):
 		# Sent here for the night: go on to the next scene.
 		if _direct.has("spawn"):
@@ -339,7 +355,7 @@ func _finish_night() -> void:
 	if player and "is_frozen" in player:
 		player.is_frozen = false
 	_sleeping = false
-	_toast(str(_direct.get("morning", _entry.get("morning", "Morning!"))))
+	_toast(str(_direct.get("morning", _entry.get("morning", DialogueLoader.toast("morning_default")))))
 	_direct = {}
 	GameState.autosave()
 
@@ -364,6 +380,31 @@ func _settle_camera_on_bed() -> void:
 	var target := _bed_point() + shift / zoom
 	create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT) \
 		.tween_property(_bed_cam, "global_position", target, camera_ease_time)
+
+
+## The page knows its size once its lines are measured: ease the camera so the bed sits
+## right beside it (above it on a tall screen, to its left on a wide one), page_gap apart.
+func _bring_bed_to_page(page_rect: Rect2) -> void:
+	if _bed_cam == null:
+		return
+	var bed_sprite: Sprite2D = rory_in_bed if rory_in_bed and rory_in_bed.visible else null
+	var vp := get_viewport_rect().size
+	var zoom := _bed_cam.zoom
+	var center := _bed_point()
+	var bed_size := Vector2(48, 32)
+	if bed_sprite:
+		var r := bed_sprite.get_rect()
+		center = bed_sprite.to_global(r.get_center())
+		bed_size = r.size * bed_sprite.global_scale.abs()
+	var on_screen := bed_size * zoom
+	var want := vp * 0.5
+	if vp.x > vp.y: # page on the right: bed just to its left
+		want.x = maxf(page_rect.position.x - page_gap - on_screen.x * 0.5, on_screen.x * 0.5 + 4.0)
+	else: # page along the bottom: bed just above it
+		want.y = maxf(page_rect.position.y - page_gap - on_screen.y * 0.5, on_screen.y * 0.5 + 4.0)
+	var target := center - (want - vp * 0.5) / zoom
+	create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT) \
+		.tween_property(_bed_cam, "global_position", target, 0.6)
 
 
 func _release_camera() -> void:
@@ -498,6 +539,8 @@ class RestMenu extends MenuOverlay:
 ## title and each line letter by letter with a pencil sound, then slides away.
 ## A tap finishes the line being written; the next tap writes the next line.
 class LogbookPage extends Control:
+	## Where the page will sit on screen, sent once its lines are measured (before it slides in).
+	signal placed(rect: Rect2)
 	signal _tapped
 
 	const LEATHER := Color("#5B3A22")
@@ -562,6 +605,7 @@ class LogbookPage extends Control:
 			labels.append(_add_line(parsed[-1].bbcode, FONT_LINE, INK))
 		await get_tree().process_frame # let the lines measure themselves
 		_fit(vp)
+		placed.emit(Rect2(_shown_pos, _book.size))
 		_book.position = _hidden_pos
 		await create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) \
 			.tween_property(_book, "position", _shown_pos, 0.6).finished

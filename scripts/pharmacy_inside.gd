@@ -206,7 +206,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			_set_fax_printing(false)
 	if event_name == "give_sora_antidote" and not GameState.has_item("sora_antidote"):
 		GameState.add_item("sora_antidote", 1)
-		pending_toast = "Got Antitoxin Serum!"
+		pending_toast = DialogueLoader.toast("got_antitoxin")
 
 
 func _on_dialogue_finished() -> void:

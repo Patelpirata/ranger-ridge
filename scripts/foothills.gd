@@ -203,14 +203,14 @@ func _on_trail_camera_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 		return
 	if not GameState.has_item("solar_camera"):
 		if item_toast:
-			item_toast.show_item("You need a spare camera from Pemba.", 6, 2.2)
+			item_toast.show_item(DialogueLoader.toast("foothills_need_spare_camera"), 6, 2.2)
 		return
 	GameState.remove_item("solar_camera", 1) # swapped for the broken one
 	camera_checked = true
 	if "foothills_camera_checked" in GameState:
 		GameState.foothills_camera_checked = true
 	if item_toast:
-		item_toast.show_item("Trail Camera Offline — Wires Cut!", 6, 2.2)
+		item_toast.show_item(DialogueLoader.toast("foothills_camera_wires_cut"), 6, 2.2)
 	_play_dialogue("foothills_camera_checked")
 
 
@@ -224,7 +224,7 @@ func _on_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> v
 	if bait_marker:
 		bait_marker.visible = true
 	if item_toast:
-		item_toast.show_item("Disarmed Wire Snare!", 4, 2.2)
+		item_toast.show_item(DialogueLoader.toast("foothills_snare_disarmed"), 4, 2.2)
 	_play_dialogue("act1_snare_disarmed")
 
 
@@ -234,11 +234,11 @@ func _on_dropped_bait_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 	_consume_click()
 	if not snare_disarmed:
 		if item_toast:
-			item_toast.show_item("Disarm the wire snare first!", 4, 2.2)
+			item_toast.show_item(DialogueLoader.toast("foothills_snare_first"), 4, 2.2)
 		return
 	if GameState.alpine_bait_count <= 0:
 		if item_toast:
-			item_toast.show_item("Out of Alpine Bait! Visit Nima at the Sanctuary.", 5, 2.5)
+			item_toast.show_item(DialogueLoader.toast("bait_out"), 5, 2.5)
 		return
 
 	GameState.alpine_bait_count -= 1
@@ -250,7 +250,7 @@ func _on_dropped_bait_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 	if bait_sprite:
 		bait_sprite.visible = true
 	if item_toast:
-		item_toast.show_item("Placed Alpine Bait! Step back behind cover.", 5, 2.4)
+		item_toast.show_item(DialogueLoader.toast("foothills_bait_placed"), 5, 2.4)
 	_lure_snowdrop_to_bait()
 
 
@@ -414,7 +414,7 @@ func _on_dialogue_event(event_name: String) -> void:
 				pemba_npc.visible = false
 			_refresh_snares()
 			if item_toast:
-				item_toast.show_item("The Syndicate left snares on this trail. Cut all six!", 4, 2.8)
+				item_toast.show_item(DialogueLoader.toast("foothills_snares_found"), 4, 2.8)
 
 
 # --- 5.5 Remove snares ---
@@ -452,7 +452,7 @@ func _on_field_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int
 	_consume_click()
 	if not GameState.has_item("wire_cutters"):
 		if item_toast:
-			item_toast.show_item("You need wire cutters for that.", 4, 2.2, GameState.get_item_icon("wire_cutters"))
+			item_toast.show_item(DialogueLoader.toast("foothills_need_cutters"), 4, 2.2, GameState.get_item_icon("wire_cutters"))
 		return
 	snare.input_pickable = false
 	GameState.snares_cut.append(str(snare.name))
@@ -463,10 +463,10 @@ func _on_field_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int
 	if cut >= SNARE_TOTAL:
 		GameState.snares_removed = true
 		if item_toast:
-			item_toast.show_item("All six snares cut! Report to the Clinic.", 4, 2.8)
+			item_toast.show_item(DialogueLoader.toast("foothills_snares_all_cut"), 4, 2.8)
 		GameState.autosave()
 	elif item_toast:
-		item_toast.show_item("Snare cut (%d/%d)" % [cut, SNARE_TOTAL], 4, 1.8)
+		item_toast.show_item(DialogueLoader.toast("foothills_snare_count") % [cut, SNARE_TOTAL], 4, 1.8)
 
 
 func _on_dialogue_finished() -> void:
@@ -479,7 +479,7 @@ func _on_dialogue_finished() -> void:
 	if rescue_return_pending:
 		rescue_return_pending = false
 		if item_toast:
-			item_toast.show_item("Snowdrop rescued! Head back to the Sanctuary.", 3, 2.8)
+			item_toast.show_item(DialogueLoader.toast("foothills_snowdrop_rescued"), 3, 2.8)
 
 
 func _face_dorje_toward_player() -> void:

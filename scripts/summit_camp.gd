@@ -289,7 +289,7 @@ func _on_generator_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
 	_consume_click()
 	_mark("generator")
 	_show_done(generator, generator_off_frame)
-	_toast("Generator switched off!", 4)
+	_toast(DialogueLoader.toast("camp_generator_off"), 4)
 	_check_cleared()
  
  
@@ -301,7 +301,7 @@ func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage:
 	if not GameState.has_item("cage_keys"):
 		_rattle(cage)
 		if not _play_dialogue("act3_cage_locked"):
-			_toast("Padlocked! Find the cage keys first.", 4)
+			_toast(DialogueLoader.toast("camp_padlocked"), 4)
 		return
 	_mark(cage.name)
 	_rattle(cage)
@@ -311,7 +311,7 @@ func _on_cage_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, cage:
 		_opening_cage = cage
 		_cages_line_pending = _count_done(_cages()) == _cages().size()
 		return
-	_toast("Cage unlocked and left open: %d of %d" % [_count_done(_cages()), _cages().size()], 4)
+	_toast(DialogueLoader.toast("camp_cage_count") % [_count_done(_cages()), _cages().size()], 4)
 	_check_cleared()
  
  
@@ -321,7 +321,7 @@ func _on_snare_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, snar
 	_consume_click()
 	_mark(snare.name)
 	_show_done(snare, snare_cut_frame)
-	_toast("Disarmed Wire Snare: %d of %d" % [_count_done(_snares()), _snares().size()], 4)
+	_toast(DialogueLoader.toast("camp_snare_count") % [_count_done(_snares()), _snares().size()], 4)
 	_check_cleared()
  
  
@@ -335,7 +335,7 @@ func _on_banner_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> 
 	else:
 		banner.input_pickable = false
 		_lay_banner_down(true)
-	_toast("Took down the Frost Syndicate banner!", 3)
+	_toast(DialogueLoader.toast("camp_banner_down"), 3)
  
  
 ## Tips the banner's sprite over onto the snow (used when there's no "fallen" frame).
@@ -380,7 +380,7 @@ func _on_pemba_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> v
 	_consume_click()
 	_face_toward_player(pemba_npc, pemba_sheet_row)
 	if not _play_dialogue("act3_camp_pemba"):
-		_toast("Pemba: I've got the trail covered. Check your Logbook!", 3)
+		_toast(DialogueLoader.toast("camp_pemba_watching"), 3)
  
  
 func _count_done(props: Array) -> int:
@@ -407,7 +407,7 @@ func _check_cleared() -> void:
 	if _flag("summit_camp_cleared") or _done("tasks_done") or not _all_required_done():
 		return
 	_mark("tasks_done")
-	_toast("Camp shut down! Head back toward the trail.", 3)
+	_toast(DialogueLoader.toast("camp_shut_down_trail"), 3)
  
  
 func _tasks_done_waiting_for_return() -> bool:
@@ -433,7 +433,7 @@ func _play_cleared_scene() -> void:
 		_set_player_frozen(false)
 		if "summit_camp_cleared" in GameState:
 			GameState.summit_camp_cleared = true
-		_toast("Camp shut down! Find Chomolung on Glacier Pass.", 3)
+		_toast(DialogueLoader.toast("camp_shut_down_find_chomolung"), 3)
  
  
 # --- "The Return" animations ---
@@ -627,7 +627,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			_mark("ledger")
 			if ledger_crate:
 				_show_done(ledger_crate, crate_empty_frame)
-			_toast("Got Poacher Ledger & Cage Keys!", 3)
+			_toast(DialogueLoader.toast("got_ledger_and_keys"), 3)
 		"syndicate_return":
 			_anim_syndicate_return()
 		"pemba_blocks":
@@ -656,7 +656,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			_mark("radio")
 			if radio_table:
 				_show_done(radio_table, radio_off_frame)
-			_toast("Got Radio Log!", 3)
+			_toast(DialogueLoader.toast("got_radio_log"), 3)
  
  
 func _on_dialogue_finished() -> void:
@@ -673,7 +673,7 @@ func _on_dialogue_finished() -> void:
 	if _playing_cleared_scene:
 		_playing_cleared_scene = false
 		_end_cutscene_cam()
-		_toast("Camp shut down! Find Chomolung on Glacier Pass.", 3)
+		_toast(DialogueLoader.toast("camp_shut_down_find_chomolung"), 3)
 		return
 	# Deferred so the dialogue box has fully closed before checking.
 	_check_cleared.call_deferred()

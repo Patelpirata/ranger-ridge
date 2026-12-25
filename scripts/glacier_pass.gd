@@ -485,7 +485,7 @@ func _set_chomo_walking(walking: bool) -> void:
 
 func _show_blizzard_hint() -> void:
 	if item_toast and blizzard_active:
-		item_toast.show_item("Blizzard! Tap GOGGLES to spot Chomolung's heat signature.", 7, 3.0)
+		item_toast.show_item(DialogueLoader.toast("pass_blizzard_goggles"), 7, 3.0)
 
 
 func _toggle_goggles() -> void:
@@ -493,7 +493,7 @@ func _toggle_goggles() -> void:
 		return
 	if not _has_goggles():
 		if item_toast:
-			item_toast.show_item("You need Pemba's Thermal Goggles!", 7, 2.4)
+			item_toast.show_item(DialogueLoader.toast("need_goggles"), 7, 2.4)
 		return
 	goggles_on = not goggles_on
 	_apply_goggles(true)
@@ -645,7 +645,7 @@ func _end_bakhra_cutscene() -> void:
 	if not _play_dialogue("act3_pass_after_cutscene"):
 		_set_player_frozen(false)
 	if item_toast:
-		item_toast.show_item("The Syndicate fled! Head north to their camp.", 3, 2.6)
+		item_toast.show_item(DialogueLoader.toast("pass_syndicate_fled"), 3, 2.6)
 
 
 func _den_point() -> Vector2:
@@ -773,7 +773,7 @@ func _on_dropped_bait_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 	_consume_click()
 	if GameState.alpine_bait_count <= 0:
 		if item_toast:
-			item_toast.show_item("Out of Alpine Bait! Visit Nima at the Sanctuary.", 5, 2.5)
+			item_toast.show_item(DialogueLoader.toast("bait_out"), 5, 2.5)
 		return
 
 	GameState.alpine_bait_count -= 1
@@ -785,7 +785,7 @@ func _on_dropped_bait_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 	if bait_sprite:
 		bait_sprite.visible = true
 	if item_toast:
-		item_toast.show_item("Placed Alpine Bait! Hide behind the boulder.", 5, 2.4)
+		item_toast.show_item(DialogueLoader.toast("pass_bait_placed"), 5, 2.4)
 	_try_lure_chomolung()
 
 
@@ -853,7 +853,7 @@ func _on_north_exit_entered(body: Node) -> void:
 		_stop_player_walk()
 		player.global_position.y += 12.0
 		if item_toast:
-			item_toast.show_item("Chomolung is out in this storm. Find him first!", 4, 2.4)
+			item_toast.show_item(DialogueLoader.toast("pass_find_chomolung_first"), 4, 2.4)
 		return
 	is_transitioning = true
 	GameState.next_spawn_pos = camp_entry_pos
@@ -903,7 +903,7 @@ func _on_dialogue_finished() -> void:
 		return
 	_set_player_frozen(false)
 	if chomolung_rescued and item_toast and not is_transitioning:
-		item_toast.show_item("Chomolung Rescued! Head back down to the Sanctuary.", 3, 2.8)
+		item_toast.show_item(DialogueLoader.toast("pass_chomolung_rescued"), 3, 2.8)
 
 
 # --- Helpers (same as foothills.gd) ---

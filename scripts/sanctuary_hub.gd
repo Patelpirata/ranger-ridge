@@ -183,7 +183,7 @@ func _on_chomolung_tapped(_viewport: Node, event: InputEvent, _shape_idx: int) -
 		return
 	get_viewport().set_input_as_handled()
 	if item_toast:
-		item_toast.show_item("Chomolung rests his injured paw. Dr. Maya wants to talk in the Clinic.", 5, 3.0)
+		item_toast.show_item(DialogueLoader.toast("sanctuary_chomolung_resting"), 5, 3.0)
 
 
 func _update_act2_npc_visibility() -> void:
@@ -323,12 +323,12 @@ func _on_north_gate_entered(body: Node) -> void:
 		return
 
 	if _pen_night:
-		_night_turn_back("It's too dark for the trail. Check on Chomolung first.")
+		_night_turn_back(DialogueLoader.toast("sanctuary_too_dark_trail"))
 		return
 
 	# D12: a bedtime logbook entry is due, so the day is over. Rest first.
 	if GameState.is_bedtime() and not _is_release_time():
-		_night_turn_back("It's getting dark. Time to rest in your room first.")
+		_night_turn_back(DialogueLoader.toast("sanctuary_rest_first"))
 		return
 
 	# Act III finale: the gate becomes the release instead of the way to the Foothills.
@@ -341,13 +341,13 @@ func _on_north_gate_entered(body: Node) -> void:
 		return
 
 	if _gear_up_due():
-		_night_turn_back("Pemba's waving you over by Ranger HQ.")
+		_night_turn_back(DialogueLoader.toast("sanctuary_pemba_waving"))
 		return
 	if _pemba_talk_due():
-		_night_turn_back("Pemba's waiting for you by Ranger HQ.")
+		_night_turn_back(DialogueLoader.toast("sanctuary_pemba_waiting"))
 		return
 	if _glacier_prep_due():
-		_night_turn_back("Get ready first: the trail map in Ranger HQ, your pack with Dr. Maya, and a word with Elder Dorje.")
+		_night_turn_back(DialogueLoader.toast("sanctuary_get_ready_first"))
 		return
 
 	is_transitioning = true
@@ -398,11 +398,11 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 	var healed: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
 	if GameState.has_item("sora_antidote"):
 		if item_toast:
-			item_toast.show_item("Bring the serum to Dr. Maya in the Clinic!", 3, 2.6)
+			item_toast.show_item(DialogueLoader.toast("sanctuary_serum_to_maya"), 3, 2.6)
 		return
 	if not unlocked or healed:
 		if item_toast:
-			item_toast.show_item("The Sanctuary Jeep. No trips planned right now.", 3, 2.4)
+			item_toast.show_item(DialogueLoader.toast("sanctuary_jeep_idle"), 3, 2.4)
 		return
 
 	is_transitioning = true
@@ -492,7 +492,7 @@ func _on_dorje_interacted() -> void:
 ## Act III, from Sora's recovery until Chomolung is found: the crew's north-gate
 ## send-off from the novella (Chapter 11), including Dorje's Chomolung briefing.
 func _is_act3_sendoff() -> bool:
-	return GameState.sora_healed and not GameState.chomolung_rescued
+	return GameState.sora_healed and not GameState.chomolung_rescued and GameState.nights_written.has("day6")
 
 
 func _talk_to_npc_with_greeting(
@@ -551,7 +551,11 @@ func _on_door_entered(body: Node, target_scene: String) -> void:
 	if is_transitioning or (dialogue_box and dialogue_box.is_active):
 		return
 	if _pen_night and target_scene.ends_with("clinic_inside.tscn") and (body == player or body.name == "Player"):
-		_night_turn_back("Everyone's asleep. Check on Chomolung first.")
+		_night_turn_back(DialogueLoader.toast("sanctuary_everyone_asleep"))
+		return
+	if (body == player or body.name == "Player") and GameState.is_bedtime() \
+			and not target_scene.ends_with("sanctuary_dorm.tscn"):
+		_night_turn_back(DialogueLoader.toast("sanctuary_getting_late"))
 		return
 	if body == player or body.name == "Player":
 		is_transitioning = true
@@ -572,11 +576,11 @@ func _on_dialogue_event(event_name: String) -> void:
 			GameState.nima_snack_given = true
 		"give_logbook":
 			GameState.add_item("field_logbook", 1)
-			pending_toast_text = "Got Field Logbook!"
+			pending_toast_text = DialogueLoader.toast("got_field_logbook")
 			pending_toast_frame = 3
 		"give_bait", "refill_bait":
 			GameState.set_item_count("alpine_bait", 3)
-			pending_toast_text = "Got Alpine Bait (x3)!"
+			pending_toast_text = DialogueLoader.toast("got_alpine_bait")
 			pending_toast_frame = 5
 		"drive_jeep":
 			_arrival_drive_in()
@@ -594,6 +598,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			GameState.pemba_foothills_talk = true
 		"pens_talk_done":
 			GameState.pens_talk_done = true
+			_pens_night_pending = true
 		"gear_packed":
 			GameState.gear_packed_with_maya = true
 			GameState.check_glacier_prep()
@@ -605,7 +610,7 @@ func _on_dialogue_event(event_name: String) -> void:
 				GameState.add_item("wire_cutters", 1)
 			if not GameState.has_item("solar_camera"):
 				GameState.add_item("solar_camera", 2)
-			pending_toast_text = "Got Cutters & Cameras!"
+			pending_toast_text = DialogueLoader.toast("got_cutters_and_cameras")
 			pending_toast_frame = 6
 
 
@@ -631,6 +636,10 @@ func _on_release_event(event_name: String) -> void:
 
 
 func _on_dialogue_finished() -> void:
+	if _pens_night_pending:
+		# Night 5 (Day 6) is due: the logbook says rest, and the gate and doors wait (is_bedtime).
+		_pens_night_pending = false
+		_check_bedtime.call_deferred(0.3)
 	if _arrival_stage != "":
 		_arrival_next()
 		return
@@ -790,7 +799,7 @@ func _arrival_next() -> void:
 		"welcome":
 			_arrival_stage = ""
 			if item_toast:
-				item_toast.show_item("Got Field Logbook!", 3, 3.0)
+				item_toast.show_item(DialogueLoader.toast("got_field_logbook"), 3, 3.0)
 			if maya_release:
 				var back := _arrival_walk(maya_release, MAYA_ROW, _arrival_maya_door, 1.4, 6)
 				back.tween_callback(_arrival_maya_inside)
@@ -924,6 +933,9 @@ func _on_pens_maya_input(_viewport: Node, event: InputEvent, _shape_idx: int) ->
 	if not bool(GameState.pens_talk_done):
 		_face_npc_toward_player(pemba_npc, PEMBA_ROW)
 		_start_formatted_dialogue("act3_pens_talk")
+	elif not GameState.nights_written.has("day6"):
+		if item_toast:
+			item_toast.show_item(DialogueLoader.toast("sanctuary_getting_late"), 3, 2.6)
 	elif not bool(GameState.gear_packed_with_maya):
 		_start_formatted_dialogue("act3_pack_gear")
 	else:
@@ -1213,7 +1225,9 @@ func _finish_release() -> void:
 
 	if ResourceLoader.exists(epilogue_scene_path):
 		is_transitioning = true
-		ScreenManager.go(epilogue_scene_path)
+		# Night 8 (Day 10): the last page in bed, then the epilogue.
+		if not GameState.send_to_bed(["day10"], epilogue_scene_path):
+			ScreenManager.go(epilogue_scene_path)
 		return
 
 	# No epilogue scene yet: fade back in and let the player wander.
@@ -1223,7 +1237,7 @@ func _finish_release() -> void:
 	if player and "is_frozen" in player:
 		player.is_frozen = false
 	if item_toast:
-		item_toast.show_item("All four snow leopards are free!", 3, 3.5)
+		item_toast.show_item(DialogueLoader.toast("sanctuary_leopards_free"), 3, 3.5)
 
 
 # --- Act III: night visit to Chomolung's pen (novella chapter 14) ---
@@ -1283,7 +1297,7 @@ func _on_pen_trigger_entered(body: Node) -> void:
 		if bool(GameState.ledger_sent_to_tenzin):
 			_start_goodnight()
 		else:
-			_night_turn_back("Send the ledger to Dr. Tenzin first. The fax is in Ranger HQ.")
+			_night_turn_back(DialogueLoader.toast("sanctuary_fax_first"))
 		return
 	if not _pen_night or _pen_scene_active or is_transitioning:
 		return
@@ -1312,6 +1326,11 @@ func _on_pen_trigger_entered(body: Node) -> void:
 func _end_pen_night() -> void:
 	GameState.chomolung_pen_visited = true
 	_pen_night = false
+	# Night 6: two pages in bed (Day 8 night, then the short "late" one); wake in the room.
+	if not GameState.nights_written.has("day8_late"):
+		is_transitioning = true
+		GameState.send_to_bed(["day8_night", "day8_late"], "", "Morning. The crew is waiting in the Clinic.")
+		return
 	var layer := CanvasLayer.new()
 	layer.layer = 25
 	add_child(layer)
@@ -1342,7 +1361,7 @@ func _end_pen_night() -> void:
 	if player and "is_frozen" in player:
 		player.is_frozen = false
 	if item_toast:
-		item_toast.show_item("Morning. The crew is waiting in the Clinic.", 3, 3.0)
+		item_toast.show_item(DialogueLoader.toast("sanctuary_crew_waiting"), 3, 3.0)
 	GameState.autosave()
 
 
@@ -1369,7 +1388,7 @@ func _start_road_snack() -> void:
 
 func _finish_road_snack() -> void:
 	if item_toast:
-		item_toast.show_item("Got Tea and Flatbread!", 3, 2.8, GameState.get_item_icon("tea_flatbread"))
+		item_toast.show_item(DialogueLoader.toast("got_tea_and_flatbread"), 3, 2.8, GameState.get_item_icon("tea_flatbread"))
 	_freeze_player(false)
 	await _walk_npc(nima_npc, 5, _nima_home, 1.1)
 	_set_sheet_frame(_sprite_of(nima_npc), 5, 0)
@@ -1549,6 +1568,20 @@ func _walk_npc(npc: Node2D, row: int, to: Vector2, time: float) -> void:
 var _bedtime_told := ""
 
 
+var _pens_night_pending := false # the pens talk just ended: Night 5 next
+
+
+## Night 4: home from the Ridge with Kanchen; Day 4 in bed before the goat footage.
+func _night4_due() -> bool:
+	return bool(GameState.kanchen_rescued) and not bool(GameState.act2_planting_cutscene_done) \
+		and not bool(GameState.tainted_bait_collected) and not GameState.nights_written.has("day4_night")
+
+
+func _go_to_bed(ids: Array, next_scene: String, morning: String) -> void:
+	if not GameState.send_to_bed(ids, next_scene, morning):
+		is_transitioning = false
+
+
 func _check_bedtime(delay: float = 0.4) -> void:
 	await get_tree().create_timer(delay).timeout
 	if not is_inside_tree() or is_transitioning or _pen_night or _release_active:
@@ -1561,4 +1594,4 @@ func _check_bedtime(delay: float = 0.4) -> void:
 		return
 	_bedtime_told = entry_id
 	if item_toast:
-		item_toast.show_item(str(entry.get("rest_toast", "The sun's going down. Time to rest.")), 3, 3.0)
+		item_toast.show_item(str(entry.get("rest_toast", DialogueLoader.toast("rest_default"))), 3, 3.0)

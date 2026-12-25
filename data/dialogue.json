@@ -1,2201 +1,2291 @@
 {
-	"prologue_letter": [
-		{
-			"speaker": "",
-			"event": "show_letter_popup",
-			"text": "Official Letter — Sagarmatha Valley Sanctuary, Nepal: 'Dear <player>, congratulations! Your semester abroad application has been accepted.'"
-		},
-		{
-			"speaker": "",
-			"text": "'You will study Animal Conservation in the field under Dr. Maya Tamang. Pack your boots, the semester starts in the Himalayas!'"
-		},
-		{
-			"speaker": "<player>:",
-			"event": "close_letter_popup",
-			"text": "I actually got in! Twelve weeks in Nepal studying real snow leopards instead of sitting in a lecture hall!"
-		}
-	],
-	"prologue_call_home": [
-		{
-			"speaker": "",
-			"text": "RING... <player> calls Mama first.",
-			"sfx": "phone_ring"
-		},
-		{
-			"speaker": "Mama (Phone):",
-			"text": "<player>? Is everything okay?"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Mama, I got in. I'm going to Nepal!"
-		},
-		{
-			"speaker": "Mama (Phone):",
-			"text": "...I'm not crying. Okay, maybe a little. It's a happy cry."
-		},
-		{
-			"speaker": "Mama (Phone):",
-			"text": "Call every Sunday. And send pictures. Not just of cats. Of you, too. So I know you're okay."
-		},
-		{
-			"speaker": "Mama (Phone):",
-			"text": "I'm so proud of you, baby. Go see your snow leopards."
-		},
-		{
-			"speaker": "",
-			"text": "RING... RING... RING... RING... RING... Papa picks up on the fifth ring, like always.",
-			"sfx": "phone_ring"
-		},
-		{
-			"speaker": "Papa (Phone):",
-			"text": "<player>-bear! What's wrong?"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Nothing's wrong! Papa, I'm going to Nepal!"
-		},
-		{
-			"speaker": "Papa (Phone):",
-			"text": "The snow leopard place? They picked you? Well, of course they did. You've loved those cats since you were six."
-		},
-		{
-			"speaker": "Gaga (Phone):",
-			"text": "Is that <player>? Let me say hi! Hello, sweet <g:girl|boy>! I love you! I love you so much!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "I love you too, Gaga!"
-		},
-		{
-			"speaker": "Gaga (Phone):",
-			"text": "Wear a hat up there. Two hats."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Two hats. I promise."
-		},
-		{
-			"speaker": "Papa (Phone):",
-			"text": "And bring my old binoculars. The best animals are the ones that don't want to be seen."
-		}
-	],
-	"prologue_flight": [
-		{
-			"music": "journey",
-			"speaker": "",
-			"event": "fly_plane",
-			"text": "Two weeks later, a small mountain plane carries <player> over the clouds toward the towering peaks of the Himalayas..."
-		}
-	],
-	"prologue_jeep_arrival": [
-		{
-			"speaker": "",
-			"event": "drive_jeep",
-			"text": "After a bumpy ride up the valley road, the Sanctuary's 4x4 Jeep pulls up to the wooden entrance gate."
-		},
-		{
-			"speaker": "<player>:",
-			"event": "rory_exits_jeep",
-			"text": "Whoa... look at those mountains. I'm really here!"
-		},
-		{
-			"speaker": "",
-			"event": "honk_horn",
-			"text": "BEEP-BEEP! The driver taps the Jeep's horn outside the Clinic."
-		}
-	],
-	"act1_arrival_maya": [
-		{
-			"music": "sanctuary",
-			"speaker": "Dr. Maya:",
-			"event": "maya_approaches",
-			"text": "You must be <player>! Welcome to Sagarmatha Valley Sanctuary. I'm Dr. Maya Tamang, I'm glad you survived the Jeep ride!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Thanks for having me, Dr. Maya! How many snow leopards do you have living in the Sanctuary right now?"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Zero—and hopefully we can keep it that way! Our enclosures are strictly a temporary hospital, not a permanent home."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Really? Wouldn't the leopards be safer staying here behind fences where poachers can't reach them?"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Well, they're wild animals, <player>. If we lock them away, it hurts their chances in successfully living in the wild."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Our job is to heal injured cats, clear illegal snares, and return them to the mountains."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"event": "give_logbook",
-			"text": "Take this Field Logbook. Use it to record paw prints, camera photos, and every leopard we help."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "<player>, walk around to get your bearings and then come see me in the clinic, we have much to discuss!"
-		}
-	],
-	"greet_pemba_maya_looking": [
-		{
-			"speaker": "Pemba:",
-			"text": "Hi, <player>, I heard Dr. Maya is looking for you."
-		}
-	],
-	"greet_dorje_maya_looking": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Hello, <player>, Dr. Maya is looking for you. Come see me later!"
-		}
-	],
-	"greet_nima_maya_looking": [
-		{
-			"speaker": "Nima:",
-			"text": "Oh Hello, sweet <player>, Dr. Maya is looking for you! Welcome to the Sanctuary. I'm Nima."
-		}
-	],
-	"act1_meet_pemba": [
-		{
-			"speaker": "Pemba:",
-			"event": "pemba_jogs_over",
-			"text": "Hold up, new recruit! I'm Pemba—I run our solar trail cameras and build our non-lethal field gear."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Our cameras in the Pine Foothills went dark this morning. Someone has been tampering with the ridge trails."
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "give_bait",
-			"text": "Take a pouch of my homemade Alpine Bait before you head up. Snow leopards can't resist the scent!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Awesome! So if I spot one, I just walk right up and offer it some?"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Whoa, slow down! They're super shy. Toss bait near fresh tracks, duck behind a boulder, and wait."
-		}
-	],
-	"act1_meet_nima": [
-		{
-			"speaker": "Nima:",
-			"text": "Welcome to the valley, <player>! I'm Nima—I care for the Sanctuary courtyard and keep our supply pantry stocked."
-		},
-		{
-			"speaker": "Nima:",
-			"event": "refill_bait",
-			"text": "Whenever you run low on Alpine Bait or need a warm cup of tea, stop by and see me."
-		}
-	],
-	"clinic_maya_act1_brief": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Welcome to the Sanctuary clinic, <player>! Elder Dorje found fresh tracks of a young leopard in the Pine Foothills. If it's hurt, bring it straight back here."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Remember: we treat injured leopards and clear snares so they can return safely to the mountain ridges."
-		}
-	],
-	"act1_intro_maya": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Hi, <player>: introduce yourself around the Sanctuary and meet Pemba and Nima."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "It's important you get to know everyone. We work together to keep the sanctuary safe."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"event": "start_assignment_1",
-			"text": "Once you've said hello to everyone, head toward the north trail where Elder Dorje is keeping watch."
-		}
-	],
-	"act1_intro_pemba": [
-		{
-			"speaker": "Pemba:",
-			"event": "give_bait",
-			"text": "I'm Pemba! I run the solar trail cameras and mix Alpine Bait for shy snow leopards."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Cameras in the Pine Foothills went quiet recently, so keep an eye out when you patrol."
-		}
-	],
-	"act1_intro_nima": [
-		{
-			"speaker": "Nima:",
-			"event": "refill_bait",
-			"text": "Welcome, <player>! I'm Nima—I look after the courtyard and keep your Alpine Bait topped off."
-		},
-		{
-			"speaker": "Nima:",
-			"text": "Don't rush the mountain. A calm ranger notices what others miss."
-		}
-	],
-	"act1_intro_dorje": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "So you're the new student ranger. Forty winters on these peaks taught me to read every track."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "I've heard quiet rumblings of the Frost Syndicate sneaking near Rhododendron Ridge."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Focus on the foothills first, <player>, but keep your eyes open—trouble has a way of climbing higher."
-		}
-	],
-	"act1_meet_dorje": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Easy on the loose gravel, young ranger. Heavy boots scare off the wildlife long before you ever see it."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Walk like this: heel, roll, toe. As if the ground is asleep and you don't want to wake it."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Sorry! You must be Elder Dorje. Dr. Maya sent me up to check on the offline trail cameras."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "I've tracked these valleys for forty winters, <player>, and I don't like what I found near the ridge."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Poachers from the Frost Syndicate snuck into the foothills and left a wire snare right along a leopard trail."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "A snare?! Is there a snow leopard nearby right now?"
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Fresh juvenile tracks lead toward the pine clearing. Clear that trap first, then stay low behind the boulders."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "A snow leopard belongs free on the snow—never in a poacher's cage. Show me you have the patience to help."
-		}
-	],
-	"foothills_dorje_reminder": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Careful on the ridge, <player>. Disarm that wire snare up the trail, then place Alpine Bait near the fresh tracks."
-		}
-	],
-	"foothills_camera_checked": [
-		{
-			"speaker": "<player>:",
-			"text": "The solar trail camera's sensor cable has been cleanly severed. The Frost Syndicate didn't want anyone watching this trail."
-		},
-		{
-			"speaker": "",
-			"text": "<player> unstraps the broken camera and straps one of Pemba's spares to the tree. Strap around the tree. Lens toward the trail. Green button. The little light blinks green."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Got you. Keep watching."
-		}
-	],
-	"act1_snare_disarmed": [
-		{
-			"speaker": "<player>:",
-			"text": "Got it! That wire snare is dismantled. Now to place some Alpine Bait near the tracks and step back."
-		}
-	],
-	"act1_find_snowdrop": [
-		{
-			"music": "stealth",
-			"speaker": "<player>:",
-			"text": "(Whispering) There she is... Just a young leopard, keeping close to the rocks beside that wire snare!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "(Whispering) If I disarm the snare and set down some Alpine Bait, she might come closer."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "(Whispering) Wait... she's not putting any weight on her front left paw. She's hurt. That's why she's staying so still."
-		}
-	],
-	"act1_act_end": [
-		{
-			"stinger": "sting_rescue",
-			"music": "foothills",
-			"speaker": "",
-			"event": "capture_snowdrop",
-			"text": "The young leopard followed the scent of Alpine Bait, limped inside, and Elder Dorje swung the padded carrier's door shut. Click!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "We got her! Does she have a name?"
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Not yet. You found her. You name her."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Snowdrop. Like the little white flowers in Gaga's garden that push up through the snow."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Don't worry, Snowdrop. Dr. Maya will check you over back at the Sanctuary."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Well done, <player>. You moved like a shadow and kept your cool. The valley is safer because of you."
-		}
-	],
-	"clinic_maya_act1_complete": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "I just finished examining Snowdrop out in the enclosure, <player>. Her paw is bruised from the wire snare, but her vitals are steady."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "She looked so relieved once she was safely inside the fence. At least she's protected from poachers now."
-		},
-		{
-			"speaker": "",
-			"text": "Dr. Maya watches Snowdrop through the window for a long moment, as if she might agree."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "She is safe for now—and she'll rest well here while she heals. Still, what worries me most isn't just the snares."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Elder Dorje's ridge reports and Pemba's camera logs point to something worse: more snow leopards higher up on Rhododendron Ridge are showing signs of sickness and toxin exposure."
-		},
-		{
-			"stinger": "sting_act_clear",
-			"speaker": "Dr. Maya:",
-			"event": "complete_act1",
-			"text": "Get some rest tonight, <player>. Tomorrow morning, we're opening the upper ridge trail to investigate."
-		}
-	],
-	"clinic_maya_act2_brief": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Thank you, <player>, for saving Snowdrop! She's resting comfortably in the recovery pen now."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "But there's more trouble. Pemba's new camera on the north trail caught boot prints last night. Not ours. And two more cameras on the lower trail went dark."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Go back up to the Pine Foothills with Pemba and find out who's doing this, before they set any more snares!"
-		}
-	],
-	"act2_foothills_syndicate": [
-		{
-			"stinger": "sting_syndicate",
-			"music": "syndicate",
-			"speaker": "Scout Vex:",
-			"text": "Hurry up, Lina! Plant these snares in the snow before the Sanctuary rangers come back through."
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "pemba_yells_at_syndicate",
-			"text": "HEY! Freeze right there! Step away from those snares!"
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "Gah! A ranger! Run, Vex—watch out! OOF!"
-		},
-		{
-			"speaker": "",
-			"event": "syndicate_bump_and_flee",
-			"text": "BONK! Startled by Pemba's shout, Vex and Lina scramble backward straight into each other before bolting up the ridge!"
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Ow, my head! Forget the snares—head for Rhododendron Ridge!"
-		},
-		{
-			"speaker": "",
-			"text": "<player> and Pemba pull up every snare in the clearing. There are six of them. Six loops of wire that could have caught six leopards."
-		},
-		{
-			"music": "foothills",
-			"speaker": "Pemba:",
-			"event": "foothills_syndicate_reported",
-			"text": "They bolted straight up toward the upper ridge! We need to get back to the clinic and let Dr. Maya and Dorje know."
-		}
-	],
-	"act2_clinic_debrief": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "So those Frost Syndicate poachers fled up to Rhododendron Ridge. That's bad news, <player>."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "More snow leopards roam the high cliffs up there. Check Pemba's night-vision trail camera footage to locate Kanchen."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Heavy snow squalls are blanketing Rhododendron Ridge right now—you won't be able to see a foot in front of you!"
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "give_thermal_goggles",
-			"text": "Take my Thermal Goggles. Flip them on up on the ridge to cut through the whiteout and spot warm tracks."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "And Kanchen's way too big for Snowdrop's carrier. Take this rope, tie it to the sled in the Shed, and haul the big enclosure up.",
-			"event": "give_rope"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Check the night-vision monitor in Ranger HQ first, <player>, then bring Kanchen down safely."
-		}
-	],
-	"ridge_heavy_snow_blocked": [
-		{
-			"speaker": "<player>:",
-			"text": "The snowstorm on Rhododendron Ridge is a complete whiteout! I need Pemba's Thermal Goggles before heading up."
-		}
-	],
-	"act2_hq_camera_kanchen": [
-		{
-			"speaker": "Pemba:",
-			"text": "She's old, but she works. Mostly. One camera at a time... CAM 1, CAM 2... come on, big guy. Where are you?"
-		},
-		{
-			"speaker": "",
-			"event": "show_kanchen_footage",
-			"text": "Night-Vision Camera #3 — Rhododendron Ridge: An adult snow leopard prowls along the rocky upper ledges."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "That's Kanchen! And look in the corner of the frame—a second smaller heat signature is moving in the grass."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Got the coordinates! With my Thermal Goggles ready, I'm heading up to Rhododendron Ridge."
-		}
-	],
-	"act2_kanchen_bait_missed": [
-		{
-			"speaker": "",
-			"text": "Kanchen crept out from the rocks, snatched the Alpine Bait in one bite, and darted away before entering the portable enclosure!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Too quick! He ate the bait without stepping inside the carrier—I'll set another bait and try again."
-		}
-	],
-	"act2_kanchen_rescued": [
-		{
-			"stinger": "sting_rescue",
-			"music": "ridge",
-			"speaker": "",
-			"event": "capture_kanchen",
-			"text": "Click! Kanchen followed the Alpine Bait all the way inside the padded portable enclosure!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Got him! Kanchen is secure in the carrier. Easy, big guy—you're going somewhere safe."
-		}
-	],
-	"act2_sora_toxin_found": [
-		{
-			"music": "somber",
-			"speaker": "<player>:",
-			"text": "There's Sora! Wait... she's collapsed in the snow beside purple-stained meat!"
-		},
-		{
-			"speaker": "<player>:",
-			"event": "collect_tainted_bait",
-			"text": "The Frost Syndicate laced this bait with a toxin! Let's bag the sample and rush Sora to Dr. Maya!"
-		},
-		{
-			"speaker": "",
-			"text": "Snagged on a boulder: an empty bait bag with a paper tag. And lying in the snow, a soggy, chewed corner of a map: '...CIER PA...'"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Hoofprints... drag marks... a chewed map? ...Don't ask. Just bag it."
-		}
-	],
-	"act2_maya_kathmandu_brief": [
-		{
-			"music": "urgent",
-			"speaker": "Dr. Maya:",
-			"text": "It's a fast-acting sedative toxin, <player>. Sora's temperature is dropping—and my clinic doesn't stock the antitoxin."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Look at the shipping tag on that bait bag: 'Summit Supply Drop — Glacier Pass.' They built a hidden camp near the Summit!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "And this was lying in the snow. A corner of their map. '...CIER PA...'"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Glacier Pass. Where did you get that?"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Don't ask."
-		},
-		{
-			"speaker": "",
-			"event": "call_dr_tenzin",
-			"text": "RING... RING... Dr. Maya dials her clinic phone on speaker.",
-			"sfx": "phone_ring"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Dr. Tenzin, it's Maya at Sagarmatha! We have an adult snow leopard with synthetic sedative poisoning—do you have antitoxin in stock?"
-		},
-		{
-			"speaker": "Dr. Tenzin (Phone):",
-			"text": "Yes, Maya—two chilled vials left at my Kathmandu pharmacy! How soon can someone get here?"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"event": "unlock_kathmandu_jeep",
-			"text": "<player> is leaving in our Jeep right now. Hurry, <player>—drive into Kathmandu and bring back that serum. Sora doesn't have much time!"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "I'll keep her warm. I'll watch her heart and her breathing every minute. Go, <player>. Dr. Tenzin is waiting."
-		}
-	],
-	"act2_kathmandu_arrival": [
-		{
-			"speaker": "",
-			"event": "drive_jeep_kathmandu",
-			"text": "Down from the snowy peaks, the Sanctuary 4x4 Jeep rolls past fluttering prayer flags into Kathmandu Plaza."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Made it to town! Dr. Tenzin's pharmacy is right across the plaza—no time to waste!"
-		}
-	],
-	"kathmandu_npc_krishna": [
-		{
-			"speaker": "Krishna Dai:",
-			"text": "Namaste! Welcome to the old square. Come back for a cup of tea when your work is done."
-		}
-	],
-	"kathmandu_npc_sabitri": [
-		{
-			"speaker": "Sabitri Didi:",
-			"text": "Namaste. The prayer flags carry their blessings on the wind, high into the mountains."
-		},
-		{
-			"speaker": "Sabitri Didi:",
-			"event": "give_prayer_flags",
-			"text": "Here, take a little string of them. Carry them all the way up."
-		}
-	],
-	"kathmandu_npc_haribaba": [
-		{
-			"speaker": "Hari Baba:",
-			"text": "Namaste, child. Walk with a calm heart. The mountains keep their own time."
-		}
-	],
-	"kathmandu_npc_asha": [
-		{
-			"speaker": "Asha:",
-			"text": "Namaste! Are you a real ranger? Have you ever seen a snow leopard?"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "I'm a student ranger. And yes, I've seen three! One of them is sick, so I have to hurry."
-		},
-		{
-			"speaker": "Asha:",
-			"text": "Then go! Run!"
-		}
-	],
-	"kathmandu_npc_bikash": [
-		{
-			"speaker": "Bikash:",
-			"text": "Namaste! Asha says snow leopards are the ghosts of the mountains!"
-		}
-	],
-	"kathmandu_npc_kids_after_serum": [
-		{
-			"speaker": "Bikash:",
-			"text": "Did you get the medicine? What are their names?"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Snowdrop, Kanchen and Sora. Snowdrop has giant paws, Kanchen stole my bait, and Sora is the one who needs this."
-		},
-		{
-			"speaker": "Bikash:",
-			"text": "Ghosts of the mountains..."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Ghosts of the mountains. Wish her luck!"
-		}
-	],
-	"act2_tenzin_pharmacy": [
-		{
-			"speaker": "Dr. Tenzin:",
-			"text": "You must be <player> from Sagarmatha Sanctuary! Dr. Maya told me how urgent this is."
-		},
-		{
-			"speaker": "Dr. Tenzin:",
-			"event": "give_sora_antidote",
-			"text": "Here is the Himalayan Antitoxin Serum—keep the cooler upright and get it straight back to Sora!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Thank you, Dr. Tenzin! Heading right back to the Jeep!"
-		}
-	],
-	"act2_maya_sora_healed": [
-		{
-			"stinger": "sting_healed",
-			"music": "indoors",
-			"speaker": "Dr. Maya:",
-			"event": "heal_sora",
-			"text": "Just in time, <player>! The antitoxin is already clearing the poison—Sora is resting safely beside Kanchen."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Now we know where the Frost Syndicate is hiding. Next, we head toward their hidden camp near the Summit!"
-		},
-		{
-			"speaker": "",
-			"text": "In the enclosure, Snowdrop walks the fence line, back and forth. Kanchen stares up at the Ridge."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "They do that all day. Snowdrop's been pacing since her paw healed."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "But they're safe in there. Nobody can poison them in there."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "...Safe isn't the same as happy."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Three snow leopards in one week. Every time I open that gate, I wonder if I'm sending one back to a snare."
-		}
-	],
-	"act2_check_hq_footage": [
-		{
-			"speaker": "Pemba:",
-			"text": "You've got the Thermal Goggles ready to go, <player>—head over to Ranger HQ and check the night-vision camera footage!"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Once you spot Kanchen on the monitor in Ranger HQ, take the north trail up to Rhododendron Ridge."
-		}
-	],
-	"act2_sanctuary_pemba": [
-		{
-			"speaker": "Pemba:",
-			"text": "Good seeing you back at base, <player>! Snowdrop is resting comfortably thanks to you."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Take a breather and walk around the Sanctuary—enjoy the quiet before we head higher up the mountain."
-		}
-	],
-	"act2_sanctuary_dorje": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "You handled yourself well in the Pine Foothills, <player>."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Take some time to walk the Sanctuary grounds and explore—the higher ridges will test everything you've learned."
-		}
-	],
-	"act2_sanctuary_nima": [
-		{
-			"speaker": "Nima:",
-			"event": "refill_bait",
-			"text": "Welcome back, <player>! I topped off your Alpine Bait pouch—take a nice stroll around the Sanctuary while the mountain air is calm."
-		}
-	],
-	"act2_post_cutscene_pemba": [
-		{
-			"speaker": "Pemba:",
-			"text": "Those Frost Syndicate trackers didn't waste any time after nightfall, <player>."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Check in with Dr. Maya inside the Clinic so we can plan our move up toward Rhododendron Ridge."
-		}
-	],
-	"act2_maya_radio_return": [
-		{
-			"speaker": "",
-			"text": "KSSHHK! The radio on <player>'s pack crackles to life."
-		},
-		{
-			"speaker": "Dr. Maya (Radio):",
-			"text": "<player>, come in! Pemba just spotted Frost Syndicate agents moving across the Ridge."
-		},
-		{
-			"speaker": "Dr. Maya (Radio):",
-			"text": "Bring Kanchen down and come straight back to the Clinic. Do NOT go after them alone!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Copy that, Dr. Maya. Heading back now!"
-		}
-	],
-	"act2_ridge_planting_cutscene": [
-		{
-			"stinger": "sting_syndicate",
-			"music": "syndicate",
-			"speaker": "",
-			"event": "show_meanwhile_caption",
-			"text": "Meanwhile, high on Rhododendron Ridge..."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Pull, Lina! PULL! Our camp is at Glacier Pass, not halfway up this hill!"
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "I AM pulling! Bakhra just... sat down. Again."
-		},
-		{
-			"stinger": "sting_bakhra",
-			"speaker": "Bakhra:",
-			"event": "goat_digs_in",
-			"text": "Mehhhh."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Fine. Drop the purple bait here while His Majesty rests. Gloves on—don't touch it with your bare hands."
-		},
-		{
-			"speaker": "Scout Lina:",
-			"event": "lina_plants_bait",
-			"text": "One extra-strength snack, served on a rock. Any cat that eats this will be napping by sundown."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Then we scoop up that Sora cat—and the big one, Chomolung. Two snow leopards! The Boss will finally be impressed."
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "The Boss said 'impressed' last time too. Then we had to haul the generator up here."
-		},
-		{
-			"speaker": "",
-			"event": "goat_eats_map",
-			"text": "CRUNCH. CRUNCH. Bakhra is eating the trail map."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "NO! That's our only map to the—Bakhra, spit it out!"
-		},
-		{
-			"speaker": "Bakhra:",
-			"text": "Mehhhh."
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "...I think he knows the way, Vex. Look, he's walking now."
-		},
-		{
-			"speaker": "",
-			"event": "goat_drags_syndicate",
-			"text": "Bakhra bolts uphill toward Glacier Pass, dragging Vex and Lina face-first through a snowdrift."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "OW! Slow down, you ridiculous animal! OWWW!"
-		}
-	],
-	"act2_clinic_pemba_bait_report": [
-		{
-			"music": "indoors",
-			"speaker": "Dr. Maya:",
-			"text": "Good morning, <player>! Kanchen is settled in beside Snowdrop. This morning he licked her ear like a big brother, and she swatted him on the nose."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Bad news, though. My ridge camera caught something last night. <player>, you need to see this. Now."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Go with Pemba to Ranger HQ. Quickly."
-		}
-	],
-	"act2_maya_find_sora": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Sora is still out there on the Ridge, <player>. Thermal Goggles on, stay low, and hurry!"
-		}
-	],
-	"act2_pemba_find_sora": [
-		{
-			"speaker": "Pemba:",
-			"text": "My camera last pinged her on the middle ledge of the Ridge, near the lone pine. Goggles on, <player>!"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "And if you see a goat eating paper... just keep walking."
-		}
-	],
-	"act2_pemba_kathmandu": [
-		{
-			"speaker": "Pemba:",
-			"text": "I'll keep Sora warm and watch her vitals. Take the Jeep to Kathmandu, <player>. Dr. Tenzin is waiting!"
-		}
-	],
-	"act3_bakhra_cutscene": [
-		{
-			"stinger": "sting_syndicate",
-			"music": "syndicate",
-			"speaker": "Boss (Radio):",
-			"text": "Vex. Lina. The old leopard—Chomolung—is denned below the summit. Bring him in before the blizzard hits."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Easy. Lina, hand me the map. His den's somewhere along this cliff."
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "About the map, Vex... the goat ate it."
-		},
-		{
-			"speaker": "",
-			"text": "Bakhra chews thoughtfully. A soggy corner of paper pokes out of his mouth."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"event": "bakhra_spins",
-			"text": "BAKHRA! Grab him, Lina!"
-		},
-		{
-			"speaker": "",
-			"text": "Bakhra spins in a full circle as Vex and Lina lunge from both sides—BONK!"
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "Ow! Not again!"
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Forget the map. See those fresh tracks? That cave is the den. Quiet now..."
-		},
-		{
-			"speaker": "",
-			"event": "syndicate_enter_den",
-			"text": "Vex and Lina tiptoe into the cave. Bakhra trots in right behind them."
-		},
-		{
-			"stinger": "sting_bakhra",
-			"speaker": "Bakhra:",
-			"event": "bakhra_bleats",
-			"text": "MEEEEEHHH!"
-		},
-		{
-			"speaker": "",
-			"event": "den_roar",
-			"text": "From deep inside the cave: a startled, thundering ROAR."
-		},
-		{
-			"speaker": "Scout Lina:",
-			"event": "syndicate_run_out",
-			"text": "RUUUN!"
-		},
-		{
-			"speaker": "",
-			"text": "Vex and Lina tear out of the den and scramble up the mountain. Somewhere behind the cliff, a big grey shape bolts into the rising storm."
-		},
-		{
-			"speaker": "",
-			"text": "A moment later, Bakhra strolls out of the cave. Still chewing."
-		},
-		{
-			"speaker": "Boss (Radio):",
-			"text": "...Vex? Lina? Report."
-		},
-		{
-			"music": "glacier_pass",
-			"speaker": "Scout Vex:",
-			"text": "Change... of plans... Boss. Heading... back to camp."
-		}
-	],
-	"act3_pass_after_cutscene": [
-		{
-			"speaker": "<player>:",
-			"text": "Was that a goat bleating... and then a snow leopard's roar? It echoed all the way down the pass."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Whatever happened up there, the Frost Syndicate camp must be close. I'll keep heading north."
-		}
-	],
-	"act3_blizzard_blocked": [
-		{
-			"speaker": "<player>:",
-			"text": "It's a total whiteout up here! I can't go any farther without Pemba's Thermal Goggles."
-		}
-	],
-	"act3_chomolung_found": [
-		{
-			"speaker": "<player>:",
-			"text": "(Whispering) There he is—Chomolung! He's favoring his front paw... and he won't let me anywhere near him."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "(Whispering) I'll set the Alpine Bait by the carrier, then stay hidden behind that boulder."
-		}
-	],
-	"act3_chomolung_rescued": [
-		{
-			"stinger": "sting_rescue",
-			"speaker": "",
-			"event": "capture_chomolung",
-			"text": "Chomolung limps out of the snow, sniffs the Alpine Bait, and steps calmly into the padded carrier."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Easy, big guy. Dr. Maya will take care of that paw."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Pemba, it's <player>. I've got him."
-		},
-		{
-			"speaker": "Pemba (Radio):",
-			"text": "YOU GOT HIM? The park rangers just got here for Vex and Lina. I'm coming down to help you. Don't move!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Wasn't planning on it."
-		},
-		{
-			"music": "glacier_pass",
-			"speaker": "",
-			"event": "blizzard_clears",
-			"text": "The wind drops. Through the thinning snow, the trail back down the mountain appears."
-		}
-	],
-	"act3_night_return": [
-		{
-			"speaker": "",
-			"text": "It's dark by the time <player> and Pemba haul the sled through the gate. Dr. Maya, Nima and Elder Dorje are waiting with flashlights."
-		},
-		{
-			"speaker": "",
-			"text": "When Elder Dorje sees the gray shape in the carrier, with its notched ear, he stops walking. He stands there for a long time, leaning on his stick, saying nothing at all."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "I can't sleep yet. I want to check on Chomolung first."
-		}
-	],
-	"act3_pen_visit": [
-		{
-			"speaker": "",
-			"text": "Frost covers the fence wire like sugar. For the first time, every enclosure behind the clinic has a snow leopard in it."
-		},
-		{
-			"speaker": "",
-			"text": "Snowdrop walks the fence line, back and forth. At the gate she stops and presses her nose to the wire."
-		},
-		{
-			"speaker": "",
-			"text": "Kanchen sits up on his rock, staring at the dark Ridge. Sora lies as close to him as she can get, watching the same thing."
-		},
-		{
-			"speaker": "",
-			"text": "In the last pen, Chomolung lies in the straw with his bandaged paw stretched out. The notched ear. The white whiskers. He looks very old."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "The snare. The purple bait. A cage at the summit with your name on it. They came for you twice."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "You're safe in there. Nobody can reach you behind this fence."
-		},
-		{
-			"speaker": "",
-			"text": "Chomolung opens one pale eye. He doesn't look at <player>. He looks past <g:her|him>, up at the mountains."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "So why does it feel so wrong?"
-		}
-	],
-	"act3_camp_arrival": [
-		{
-			"speaker": "Pemba:",
-			"text": "Made it, <player>! I came up the trail right behind you."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "The camp's empty... Vex and Lina must still be out on the mountain."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Without their map, they could be lost for hours. I'll keep watch on the trail."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "You shut this camp down: open those cages, disarm the snares, kill the generator, and grab anything that proves who's behind all this."
-		}
-	],
-	"act3_ledger_found": [
-		{
-			"speaker": "",
-			"event": "give_ledger_and_keys",
-			"text": "On top of the crate: a battered ledger stamped with a snowflake-and-claw logo, and a ring of iron cage keys."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Supply drops, payments, every leopard they've tracked... this ledger is proof of everything. And these keys should open those cages."
-		}
-	],
-	"act3_radio_log": [
-		{
-			"speaker": "",
-			"event": "give_radio_log",
-			"text": "The radio crackles with static. A log sheet is clipped beside it: \"BOSS ORDERS: capture Chomolung before the storm.\""
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Their orders, in writing. Dr. Tenzin will want to see this."
-		}
-	],
-	"act3_cage_locked": [
-		{
-			"speaker": "<player>:",
-			"text": "Padlocked tight. The keys have to be somewhere in this camp."
-		}
-	],
-	"act3_cage_open_marmot": [
-		{
-			"speaker": "",
-			"text": "The cage's cardboard sign reads: \"SNOW LEOPARD #1 (SMALL?)\""
-		},
-		{
-			"speaker": "",
-			"event": "cage_opened",
-			"text": "Click! A very fat, very angry marmot whistles at you and dives into a burrow."
-		}
-	],
-	"act3_cage_open_yak": [
-		{
-			"speaker": "",
-			"text": "The cage's cardboard sign reads: \"SNOW LEOPARD #2 (THE BIG ONE!!! CHOMOLUNG???)\""
-		},
-		{
-			"speaker": "",
-			"event": "cage_opened",
-			"text": "Click! A young yak backs out very slowly, one fluffy hip at a time, still chewing."
-		}
-	],
-	"act3_cages_all_open": [
-		{
-			"speaker": "<player>:",
-			"text": "Two cages, zero snow leopards... one very angry marmot and one yak. The Frost Syndicate is really bad at this."
-		}
-	],
-	"act3_camp_pemba": [
-		{
-			"speaker": "Pemba:",
-			"text": "I've got the trail covered, <player>. Check your Field Logbook to see what's left."
-		}
-	],
-	"act3_camp_return": [
-		{
-			"speaker": "<player>:",
-			"text": "That's everything. No more cages, no more snares. This camp is finished."
-		},
-		{
-			"stinger": "sting_syndicate",
-			"music": "syndicate",
-			"speaker": "",
-			"event": "syndicate_return",
-			"text": "Crunch... crunch... footsteps in the snow. Two tired figures trudge into camp."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Two HOURS walking in circles, because SOMEONE let the goat eat the map—"
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "...Vex. Look at the camp."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "The cages are open... the generator's off... WHO DID THIS?!"
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "pemba_blocks",
-			"text": "HEY! Freeze right there!"
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "Not HIM again! RUN!"
-		},
-		{
-			"speaker": "",
-			"event": "syndicate_bonk",
-			"text": "Vex spins left. Lina spins right. BONK!"
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Ow! Lina, you were supposed to go the OTHER left!"
-		},
-		{
-			"stinger": "sting_bakhra",
-			"speaker": "",
-			"event": "bakhra_charge",
-			"text": "MEEEEHHH! Bakhra barrels into camp and bumps them both—straight into a snowbank."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "Mmmph... I really hate that goat."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Ranger Station, this is Pemba at the summit. Two Frost Syndicate poachers in custody—plus one very helpful goat."
-		},
-		{
-			"speaker": "Boss (Radio):",
-			"text": "...Vex? Lina? Report."
-		},
-		{
-			"speaker": "",
-			"text": "Nobody answers. Pemba switches off the Syndicate radio."
-		},
-		{
-			"music": "blizzard",
-			"speaker": "",
-			"event": "storm_rolls_in",
-			"text": "A freezing gust tears across the camp. Snow starts whipping sideways."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "<player>, a blizzard's rolling over the pass—fast. And look: fresh tracks heading down into it."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Uneven... he's limping. It's Chomolung. I'll keep these two put until the park rangers get here."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Thermal Goggles on. Go find him!"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "On my way!"
-		}
-	],
-	"act3_camp_arrest": [
-		{
-			"music": "syndicate",
-			"stinger": "sting_syndicate",
-			"speaker": "",
-			"event": "show_meanwhile_caption",
-			"text": "Meanwhile, back at the Summit Camp..."
-		},
-		{
-			"speaker": "",
-			"event": "rangers_arrive",
-			"text": "Boots crunch up the trail. Three park rangers in green jackets march into camp."
-		},
-		{
-			"speaker": "Ranger Captain Gurung:",
-			"text": "Pemba! We got your call. Where are these famous poachers?"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Sitting on that crate. Dripping. Try not to step on the goat."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "We want a lawyer. And a towel. And a different goat."
-		},
-		{
-			"speaker": "Ranger Captain Gurung:",
-			"event": "cuff_vex_lina",
-			"text": "Scout Vex and Scout Lina of the Frost Syndicate, you are under arrest for illegal trapping and poisoning of protected wildlife."
-		},
-		{
-			"speaker": "Scout Lina:",
-			"text": "...Do we at least get hats? I lost mine in the cave."
-		},
-		{
-			"speaker": "Ranger Captain Gurung:",
-			"text": "The court will decide what happens to you. My guess? You'll be fixing every trail camera you ever cut."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Oh, I like that. I really like that."
-		},
-		{
-			"speaker": "Scout Vex:",
-			"text": "This is all that goat's fault."
-		},
-		{
-			"stinger": "sting_bakhra",
-			"speaker": "Bakhra:",
-			"event": "bakhra_bleats",
-			"text": "Mehhhh."
-		},
-		{
-			"music": "glacier_pass",
-			"speaker": "",
-			"event": "rangers_leave",
-			"text": "The rangers lead Vex and Lina down the mountain. Bakhra follows them for a while... then turns around and heads the other way."
-		}
-	],
-	"act3_clinic_debate": [
-		{
-			"music": "debate",
-			"speaker": "",
-			"text": "Dr. Maya, Pemba and Elder Dorje are gathered in the middle of the Clinic when <player> walks in."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "<player>, you brought him home. Chomolung's paw is sprained, not broken. He'll heal."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"event": "step_maya",
-			"text": "But he's the oldest cat on the mountain, and the Syndicate came for him twice. Maybe... maybe he should stay here, where he's safe."
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "step_pemba",
-			"text": "Stay here? Maya, you saw Kanchen and Sora pacing that fence all week. You saw Snowdrop sniffing the gate every single morning. A pen keeps him alive, but it isn't a life."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "And what if they set another snare? Another poisoned bait? I can't patch him up a third time, Pemba."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "You tell every new student on their first day: this place is a hospital, not a home. Your words."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"event": "step_maya",
-			"text": "...I know what I said. That was before I treated four snow leopards in one season."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "<player>, you found all four of them. What do you think?"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "On my first day, I asked you that exact question. I thought fences were the answer."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "When I found Sora on that rock, I thought it again. If she'd been behind a fence, nobody could have poisoned her."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "But Kanchen climbs that rock every morning and stares at the Ridge. And Chomolung walked into that carrier like a king. I don't think a king would be happy in a pen."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "I think you're right that it's dangerous out there, Dr. Maya. And Pemba's right that they don't belong in here. I don't know how both can be true."
-		},
-		{
-			"speaker": "",
-			"text": "The room goes quiet. Elder Dorje taps his walking stick on the floor."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"event": "step_dorje",
-			"text": "You are both right. And you are both asking the wrong question."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "A fence protects one leopard. Stopping the people who hunt them protects every leopard on the mountain."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "<player> brought back their ledger and their orders. Names, routes, payments. That is how we protect Chomolung."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Dr. Tenzin knows the wildlife officers in Kathmandu. If that ledger reaches them... the Boss is finished."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Ranger HQ still has that old fax machine. <player>, send Dr. Tenzin every page tonight."
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "step_pemba",
-			"text": "And I'll put solar cameras on every trail from the Foothills to the Summit. Nobody sneaks up there again without us knowing."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "...Then there's nothing left to keep them here for. Not one of them."
-		},
-		{
-			"music": "indoors",
-			"speaker": "Dr. Maya:",
-			"event": "debate_done",
-			"text": "<player>, meet us at the north gate at sunrise. It's time to send our leopards home."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Snowdrop, Kanchen, Sora and Chomolung, going home together. Let's do it."
-		}
-	],
-	"act3_maya_pass_reminder": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "The Syndicate's camp is somewhere past Glacier Pass, <player>. Take the north trail up through the Ridge. Find the camp, radio us, and don't take chances."
-		}
-	],
-	"act3_maya_release_reminder": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Everyone's heading to the north gate, <player>. Let's send our leopards home together."
-		}
-	],
-	"act3_release": [
-		{
-			"speaker": "",
-			"text": "At the Sanctuary's north gate, Snowdrop, Kanchen, Sora and Chomolung wait in the snow, ears up. The whole team is here."
-		},
-		{
-			"speaker": "",
-			"text": "Dr. Maya holds out a heavy iron key."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Ready, <player>? You brought every one of them home. You should be the one to let them go."
-		},
-		{
-			"speaker": "Nima:",
-			"text": "I packed extra Alpine Bait for the road. Just in case they get hungry on the way."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Nima, they're snow leopards. They can find their own breakfast."
-		},
-		{
-			"speaker": "Nima:",
-			"text": "Just in case."
-		},
-		{
-			"speaker": "",
-			"event": "tie_prayer_flags",
-			"text": "<player> unlocks the gate, then ties the little string of prayer flags from Kathmandu to the top. The wind catches them right away."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Open the gate slowly. Let them choose the mountain."
-		},
-		{
-			"speaker": "",
-			"event": "open_gate",
-			"text": "The heavy gate swings open with a long, slow creak."
-		},
-		{
-			"music": "release",
-			"speaker": "",
-			"event": "release_snowdrop",
-			"text": "Snowdrop goes first. She sniffs the cold air... then bounds up the trail without looking back."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Look at her go! That paw's as good as new."
-		},
-		{
-			"speaker": "",
-			"event": "release_kanchen",
-			"text": "Kanchen doesn't wait to be asked. He's through the gate in three long strides, then stops on a rock up the trail and looks back. He's waiting for someone."
-		},
-		{
-			"speaker": "",
-			"event": "release_sora",
-			"text": "Sora pauses at the gate and looks back at the Sanctuary once. Then she follows Kanchen. At his rock they touch noses and climb on together, side by side."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "And stay away from strange-smelling snacks, Sora!"
-		},
-		{
-			"speaker": "",
-			"event": "release_chomolung",
-			"text": "Last comes Chomolung. He limps a little, stops beside <player> for a long moment... then lifts his head and walks out of the gate like he owns the mountain."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Forty winters on these peaks, and I have never seen a finer cat."
-		},
-		{
-			"speaker": "",
-			"text": "High on the ridge, four shapes pause against the snow... and then they're gone."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "That's what this place is for, <player>. Not keeping them. Giving them back."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "A snow leopard belongs free on the snow. Never in a cage."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "...You remembered."
-		},
-		{
-			"speaker": "",
-			"event": "bakhra_arrives",
-			"text": "Clip-clop. Clip-clop. Something comes trotting DOWN the trail, the wrong way."
-		},
-		{
-			"stinger": "sting_bakhra",
-			"speaker": "Bakhra:",
-			"text": "Mehhhh."
-		},
-		{
-			"speaker": "Nima:",
-			"text": "...Is that a goat? Why is there a goat?"
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "leopards_released",
-			"text": "Long story. Very, very long story."
-		}
-	],
-	"credits_roll": [
-		{
-			"speaker": "RANGER RIDGE",
-			"text": "A Sagarmatha Sanctuary story",
-			"style": "title"
-		},
-		{
-			"speaker": "Created by",
-			"text": "elpirata.dev"
-		},
-		{
-			"speaker": "Story & Design",
-			"text": "elpirata.dev"
-		},
-		{
-			"speaker": "Programming",
-			"text": "elpirata.dev"
-		},
-		{
-			"speaker": "Art",
-			"text": "elpirata.dev"
-		},
-		{
-			"speaker": "Music & Sound",
-			"text": "Ranger Ridge Main Theme and original score\ncomposed with Claude (Anthropic)"
-		},
-		{
-			"speaker": "Instrument Samples",
-			"text": "GeneralUser GS\nby S. Christian Collins\nschristiancollins.com"
-		},
-		{
-			"speaker": "Sanctuary Theme",
-			"text": "Composed by Jon K. Fite\nCC-BY 3.0"
-		},
-		{
-			"speaker": "\"I Never Came Home Again\"",
-			"text": "by MouthlessGames\nfrom Snowy Cozyness\nCC-BY 3.0"
-		},
-		{
-			"speaker": "\"Forest Whisper Theme\"",
-			"text": "by Cleyton Kauffman\nCC0"
-		},
-		{
-			"speaker": "\"Trouble Makers\"",
-			"text": "Music by Matthew Pablo\nwww.matthewpablo.com\nCC-BY 3.0 (edited for looping)"
-		},
-		{
-			"speaker": "\"Fantasy: Rising Moon\"",
-			"text": "by RandomMind\nCC0"
-		},
-		{
-			"speaker": "\"Sadness\"",
-			"text": "Music by Kistol\nCC0"
-		},
-		{
-			"speaker": "\"Roof of the World\"",
-			"text": "by Johan Brodd (jobromedia)\nCC-BY-SA 3.0"
-		},
-		{
-			"speaker": "\"Covert Operations\"",
-			"text": "by artisticdude\nCC0"
-		},
-		{
-			"speaker": "\"End of the Journey\"",
-			"text": "by Iñigo del Valle (ietsu)\nfrom A Journey's End\nCC-BY 3.0 (edited for volume)"
-		},
-		{
-			"speaker": "\"And Then We Left\"",
-			"text": "by Kim Lightyear\nCC-BY 3.0 (edited for volume)"
-		},
-		{
-			"speaker": "\"Walking on the Mesmerizing Sky in Spring\"",
-			"text": "by Eliot Corley (el-corleo)\nCC-BY 3.0 (edited for volume and trimmed)"
-		},
-		{
-			"speaker": "Sound Effects",
-			"text": "\"Menu2A\" by ViRiX, CC-BY 3.0 (trimmed)\n\"Goat bleat\" by leone, CC-BY 4.0 (edited)\nPlane flyby by jakobthiesen, CC-BY 3.0\nPencil sounds (CC0): pencil_write by NachtmahrTV,\npencil_erase by damsur\nRadio static: Radio Noise 1 (OpenGameArt)"
-		},
-		{
-			"speaker": "",
-			"text": "Some of the sounds in this project were created by ViRiX Dreamcore\nsoundcloud.com/virix"
-		},
-		{
-			"speaker": "Licences",
-			"text": "Music and sounds from OpenGameArt.org\ncreativecommons.org/licenses"
-		},
-		{
-			"speaker": "Starring",
-			"text": "<player>, Dr. Maya, Pemba, Nima & Elder Dorje"
-		},
-		{
-			"speaker": "The Leopards",
-			"text": "Snowdrop, Kanchen, Sora & Chomolung"
-		},
-		{
-			"speaker": "Also Starring",
-			"text": "Scout Vex, Scout Lina\nand Bakhra the goat (no relation to the map)"
-		},
-		{
-			"speaker": "Featuring",
-			"text": "Mama, Papa & Gaga\nDr. Tenzin, Asha & Bikash\nInspector Shrestha and the park rangers"
-		},
-		{
-			"speaker": "Special Thanks",
-			"text": "Dr. Tenzin, for the antitoxin"
-		},
-		{
-			"speaker": "Built with",
-			"text": "Godot Engine"
-		},
-		{
-			"speaker": "",
-			"text": "Snow leopards are listed as Vulnerable. Only about 6,100 adults are estimated to remain in the wild.",
-			"style": "fact"
-		},
-		{
-			"speaker": "Help protect real snow leopards",
-			"text": "Support the Snow Leopard Trust\nsnowleopard.org",
-			"style": "fact"
-		}
-	],
-	"epilogue_slides": [
-		{
-			"speaker": "Spring",
-			"text": "",
-			"style": "title_card",
-			"backdrop": "black"
-		},
-		{
-			"speaker": "Snowdrop",
-			"text": "Spotted on a Pine Foothills trail camera, her paw fully healed. She's no longer a cub, and she's leaving tracks of her own, right past the camera <player> put up.",
-			"backdrop": "foothills",
-			"zoom": 1.5,
-			"tint": "#fff4e0",
-			"focus": "SnowDrop",
-			"show": [
-				"SnowDrop"
-			],
-			"hide": [
-				"DorjeNPC",
-				"VexNPC",
-				"LinaNPC",
-				"PembaNPC",
-				"WireSnare"
-			],
-			"frames": {
-				"SnowDrop": 64
-			}
-		},
-		{
-			"speaker": "Kanchen & Sora",
-			"text": "Seen together on Rhododendron Ridge. Sora made a full recovery, and the two now hunt the high cliffs side by side.",
-			"backdrop": "ridge",
-			"zoom": 1.5,
-			"tint": "#fff4e0",
-			"focus": "KanchenLeopard",
-			"show": [
-				"KanchenLeopard",
-				"SoraLeopard"
-			],
-			"hide": [
-				"TaintedBaitCanister"
-			],
-			"place": {
-				"SoraLeopard": [
-					22,
-					4
-				]
-			},
-			"frames": {
-				"KanchenLeopard": 78,
-				"SoraLeopard": 84
-			}
-		},
-		{
-			"speaker": "Chomolung",
-			"text": "That notched ear turned up on the new Glacier Pass camera. Still king of the summit, and still nobody's prize.",
-			"backdrop": "glacier_pass",
-			"zoom": 1.5,
-			"focus": "ChomolungDen/Chomolung",
-			"show": [
-				"ChomolungDen",
-				"ChomolungDen/Chomolung"
-			],
-			"hide": [
-				"BakhraCutscene"
-			],
-			"frames": {
-				"ChomolungDen/Chomolung": 88
-			}
-		},
-		{
-			"speaker": "Dr. Maya",
-			"text": "She now teaches the valley's herders how to spot poison bait. Not one leopard has come into the Clinic since.",
-			"backdrop": "clinic",
-			"zoom": 2.0,
-			"focus": "MayaNPC",
-			"hide": [
-				"PembaNPC",
-				"DorjeNPC",
-				"SoraLeopard"
-			],
-			"frames": {
-				"MayaNPC": 16
-			}
-		},
-		{
-			"speaker": "Pemba",
-			"text": "His solar cameras now watch every trail from the Foothills to the Summit. He names every cat they catch on film. He's up to 11. One of them is named <player>. (Very loud.)",
-			"backdrop": "foothills",
-			"zoom": 1.5,
-			"tint": "#fff4e0",
-			"focus": "TrailCamera",
-			"show": [
-				"PembaNPC",
-				"TrailCamera"
-			],
-			"hide": [
-				"SnowDrop",
-				"DorjeNPC",
-				"VexNPC",
-				"LinaNPC",
-				"WireSnare"
-			],
-			"place": {
-				"PembaNPC": [
-					-16,
-					4
-				]
-			},
-			"frames": {
-				"PembaNPC": 38
-			}
-		},
-		{
-			"speaker": "Elder Dorje",
-			"text": "He leads a new group of student rangers up the trails, heel, roll, toe. About <player> he says: \"<g:She|He> was very noisy at first.\" Then: \"<g:She|He> learned.\"",
-			"backdrop": "foothills",
-			"zoom": 1.5,
-			"tint": "#fff4e0",
-			"focus": "DorjeNPC",
-			"show": [
-				"DorjeNPC"
-			],
-			"hide": [
-				"SnowDrop",
-				"VexNPC",
-				"LinaNPC",
-				"PembaNPC",
-				"WireSnare"
-			],
-			"frames": {
-				"DorjeNPC": 24
-			}
-		},
-		{
-			"speaker": "Dr. Tenzin",
-			"text": "The officers found more purple bait in the warehouse. Dr. Tenzin's antidote healed the other animals the Syndicate poisoned. Foxes, mostly. One very angry marmot.",
-			"backdrop": "pharmacy",
-			"zoom": 1.5,
-			"focus": "TenzinNPC",
-			"focus_offset": [
-				0,
-				20
-			]
-		},
-		{
-			"speaker": "Vex & Lina",
-			"text": "Handed over to the park rangers at their own camp. Their sentence: repairing every trail camera they ever cut, under Pemba's supervision. Vex is still rubbing his head. Lina is actually pretty good with a screwdriver.",
-			"backdrop": "foothills",
-			"zoom": 1.5,
-			"focus": "VexNPC",
-			"show": [
-				"VexNPC",
-				"LinaNPC"
-			],
-			"hide": [
-				"SnowDrop",
-				"DorjeNPC",
-				"PembaNPC"
-			],
-			"frames": {
-				"VexNPC": 48,
-				"LinaNPC": 56
-			}
-		},
-		{
-			"speaker": "Bakhra & Nima",
-			"text": "Bakhra followed everyone back from the north gate and refused to leave. Nima made him a bed by the courtyard. He ate her logbook. \"...He stays.\"",
-			"backdrop": "sanctuary",
-			"zoom": 1.5,
-			"tint": "#fff4e0",
-			"focus": "NimaNPC",
-			"show": [
-				"NimaNPC",
-				"BakhraRelease"
-			],
-			"hide": [
-				"SnowdropEnclosure",
-				"KanchenEnclosure",
-				"SoraEnclosure",
-				"ChomolungEnclosure",
-				"MayaNPC"
-			],
-			"place": {
-				"BakhraRelease": [
-					18,
-					4
-				]
-			},
-			"frames": {
-				"NimaNPC": 40
-			}
-		},
-		{
-			"speaker": "<player>",
-			"text": "Back at school, <player> types up a final field paper: \"What the Snow Leopards Taught Me.\"",
-			"typed_line": "We didn't keep them safe by building fences. We kept them safe by protecting their home.",
-			"backdrop": "dorm",
-			"background": "night",
-			"zoom": 1.5,
-			"focus": "TextureRect",
-			"focus_offset": [
-				0,
-				20
-			],
-			"show_player": true,
-			"player_pos": [
-				87,
-				184
-			]
-		}
-	],
-	"act3_sendoff_dorje": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "There is one more leopard up there, <player>. The oldest on the mountain. Chomolung."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "I have seen him only three times in forty winters. Bigger than Kanchen. Gray as the rocks. A notch in his left ear from a fight long ago."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "The Syndicate wants him most of all. If you see him..."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Heel, roll, toe. I'll be a shadow."
-		},
-		{
-			"speaker": "Elder Dorje:",
-			"text": "...Good.",
-			"event": "dorje_briefing_done"
-		}
-	],
-	"act3_sendoff_pemba": [
-		{
-			"speaker": "Pemba:",
-			"text": "I'm fixing the last two cameras on the Ridge this morning. Then I'll be right behind you. Don't have all the fun without me!"
-		}
-	],
-	"act3_sendoff_nima": [
-		{
-			"speaker": "Nima:",
-			"event": "refill_bait",
-			"text": "Extra socks, warm flatbread, and Alpine Bait. You're packed."
-		},
-		{
-			"speaker": "Nima:",
-			"text": "Calm heart, sweet <g:girl|boy>."
-		}
-	],
-	"sanctuary_gate_need_intro": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Hold on, <player>! Come see me inside the Clinic first before heading up the north trail."
-		}
-	],
-	"sanctuary_gate_need_crew": [
-		{
-			"speaker": "Elder Dorje:",
-			"text": "Not so fast, <player>. Finish Dr. Maya's first assignment. Introduce yourself to {names} around the Sanctuary first."
-		}
-	],
-	"tenzin_hurry_back": [
-		{
-			"speaker": "Dr. Tenzin:",
-			"text": "Hurry back to Sora, <player>! Keep that cooler upright the whole way."
-		}
-	],
-	"tenzin_after_sora": [
-		{
-			"speaker": "Dr. Tenzin:",
-			"text": "Sora is on her feet again? Wonderful news, <player>. Tell Maya my door is always open."
-		}
-	],
-	"caption_drive_to_kathmandu": [
-		{
-			"speaker": "",
-			"text": "Down the winding mountain road to Kathmandu..."
-		}
-	],
-	"caption_drive_home": [
-		{
-			"speaker": "",
-			"text": "She drives all night, one hand on the cooler, all the way back up the mountain..."
-		}
-	],
-	"caption_night_act1": [
-		{
-			"speaker": "",
-			"text": "Night settles over Sagarmatha Valley Sanctuary as Snowdrop rests safely..."
-		}
-	],
-	"caption_ridge_meanwhile": [
-		{
-			"speaker": "",
-			"text": "Meanwhile, high on Rhododendron Ridge..."
-		}
-	],
-	"act2_nima_road_snack": [
-		{
-			"speaker": "",
-			"event": "give_tea_flatbread",
-			"text": "Nima hurries over from the well and presses a thermos of hot tea and a bundle of flatbread into <player>'s hands."
-		},
-		{
-			"speaker": "Nima:",
-			"text": "For the road, <g:sweet girl|sweet boy>. Don't rush the mountain. But don't dawdle, either."
-		}
-	],
-	"act3_radio_news": [
-		{
-			"speaker": "",
-			"event": "radio_on",
-			"text": "At dawn, Pemba twists the dial of Nima's old radio on the edge of the courtyard well. Static... music... then a voice.",
-			"radio": true
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "Morning news bulletin. Criminal syndicate \"the Frost Syndicate\" ARRESTED!"
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "Acting on a ledger delivered by pharmacist Dr. Tenzin, wildlife officers arrested the group's leader, known only as \"the Boss,\" at a warehouse near the old city."
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "Two scouts were arrested earlier by park rangers near Glacier Pass. Officials thanked Sagarmatha Valley Sanctuary and a student ranger for their courage."
-		},
-		{
-			"speaker": "Radio Kathmandu:",
-			"text": "In the words of one officer: \"Without that ledger, we never would have found them.\""
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "WOOOOO!"
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "The Boss is finished. No more snares. No more purple bait. Now we can do what we're here to do."
-		}
-	],
-	"act3_fax_ledger": [
-		{
-			"speaker": "",
-			"text": "The old fax machine sits in the corner under a layer of dust. Nobody has used it in years."
-		},
-		{
-			"speaker": "",
-			"text": "<player> smacks it twice. It whirs, beeps and screeches like a robot with a sore throat."
-		},
-		{
-			"speaker": "",
-			"text": "Page by page, <player> feeds in the Frost Syndicate's ledger, then the Boss's orders from the radio log."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Every name. Every route. Every payment. Go on, all the way to Kathmandu."
-		}
-	],
-	"act3_tenzin_fax": [
-		{
-			"speaker": "",
-			"music": "urgent",
-			"text": "Meanwhile, in Kathmandu..."
-		},
-		{
-			"speaker": "",
-			"event": "fax_printing",
-			"text": "In the back of a tiny pharmacy with a blue door, an old fax machine prints page after page."
-		},
-		{
-			"speaker": "Dr. Tenzin:",
-			"event": "fax_done",
-			"text": "Names. Routes. Payments. Every trail they use and every person who pays them."
-		},
-		{
-			"speaker": "",
-			"text": "Dr. Tenzin picks up the phone and calls the Sanctuary.",
-			"sfx": "phone_ring"
-		},
-		{
-			"speaker": "Dr. Tenzin (Phone):",
-			"text": "I have it all. I know the officers at the Wildlife Bureau. I'm driving it over to them myself. Right now."
-		},
-		{
-			"speaker": "",
-			"text": "Then there is nothing to do but wait."
-		}
-	],
-	"act3_goodnight": [
-		{
-			"speaker": "",
-			"text": "<player> can't sleep. Wrapped in a wool blanket, <g:she|he> sits down in the frosty grass outside Chomolung's fence."
-		},
-		{
-			"speaker": "",
-			"text": "The old leopard opens one eye and looks at <g:her|him>. He doesn't growl. He just watches, calm and steady, as if he already knows."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Tomorrow, you're going home."
-		}
-	],
-	"act1_pemba_gear": [
-		{
-			"speaker": "Pemba:",
-			"text": "Wait, wait, wait! You can't go up there empty-handed."
-		},
-		{
-			"speaker": "",
-			"event": "give_act1_gear",
-			"text": "Pemba hands <player> a pair of wire cutters with red rubber handles, and two small green boxes with solar panels on top."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Spare trail cameras. If you find one of ours that's broken, swap it out. Strap around the tree, lens at the trail, press the green button. Easy."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "And the wire cutters?"
-		},
-		{
-			"speaker": "Pemba:",
-			"event": "gear_up_done",
-			"text": "...Hopefully you won't need those."
-		}
-	],
-	"act2_snowdrop_morning": [
-		{
-			"speaker": "",
-			"text": "<player> goes out to the pens before breakfast, while the sky is still pale pink. Snowdrop is curled up on her straw, her tail wrapped over her nose."
-		},
-		{
-			"speaker": "",
-			"text": "<player> stops a few steps from the fence and just watches. Snowdrop lifts her head, yawns, showing very sharp teeth, and puts her head back down."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Good morning to you too."
-		}
-	],
-	"act2_pemba_ready": [
-		{
-			"speaker": "Pemba:",
-			"text": "Ready, partner? My new camera caught boot prints on the north trail last night. Big ones, zigzag soles. Not ours."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Ready.",
-			"event": "pemba_ready_done"
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Then let's go. I'll meet you up in the Pine Foothills."
-		}
-	],
-	"act2_pemba_rope": [
-		{
-			"speaker": "Pemba:",
-			"text": "Wait, you'll need this. Kanchen's too big for the little carrier. Tie this rope to the sled in the Shed.",
-			"event": "give_rope"
-		}
-	],
-	"act2_sled_ready": [
-		{
-			"speaker": "",
-			"text": "<player> ties Pemba's rope to the sled and straps the big portable enclosure on top. Metal bars, a padded floor, and a door that slides shut."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Heavy. But big enough for the king of the Ridge."
-		}
-	],
-	"act2_hq_camera_cam5": [
-		{
-			"speaker": "Pemba:",
-			"text": "CAM 5, upper ledges, last night. Watch.",
-			"event": "cam5_start"
-		},
-		{
-			"speaker": "",
-			"text": "Two figures creep into the frame. Vex and Lina. And... a goat?"
-		},
-		{
-			"speaker": "",
-			"text": "Lina sets something on a rock, gloves on, and backs away fast.",
-			"event": "cam5_bait"
-		},
-		{
-			"speaker": "",
-			"text": "Then they're gone, back up the mountain.",
-			"event": "cam5_leave"
-		},
-		{
-			"speaker": "",
-			"text": "A few minutes later, a smaller leopard slinks in. She sniffs the rock... and eats.",
-			"event": "cam5_sora"
-		},
-		{
-			"speaker": "",
-			"text": "Then she wanders off. Wobbly.",
-			"event": "cam5_wobble"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "The second heat signature from the monitor! That has to be Sora."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "If that bait was laced, she's in trouble. Goggles on, back up the Ridge. Fast."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "Oh, and watch out for the goat. Don't ask. Just... watch out for the goat."
-		}
-	],
-	"act3_pens_talk": [
-		{
-			"speaker": "",
-			"text": "Kanchen has climbed the tallest rock in his pen and is staring up at the Ridge, his long tail twitching. Even Sora, still a little wobbly, lifts her head to look."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "They do that all day. Snowdrop's been pacing since her paw got better. Kanchen climbs that rock every morning and just... stares."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "But they're safe in there. Nobody can poison them in there."
-		},
-		{
-			"speaker": "",
-			"text": "Pemba watches Snowdrop reach the corner of the fence, turn around and start back again."
-		},
-		{
-			"speaker": "Pemba:",
-			"text": "...Safe isn't the same as happy."
-		},
-		{
-			"speaker": "",
-			"text": "Dr. Maya stands at the fence, looking more tired than <player> has ever seen her."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Three snow leopards in one week. I've been doing this for ten years, <player>. I've never had three in one week."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Every time I open that gate and send one home, I wonder if I'm sending it back to a snare.",
-			"event": "pens_talk_done"
-		}
-	],
-	"act3_trail_map": [
-		{
-			"speaker": "",
-			"text": "The big paper map of the valley covers half the wall. Red pins mark Pemba's cameras."
-		},
-		{
-			"speaker": "",
-			"text": "<player> traces the route with a finger: up the north trail, through the Pine Foothills, across Rhododendron Ridge, then up through a narrow gap between two mountains, where the ice never melts."
-		},
-		{
-			"speaker": "<player>:",
-			"text": "Glacier Pass. I could find it with my eyes closed.",
-			"event": "trail_map_done"
-		}
-	],
-	"act3_pack_gear": [
-		{
-			"speaker": "Dr. Maya:",
-			"text": "Backpack, <player>. Let me check it. Twice."
-		},
-		{
-			"speaker": "",
-			"text": "Thermal Goggles. Radio. Alpine Bait. Wire cutters. Rope. A first aid kit. Extra socks, because Nima insisted."
-		},
-		{
-			"speaker": "Dr. Maya:",
-			"text": "The Syndicate's camp is somewhere past Glacier Pass. Find the camp. Radio us. Don't take chances.",
-			"event": "gear_packed"
-		},
-		{
-			"speaker": "<player>:",
-			"text": "I won't."
-		}
-	]
+  "prologue_letter": [
+    {
+      "speaker": "",
+      "event": "show_letter_popup",
+      "text": "Official Letter — Sagarmatha Valley Sanctuary, Nepal: 'Dear <player>, congratulations! Your semester abroad application has been accepted.'"
+    },
+    {
+      "speaker": "",
+      "text": "'You will study Animal Conservation in the field under Dr. Maya Tamang. Pack your boots, the semester starts in the Himalayas!'"
+    },
+    {
+      "speaker": "<player>:",
+      "event": "close_letter_popup",
+      "text": "I actually got in! Twelve weeks in Nepal studying real snow leopards instead of sitting in a lecture hall!"
+    }
+  ],
+  "prologue_call_home": [
+    {
+      "speaker": "",
+      "text": "RING... <player> calls Mama first.",
+      "sfx": "phone_ring"
+    },
+    {
+      "speaker": "Mama (Phone):",
+      "text": "<player>? Is everything okay?"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Mama, I got in. I'm going to Nepal!"
+    },
+    {
+      "speaker": "Mama (Phone):",
+      "text": "...I'm not crying. Okay, maybe a little. It's a happy cry."
+    },
+    {
+      "speaker": "Mama (Phone):",
+      "text": "Call every Sunday. And send pictures. Not just of cats. Of you, too. So I know you're okay."
+    },
+    {
+      "speaker": "Mama (Phone):",
+      "text": "I'm so proud of you, baby. Go see your snow leopards."
+    },
+    {
+      "speaker": "",
+      "text": "RING... RING... RING... RING... RING... Papa picks up on the fifth ring, like always.",
+      "sfx": "phone_ring"
+    },
+    {
+      "speaker": "Papa (Phone):",
+      "text": "<player>-bear! What's wrong?"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Nothing's wrong! Papa, I'm going to Nepal!"
+    },
+    {
+      "speaker": "Papa (Phone):",
+      "text": "The snow leopard place? They picked you? Well, of course they did. You've loved those cats since you were six."
+    },
+    {
+      "speaker": "Gaga (Phone):",
+      "text": "Is that <player>? Let me say hi! Hello, sweet <g:girl|boy>! I love you! I love you so much!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "I love you too, Gaga!"
+    },
+    {
+      "speaker": "Gaga (Phone):",
+      "text": "Wear a hat up there. Two hats."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Two hats. I promise."
+    },
+    {
+      "speaker": "Papa (Phone):",
+      "text": "And bring my old binoculars. The best animals are the ones that don't want to be seen."
+    }
+  ],
+  "prologue_flight": [
+    {
+      "music": "journey",
+      "speaker": "",
+      "event": "fly_plane",
+      "text": "Two weeks later, a small mountain plane carries <player> over the clouds toward the towering peaks of the Himalayas..."
+    }
+  ],
+  "prologue_jeep_arrival": [
+    {
+      "speaker": "",
+      "event": "drive_jeep",
+      "text": "After a bumpy ride up the valley road, the Sanctuary's 4x4 Jeep pulls up to the wooden entrance gate."
+    },
+    {
+      "speaker": "<player>:",
+      "event": "rory_exits_jeep",
+      "text": "Whoa... look at those mountains. I'm really here!"
+    },
+    {
+      "speaker": "",
+      "event": "honk_horn",
+      "text": "BEEP-BEEP! The driver taps the Jeep's horn outside the Clinic."
+    }
+  ],
+  "act1_arrival_maya": [
+    {
+      "music": "sanctuary",
+      "speaker": "Dr. Maya:",
+      "event": "maya_approaches",
+      "text": "You must be <player>! Welcome to Sagarmatha Valley Sanctuary. I'm Dr. Maya Tamang, I'm glad you survived the Jeep ride!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Thanks for having me, Dr. Maya! How many snow leopards do you have living in the Sanctuary right now?"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Zero—and hopefully we can keep it that way! Our enclosures are strictly a temporary hospital, not a permanent home."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Really? Wouldn't the leopards be safer staying here behind fences where poachers can't reach them?"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Well, they're wild animals, <player>. If we lock them away, it hurts their chances in successfully living in the wild."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Our job is to heal injured cats, clear illegal snares, and return them to the mountains."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "event": "give_logbook",
+      "text": "Take this Field Logbook. Use it to record paw prints, camera photos, and every leopard we help."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "<player>, walk around to get your bearings and then come see me in the clinic, we have much to discuss!"
+    }
+  ],
+  "greet_pemba_maya_looking": [
+    {
+      "speaker": "Pemba:",
+      "text": "Hi, <player>, I heard Dr. Maya is looking for you."
+    }
+  ],
+  "greet_dorje_maya_looking": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Hello, <player>, Dr. Maya is looking for you. Come see me later!"
+    }
+  ],
+  "greet_nima_maya_looking": [
+    {
+      "speaker": "Nima:",
+      "text": "Oh Hello, sweet <player>, Dr. Maya is looking for you! Welcome to the Sanctuary. I'm Nima."
+    }
+  ],
+  "act1_meet_pemba": [
+    {
+      "speaker": "Pemba:",
+      "event": "pemba_jogs_over",
+      "text": "Hold up, new recruit! I'm Pemba—I run our solar trail cameras and build our non-lethal field gear."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Our cameras in the Pine Foothills went dark this morning. Someone has been tampering with the ridge trails."
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "give_bait",
+      "text": "Take a pouch of my homemade Alpine Bait before you head up. Snow leopards can't resist the scent!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Awesome! So if I spot one, I just walk right up and offer it some?"
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Whoa, slow down! They're super shy. Toss bait near fresh tracks, duck behind a boulder, and wait."
+    }
+  ],
+  "act1_meet_nima": [
+    {
+      "speaker": "Nima:",
+      "text": "Welcome to the valley, <player>! I'm Nima—I care for the Sanctuary courtyard and keep our supply pantry stocked."
+    },
+    {
+      "speaker": "Nima:",
+      "event": "refill_bait",
+      "text": "Whenever you run low on Alpine Bait or need a warm cup of tea, stop by and see me."
+    }
+  ],
+  "clinic_maya_act1_brief": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Welcome to the Sanctuary clinic, <player>! Elder Dorje found fresh tracks of a young leopard in the Pine Foothills. If it's hurt, bring it straight back here."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Remember: we treat injured leopards and clear snares so they can return safely to the mountain ridges."
+    }
+  ],
+  "act1_intro_maya": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Hi, <player>: introduce yourself around the Sanctuary and meet Pemba and Nima."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "It's important you get to know everyone. We work together to keep the sanctuary safe."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "event": "start_assignment_1",
+      "text": "Once you've said hello to everyone, head toward the north trail where Elder Dorje is keeping watch."
+    }
+  ],
+  "act1_intro_pemba": [
+    {
+      "speaker": "Pemba:",
+      "event": "give_bait",
+      "text": "I'm Pemba! I run the solar trail cameras and mix Alpine Bait for shy snow leopards."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Cameras in the Pine Foothills went quiet recently, so keep an eye out when you patrol."
+    }
+  ],
+  "act1_intro_nima": [
+    {
+      "speaker": "Nima:",
+      "event": "refill_bait",
+      "text": "Welcome, <player>! I'm Nima—I look after the courtyard and keep your Alpine Bait topped off."
+    },
+    {
+      "speaker": "Nima:",
+      "text": "Don't rush the mountain. A calm ranger notices what others miss."
+    }
+  ],
+  "act1_intro_dorje": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "So you're the new student ranger. Forty winters on these peaks taught me to read every track."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "I've heard quiet rumblings of the Frost Syndicate sneaking near Rhododendron Ridge."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Focus on the foothills first, <player>, but keep your eyes open—trouble has a way of climbing higher."
+    }
+  ],
+  "act1_meet_dorje": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Easy on the loose gravel, young ranger. Heavy boots scare off the wildlife long before you ever see it."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Walk like this: heel, roll, toe. As if the ground is asleep and you don't want to wake it."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Sorry! You must be Elder Dorje. Dr. Maya sent me up to check on the offline trail cameras."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "I've tracked these valleys for forty winters, <player>, and I don't like what I found near the ridge."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Poachers from the Frost Syndicate snuck into the foothills and left a wire snare right along a leopard trail."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "A snare?! Is there a snow leopard nearby right now?"
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Fresh juvenile tracks lead toward the pine clearing. Clear that trap first, then stay low behind the boulders."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "A snow leopard belongs free on the snow—never in a poacher's cage. Show me you have the patience to help."
+    }
+  ],
+  "foothills_dorje_reminder": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Careful on the ridge, <player>. Disarm that wire snare up the trail, then place Alpine Bait near the fresh tracks."
+    }
+  ],
+  "foothills_camera_checked": [
+    {
+      "speaker": "<player>:",
+      "text": "The solar trail camera's sensor cable has been cleanly severed. The Frost Syndicate didn't want anyone watching this trail."
+    },
+    {
+      "speaker": "",
+      "text": "<player> unstraps the broken camera and straps one of Pemba's spares to the tree. Strap around the tree. Lens toward the trail. Green button. The little light blinks green."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Got you. Keep watching."
+    }
+  ],
+  "act1_snare_disarmed": [
+    {
+      "speaker": "<player>:",
+      "text": "Got it! That wire snare is dismantled. Now to place some Alpine Bait near the tracks and step back."
+    }
+  ],
+  "act1_find_snowdrop": [
+    {
+      "music": "stealth",
+      "speaker": "<player>:",
+      "text": "(Whispering) There she is... Just a young leopard, keeping close to the rocks beside that wire snare!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "(Whispering) If I disarm the snare and set down some Alpine Bait, she might come closer."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "(Whispering) Wait... she's not putting any weight on her front left paw. She's hurt. That's why she's staying so still."
+    }
+  ],
+  "act1_act_end": [
+    {
+      "stinger": "sting_rescue",
+      "music": "foothills",
+      "speaker": "",
+      "event": "capture_snowdrop",
+      "text": "The young leopard followed the scent of Alpine Bait, limped inside, and Elder Dorje swung the padded carrier's door shut. Click!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "We got her! Does she have a name?"
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Not yet. You found her. You name her."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Snowdrop. Like the little white flowers in Gaga's garden that push up through the snow."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Don't worry, Snowdrop. Dr. Maya will check you over back at the Sanctuary."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Well done, <player>. You moved like a shadow and kept your cool. The valley is safer because of you."
+    }
+  ],
+  "clinic_maya_act1_complete": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "I just finished examining Snowdrop out in the enclosure, <player>. Her paw is bruised from the wire snare, but her vitals are steady."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "She looked so relieved once she was safely inside the fence. At least she's protected from poachers now."
+    },
+    {
+      "speaker": "",
+      "text": "Dr. Maya watches Snowdrop through the window for a long moment, as if she might agree."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "She is safe for now—and she'll rest well here while she heals. Still, what worries me most isn't just the snares."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Elder Dorje's ridge reports and Pemba's camera logs point to something worse: more snow leopards higher up on Rhododendron Ridge are showing signs of sickness and toxin exposure."
+    },
+    {
+      "stinger": "sting_act_clear",
+      "speaker": "Dr. Maya:",
+      "event": "complete_act1",
+      "text": "Get some rest tonight, <player>. Tomorrow morning, we're opening the upper ridge trail to investigate."
+    }
+  ],
+  "clinic_maya_act2_brief": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Thank you, <player>, for saving Snowdrop! She's resting comfortably in the recovery pen now."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "But there's more trouble. Pemba's new camera on the north trail caught boot prints last night. Not ours. And two more cameras on the lower trail went dark."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Go back up to the Pine Foothills with Pemba and find out who's doing this, before they set any more snares!"
+    }
+  ],
+  "act2_foothills_syndicate": [
+    {
+      "stinger": "sting_syndicate",
+      "music": "syndicate",
+      "speaker": "Scout Vex:",
+      "text": "Hurry up, Lina! Plant these snares in the snow before the Sanctuary rangers come back through."
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "pemba_yells_at_syndicate",
+      "text": "HEY! Freeze right there! Step away from those snares!"
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "Gah! A ranger! Run, Vex—watch out! OOF!"
+    },
+    {
+      "speaker": "",
+      "event": "syndicate_bump_and_flee",
+      "text": "BONK! Startled by Pemba's shout, Vex and Lina scramble backward straight into each other before bolting up the ridge!"
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Ow, my head! Forget the snares—head for Rhododendron Ridge!"
+    },
+    {
+      "speaker": "",
+      "text": "<player> and Pemba pull up every snare in the clearing. There are six of them. Six loops of wire that could have caught six leopards."
+    },
+    {
+      "music": "foothills",
+      "speaker": "Pemba:",
+      "event": "foothills_syndicate_reported",
+      "text": "They bolted straight up toward the upper ridge! We need to get back to the clinic and let Dr. Maya and Dorje know."
+    }
+  ],
+  "act2_clinic_debrief": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "So those Frost Syndicate poachers fled up to Rhododendron Ridge. That's bad news, <player>."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "More snow leopards roam the high cliffs up there. Check Pemba's night-vision trail camera footage to locate Kanchen."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Heavy snow squalls are blanketing Rhododendron Ridge right now—you won't be able to see a foot in front of you!"
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "give_thermal_goggles",
+      "text": "Take my Thermal Goggles. Flip them on up on the ridge to cut through the whiteout and spot warm tracks."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "And Kanchen's way too big for Snowdrop's carrier. Take this rope, tie it to the sled in the Shed, and haul the big enclosure up.",
+      "event": "give_rope"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Check the night-vision monitor in Ranger HQ first, <player>, then bring Kanchen down safely."
+    }
+  ],
+  "ridge_heavy_snow_blocked": [
+    {
+      "speaker": "<player>:",
+      "text": "The snowstorm on Rhododendron Ridge is a complete whiteout! I need Pemba's Thermal Goggles before heading up."
+    }
+  ],
+  "act2_hq_camera_kanchen": [
+    {
+      "speaker": "Pemba:",
+      "text": "She's old, but she works. Mostly. One camera at a time... CAM 1, CAM 2... come on, big guy. Where are you?"
+    },
+    {
+      "speaker": "",
+      "event": "show_kanchen_footage",
+      "text": "Night-Vision Camera #3 — Rhododendron Ridge: An adult snow leopard prowls along the rocky upper ledges."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "That's Kanchen! And look in the corner of the frame—a second smaller heat signature is moving in the grass."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Got the coordinates! With my Thermal Goggles ready, I'm heading up to Rhododendron Ridge."
+    }
+  ],
+  "act2_kanchen_bait_missed": [
+    {
+      "speaker": "",
+      "text": "Kanchen crept out from the rocks, snatched the Alpine Bait in one bite, and darted away before entering the portable enclosure!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Too quick! He ate the bait without stepping inside the carrier—I'll set another bait and try again."
+    }
+  ],
+  "act2_kanchen_rescued": [
+    {
+      "stinger": "sting_rescue",
+      "music": "ridge",
+      "speaker": "",
+      "event": "capture_kanchen",
+      "text": "Click! Kanchen followed the Alpine Bait all the way inside the padded portable enclosure!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Got him! Kanchen is secure in the carrier. Easy, big guy—you're going somewhere safe."
+    }
+  ],
+  "act2_sora_toxin_found": [
+    {
+      "music": "somber",
+      "speaker": "<player>:",
+      "text": "There's Sora! Wait... she's collapsed in the snow beside purple-stained meat!"
+    },
+    {
+      "speaker": "<player>:",
+      "event": "collect_tainted_bait",
+      "text": "The Frost Syndicate laced this bait with a toxin! Let's bag the sample and rush Sora to Dr. Maya!"
+    },
+    {
+      "speaker": "",
+      "text": "Snagged on a boulder: an empty bait bag with a paper tag. And lying in the snow, a soggy, chewed corner of a map: '...CIER PA...'"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Hoofprints... drag marks... a chewed map? ...Don't ask. Just bag it."
+    }
+  ],
+  "act2_maya_kathmandu_brief": [
+    {
+      "music": "urgent",
+      "speaker": "Dr. Maya:",
+      "text": "It's a fast-acting sedative toxin, <player>. Sora's temperature is dropping—and my clinic doesn't stock the antitoxin."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Look at the shipping tag on that bait bag: 'Summit Supply Drop — Glacier Pass.' They built a hidden camp near the Summit!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "And this was lying in the snow. A corner of their map. '...CIER PA...'"
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Glacier Pass. Where did you get that?"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Don't ask."
+    },
+    {
+      "speaker": "",
+      "event": "call_dr_tenzin",
+      "text": "RING... RING... Dr. Maya dials her clinic phone on speaker.",
+      "sfx": "phone_ring"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Dr. Tenzin, it's Maya at Sagarmatha! We have an adult snow leopard with synthetic sedative poisoning—do you have antitoxin in stock?"
+    },
+    {
+      "speaker": "Dr. Tenzin (Phone):",
+      "text": "Yes, Maya—two chilled vials left at my Kathmandu pharmacy! How soon can someone get here?"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "event": "unlock_kathmandu_jeep",
+      "text": "<player> is leaving in our Jeep right now. Hurry, <player>—drive into Kathmandu and bring back that serum. Sora doesn't have much time!"
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "I'll keep her warm. I'll watch her heart and her breathing every minute. Go, <player>. Dr. Tenzin is waiting."
+    }
+  ],
+  "act2_kathmandu_arrival": [
+    {
+      "speaker": "",
+      "event": "drive_jeep_kathmandu",
+      "text": "Down from the snowy peaks, the Sanctuary 4x4 Jeep rolls past fluttering prayer flags into Kathmandu Plaza."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Made it to town! Dr. Tenzin's pharmacy is right across the plaza—no time to waste!"
+    }
+  ],
+  "kathmandu_npc_krishna": [
+    {
+      "speaker": "Krishna Dai:",
+      "text": "Namaste! Welcome to the old square. Come back for a cup of tea when your work is done."
+    }
+  ],
+  "kathmandu_npc_sabitri": [
+    {
+      "speaker": "Sabitri Didi:",
+      "text": "Namaste. The prayer flags carry their blessings on the wind, high into the mountains."
+    },
+    {
+      "speaker": "Sabitri Didi:",
+      "event": "give_prayer_flags",
+      "text": "Here, take a little string of them. Carry them all the way up."
+    }
+  ],
+  "kathmandu_npc_haribaba": [
+    {
+      "speaker": "Hari Baba:",
+      "text": "Namaste, child. Walk with a calm heart. The mountains keep their own time."
+    }
+  ],
+  "kathmandu_npc_asha": [
+    {
+      "speaker": "Asha:",
+      "text": "Namaste! Are you a real ranger? Have you ever seen a snow leopard?"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "I'm a student ranger. And yes, I've seen three! One of them is sick, so I have to hurry."
+    },
+    {
+      "speaker": "Asha:",
+      "text": "Then go! Run!"
+    }
+  ],
+  "kathmandu_npc_bikash": [
+    {
+      "speaker": "Bikash:",
+      "text": "Namaste! Asha says snow leopards are the ghosts of the mountains!"
+    }
+  ],
+  "kathmandu_npc_kids_after_serum": [
+    {
+      "speaker": "Bikash:",
+      "text": "Did you get the medicine? What are their names?"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Snowdrop, Kanchen and Sora. Snowdrop has giant paws, Kanchen stole my bait, and Sora is the one who needs this."
+    },
+    {
+      "speaker": "Bikash:",
+      "text": "Ghosts of the mountains..."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Ghosts of the mountains. Wish her luck!"
+    }
+  ],
+  "act2_tenzin_pharmacy": [
+    {
+      "speaker": "Dr. Tenzin:",
+      "text": "You must be <player> from Sagarmatha Sanctuary! Dr. Maya told me how urgent this is."
+    },
+    {
+      "speaker": "Dr. Tenzin:",
+      "event": "give_sora_antidote",
+      "text": "Here is the Himalayan Antitoxin Serum—keep the cooler upright and get it straight back to Sora!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Thank you, Dr. Tenzin! Heading right back to the Jeep!"
+    }
+  ],
+  "act2_maya_sora_healed": [
+    {
+      "stinger": "sting_healed",
+      "music": "indoors",
+      "speaker": "Dr. Maya:",
+      "event": "heal_sora",
+      "text": "Just in time, <player>! The antitoxin is already clearing the poison—Sora is resting safely beside Kanchen."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Now we know where the Frost Syndicate is hiding. Next, we head toward their hidden camp near the Summit!"
+    },
+    {
+      "speaker": "",
+      "text": "In the enclosure, Snowdrop walks the fence line, back and forth. Kanchen stares up at the Ridge."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "They do that all day. Snowdrop's been pacing since her paw healed."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "But they're safe in there. Nobody can poison them in there."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "...Safe isn't the same as happy."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Three snow leopards in one week. Every time I open that gate, I wonder if I'm sending one back to a snare."
+    }
+  ],
+  "act2_check_hq_footage": [
+    {
+      "speaker": "Pemba:",
+      "text": "You've got the Thermal Goggles ready to go, <player>—head over to Ranger HQ and check the night-vision camera footage!"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Once you spot Kanchen on the monitor in Ranger HQ, take the north trail up to Rhododendron Ridge."
+    }
+  ],
+  "act2_sanctuary_pemba": [
+    {
+      "speaker": "Pemba:",
+      "text": "Good seeing you back at base, <player>! Snowdrop is resting comfortably thanks to you."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Take a breather and walk around the Sanctuary—enjoy the quiet before we head higher up the mountain."
+    }
+  ],
+  "act2_sanctuary_dorje": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "You handled yourself well in the Pine Foothills, <player>."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Take some time to walk the Sanctuary grounds and explore—the higher ridges will test everything you've learned."
+    }
+  ],
+  "act2_sanctuary_nima": [
+    {
+      "speaker": "Nima:",
+      "event": "refill_bait",
+      "text": "Welcome back, <player>! I topped off your Alpine Bait pouch—take a nice stroll around the Sanctuary while the mountain air is calm."
+    }
+  ],
+  "act2_post_cutscene_pemba": [
+    {
+      "speaker": "Pemba:",
+      "text": "Those Frost Syndicate trackers didn't waste any time after nightfall, <player>."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Check in with Dr. Maya inside the Clinic so we can plan our move up toward Rhododendron Ridge."
+    }
+  ],
+  "act2_maya_radio_return": [
+    {
+      "speaker": "",
+      "text": "KSSHHK! The radio on <player>'s pack crackles to life."
+    },
+    {
+      "speaker": "Dr. Maya (Radio):",
+      "text": "<player>, come in! Pemba just spotted Frost Syndicate agents moving across the Ridge."
+    },
+    {
+      "speaker": "Dr. Maya (Radio):",
+      "text": "Bring Kanchen down and come straight back to the Clinic. Do NOT go after them alone!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Copy that, Dr. Maya. Heading back now!"
+    }
+  ],
+  "act2_ridge_planting_cutscene": [
+    {
+      "stinger": "sting_syndicate",
+      "music": "syndicate",
+      "speaker": "",
+      "event": "show_meanwhile_caption",
+      "text": "Meanwhile, high on Rhododendron Ridge..."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Pull, Lina! PULL! Our camp is at Glacier Pass, not halfway up this hill!"
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "I AM pulling! Bakhra just... sat down. Again."
+    },
+    {
+      "stinger": "sting_bakhra",
+      "speaker": "Bakhra:",
+      "event": "goat_digs_in",
+      "text": "Mehhhh."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Fine. Drop the purple bait here while His Majesty rests. Gloves on—don't touch it with your bare hands."
+    },
+    {
+      "speaker": "Scout Lina:",
+      "event": "lina_plants_bait",
+      "text": "One extra-strength snack, served on a rock. Any cat that eats this will be napping by sundown."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Then we scoop up that Sora cat—and the big one, Chomolung. Two snow leopards! The Boss will finally be impressed."
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "The Boss said 'impressed' last time too. Then we had to haul the generator up here."
+    },
+    {
+      "speaker": "",
+      "event": "goat_eats_map",
+      "text": "CRUNCH. CRUNCH. Bakhra is eating the trail map."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "NO! That's our only map to the—Bakhra, spit it out!"
+    },
+    {
+      "speaker": "Bakhra:",
+      "text": "Mehhhh."
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "...I think he knows the way, Vex. Look, he's walking now."
+    },
+    {
+      "speaker": "",
+      "event": "goat_drags_syndicate",
+      "text": "Bakhra bolts uphill toward Glacier Pass, dragging Vex and Lina face-first through a snowdrift."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "OW! Slow down, you ridiculous animal! OWWW!"
+    }
+  ],
+  "act2_clinic_pemba_bait_report": [
+    {
+      "music": "indoors",
+      "speaker": "Dr. Maya:",
+      "text": "Good morning, <player>! Kanchen is settled in beside Snowdrop. This morning he licked her ear like a big brother, and she swatted him on the nose."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Bad news, though. My ridge camera caught something last night. <player>, you need to see this. Now."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Go with Pemba to Ranger HQ. Quickly."
+    }
+  ],
+  "act2_maya_find_sora": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Sora is still out there on the Ridge, <player>. Thermal Goggles on, stay low, and hurry!"
+    }
+  ],
+  "act2_pemba_find_sora": [
+    {
+      "speaker": "Pemba:",
+      "text": "My camera last pinged her on the middle ledge of the Ridge, near the lone pine. Goggles on, <player>!"
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "And if you see a goat eating paper... just keep walking."
+    }
+  ],
+  "act2_pemba_kathmandu": [
+    {
+      "speaker": "Pemba:",
+      "text": "I'll keep Sora warm and watch her vitals. Take the Jeep to Kathmandu, <player>. Dr. Tenzin is waiting!"
+    }
+  ],
+  "act3_bakhra_cutscene": [
+    {
+      "stinger": "sting_syndicate",
+      "music": "syndicate",
+      "speaker": "Boss (Radio):",
+      "text": "Vex. Lina. The old leopard—Chomolung—is denned below the summit. Bring him in before the blizzard hits."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Easy. Lina, hand me the map. His den's somewhere along this cliff."
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "About the map, Vex... the goat ate it."
+    },
+    {
+      "speaker": "",
+      "text": "Bakhra chews thoughtfully. A soggy corner of paper pokes out of his mouth."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "event": "bakhra_spins",
+      "text": "BAKHRA! Grab him, Lina!"
+    },
+    {
+      "speaker": "",
+      "text": "Bakhra spins in a full circle as Vex and Lina lunge from both sides—BONK!"
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "Ow! Not again!"
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Forget the map. See those fresh tracks? That cave is the den. Quiet now..."
+    },
+    {
+      "speaker": "",
+      "event": "syndicate_enter_den",
+      "text": "Vex and Lina tiptoe into the cave. Bakhra trots in right behind them."
+    },
+    {
+      "stinger": "sting_bakhra",
+      "speaker": "Bakhra:",
+      "event": "bakhra_bleats",
+      "text": "MEEEEEHHH!"
+    },
+    {
+      "speaker": "",
+      "event": "den_roar",
+      "text": "From deep inside the cave: a startled, thundering ROAR."
+    },
+    {
+      "speaker": "Scout Lina:",
+      "event": "syndicate_run_out",
+      "text": "RUUUN!"
+    },
+    {
+      "speaker": "",
+      "text": "Vex and Lina tear out of the den and scramble up the mountain. Somewhere behind the cliff, a big grey shape bolts into the rising storm."
+    },
+    {
+      "speaker": "",
+      "text": "A moment later, Bakhra strolls out of the cave. Still chewing."
+    },
+    {
+      "speaker": "Boss (Radio):",
+      "text": "...Vex? Lina? Report."
+    },
+    {
+      "music": "glacier_pass",
+      "speaker": "Scout Vex:",
+      "text": "Change... of plans... Boss. Heading... back to camp."
+    }
+  ],
+  "act3_pass_after_cutscene": [
+    {
+      "speaker": "<player>:",
+      "text": "Was that a goat bleating... and then a snow leopard's roar? It echoed all the way down the pass."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Whatever happened up there, the Frost Syndicate camp must be close. I'll keep heading north."
+    }
+  ],
+  "act3_blizzard_blocked": [
+    {
+      "speaker": "<player>:",
+      "text": "It's a total whiteout up here! I can't go any farther without Pemba's Thermal Goggles."
+    }
+  ],
+  "act3_chomolung_found": [
+    {
+      "speaker": "<player>:",
+      "text": "(Whispering) There he is—Chomolung! He's favoring his front paw... and he won't let me anywhere near him."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "(Whispering) I'll set the Alpine Bait by the carrier, then stay hidden behind that boulder."
+    }
+  ],
+  "act3_chomolung_rescued": [
+    {
+      "stinger": "sting_rescue",
+      "speaker": "",
+      "event": "capture_chomolung",
+      "text": "Chomolung limps out of the snow, sniffs the Alpine Bait, and steps calmly into the padded carrier."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Easy, big guy. Dr. Maya will take care of that paw."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Pemba, it's <player>. I've got him."
+    },
+    {
+      "speaker": "Pemba (Radio):",
+      "text": "YOU GOT HIM? The park rangers just got here for Vex and Lina. I'm coming down to help you. Don't move!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Wasn't planning on it."
+    },
+    {
+      "music": "glacier_pass",
+      "speaker": "",
+      "event": "blizzard_clears",
+      "text": "The wind drops. Through the thinning snow, the trail back down the mountain appears."
+    }
+  ],
+  "act3_night_return": [
+    {
+      "speaker": "",
+      "text": "It's dark by the time <player> and Pemba haul the sled through the gate. Dr. Maya, Nima and Elder Dorje are waiting with flashlights."
+    },
+    {
+      "speaker": "",
+      "text": "When Elder Dorje sees the gray shape in the carrier, with its notched ear, he stops walking. He stands there for a long time, leaning on his stick, saying nothing at all."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "I can't sleep yet. I want to check on Chomolung first."
+    }
+  ],
+  "act3_pen_visit": [
+    {
+      "speaker": "",
+      "text": "Frost covers the fence wire like sugar. For the first time, every enclosure behind the clinic has a snow leopard in it."
+    },
+    {
+      "speaker": "",
+      "text": "Snowdrop walks the fence line, back and forth. At the gate she stops and presses her nose to the wire."
+    },
+    {
+      "speaker": "",
+      "text": "Kanchen sits up on his rock, staring at the dark Ridge. Sora lies as close to him as she can get, watching the same thing."
+    },
+    {
+      "speaker": "",
+      "text": "In the last pen, Chomolung lies in the straw with his bandaged paw stretched out. The notched ear. The white whiskers. He looks very old."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "The snare. The purple bait. A cage at the summit with your name on it. They came for you twice."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "You're safe in there. Nobody can reach you behind this fence."
+    },
+    {
+      "speaker": "",
+      "text": "Chomolung opens one pale eye. He doesn't look at <player>. He looks past <g:her|him>, up at the mountains."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "So why does it feel so wrong?"
+    }
+  ],
+  "act3_camp_arrival": [
+    {
+      "speaker": "Pemba:",
+      "text": "Made it, <player>! I came up the trail right behind you."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "The camp's empty... Vex and Lina must still be out on the mountain."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Without their map, they could be lost for hours. I'll keep watch on the trail."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "You shut this camp down: open those cages, disarm the snares, kill the generator, and grab anything that proves who's behind all this."
+    }
+  ],
+  "act3_ledger_found": [
+    {
+      "speaker": "",
+      "event": "give_ledger_and_keys",
+      "text": "On top of the crate: a battered ledger stamped with a snowflake-and-claw logo, and a ring of iron cage keys."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Supply drops, payments, every leopard they've tracked... this ledger is proof of everything. And these keys should open those cages."
+    }
+  ],
+  "act3_radio_log": [
+    {
+      "speaker": "",
+      "event": "give_radio_log",
+      "text": "The radio crackles with static. A log sheet is clipped beside it: \"BOSS ORDERS: capture Chomolung before the storm.\""
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Their orders, in writing. Dr. Tenzin will want to see this."
+    }
+  ],
+  "act3_cage_locked": [
+    {
+      "speaker": "<player>:",
+      "text": "Padlocked tight. The keys have to be somewhere in this camp."
+    }
+  ],
+  "act3_cage_open_marmot": [
+    {
+      "speaker": "",
+      "text": "The cage's cardboard sign reads: \"SNOW LEOPARD #1 (SMALL?)\""
+    },
+    {
+      "speaker": "",
+      "event": "cage_opened",
+      "text": "Click! A very fat, very angry marmot whistles at you and dives into a burrow."
+    }
+  ],
+  "act3_cage_open_yak": [
+    {
+      "speaker": "",
+      "text": "The cage's cardboard sign reads: \"SNOW LEOPARD #2 (THE BIG ONE!!! CHOMOLUNG???)\""
+    },
+    {
+      "speaker": "",
+      "event": "cage_opened",
+      "text": "Click! A young yak backs out very slowly, one fluffy hip at a time, still chewing."
+    }
+  ],
+  "act3_cages_all_open": [
+    {
+      "speaker": "<player>:",
+      "text": "Two cages, zero snow leopards... one very angry marmot and one yak. The Frost Syndicate is really bad at this."
+    }
+  ],
+  "act3_camp_pemba": [
+    {
+      "speaker": "Pemba:",
+      "text": "I've got the trail covered, <player>. Check your Field Logbook to see what's left."
+    }
+  ],
+  "act3_camp_return": [
+    {
+      "speaker": "<player>:",
+      "text": "That's everything. No more cages, no more snares. This camp is finished."
+    },
+    {
+      "stinger": "sting_syndicate",
+      "music": "syndicate",
+      "speaker": "",
+      "event": "syndicate_return",
+      "text": "Crunch... crunch... footsteps in the snow. Two tired figures trudge into camp."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Two HOURS walking in circles, because SOMEONE let the goat eat the map—"
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "...Vex. Look at the camp."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "The cages are open... the generator's off... WHO DID THIS?!"
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "pemba_blocks",
+      "text": "HEY! Freeze right there!"
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "Not HIM again! RUN!"
+    },
+    {
+      "speaker": "",
+      "event": "syndicate_bonk",
+      "text": "Vex spins left. Lina spins right. BONK!"
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Ow! Lina, you were supposed to go the OTHER left!"
+    },
+    {
+      "stinger": "sting_bakhra",
+      "speaker": "",
+      "event": "bakhra_charge",
+      "text": "MEEEEHHH! Bakhra barrels into camp and bumps them both—straight into a snowbank."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "Mmmph... I really hate that goat."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Ranger Station, this is Pemba at the summit. Two Frost Syndicate poachers in custody—plus one very helpful goat."
+    },
+    {
+      "speaker": "Boss (Radio):",
+      "text": "...Vex? Lina? Report."
+    },
+    {
+      "speaker": "",
+      "text": "Nobody answers. Pemba switches off the Syndicate radio."
+    },
+    {
+      "music": "blizzard",
+      "speaker": "",
+      "event": "storm_rolls_in",
+      "text": "A freezing gust tears across the camp. Snow starts whipping sideways."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "<player>, a blizzard's rolling over the pass—fast. And look: fresh tracks heading down into it."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Uneven... he's limping. It's Chomolung. I'll keep these two put until the park rangers get here."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Thermal Goggles on. Go find him!"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "On my way!"
+    }
+  ],
+  "act3_camp_arrest": [
+    {
+      "music": "syndicate",
+      "stinger": "sting_syndicate",
+      "speaker": "",
+      "event": "show_meanwhile_caption",
+      "text": "Meanwhile, back at the Summit Camp..."
+    },
+    {
+      "speaker": "",
+      "event": "rangers_arrive",
+      "text": "Boots crunch up the trail. Three park rangers in green jackets march into camp."
+    },
+    {
+      "speaker": "Ranger Captain Gurung:",
+      "text": "Pemba! We got your call. Where are these famous poachers?"
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Sitting on that crate. Dripping. Try not to step on the goat."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "We want a lawyer. And a towel. And a different goat."
+    },
+    {
+      "speaker": "Ranger Captain Gurung:",
+      "event": "cuff_vex_lina",
+      "text": "Scout Vex and Scout Lina of the Frost Syndicate, you are under arrest for illegal trapping and poisoning of protected wildlife."
+    },
+    {
+      "speaker": "Scout Lina:",
+      "text": "...Do we at least get hats? I lost mine in the cave."
+    },
+    {
+      "speaker": "Ranger Captain Gurung:",
+      "text": "The court will decide what happens to you. My guess? You'll be fixing every trail camera you ever cut."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Oh, I like that. I really like that."
+    },
+    {
+      "speaker": "Scout Vex:",
+      "text": "This is all that goat's fault."
+    },
+    {
+      "stinger": "sting_bakhra",
+      "speaker": "Bakhra:",
+      "event": "bakhra_bleats",
+      "text": "Mehhhh."
+    },
+    {
+      "music": "glacier_pass",
+      "speaker": "",
+      "event": "rangers_leave",
+      "text": "The rangers lead Vex and Lina down the mountain. Bakhra follows them for a while... then turns around and heads the other way."
+    }
+  ],
+  "act3_clinic_debate": [
+    {
+      "music": "debate",
+      "speaker": "",
+      "text": "Dr. Maya, Pemba and Elder Dorje are gathered in the middle of the Clinic when <player> walks in."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "<player>, you brought him home. Chomolung's paw is sprained, not broken. He'll heal."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "event": "step_maya",
+      "text": "But he's the oldest cat on the mountain, and the Syndicate came for him twice. Maybe... maybe he should stay here, where he's safe."
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "step_pemba",
+      "text": "Stay here? Maya, you saw Kanchen and Sora pacing that fence all week. You saw Snowdrop sniffing the gate every single morning. A pen keeps him alive, but it isn't a life."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "And what if they set another snare? Another poisoned bait? I can't patch him up a third time, Pemba."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "You tell every new student on their first day: this place is a hospital, not a home. Your words."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "event": "step_maya",
+      "text": "...I know what I said. That was before I treated four snow leopards in one season."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "<player>, you found all four of them. What do you think?"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "On my first day, I asked you that exact question. I thought fences were the answer."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "When I found Sora on that rock, I thought it again. If she'd been behind a fence, nobody could have poisoned her."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "But Kanchen climbs that rock every morning and stares at the Ridge. And Chomolung walked into that carrier like a king. I don't think a king would be happy in a pen."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "I think you're right that it's dangerous out there, Dr. Maya. And Pemba's right that they don't belong in here. I don't know how both can be true."
+    },
+    {
+      "speaker": "",
+      "text": "The room goes quiet. Elder Dorje taps his walking stick on the floor."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "event": "step_dorje",
+      "text": "You are both right. And you are both asking the wrong question."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "A fence protects one leopard. Stopping the people who hunt them protects every leopard on the mountain."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "<player> brought back their ledger and their orders. Names, routes, payments. That is how we protect Chomolung."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Dr. Tenzin knows the wildlife officers in Kathmandu. If that ledger reaches them... the Boss is finished."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Ranger HQ still has that old fax machine. <player>, send Dr. Tenzin every page tonight."
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "step_pemba",
+      "text": "And I'll put solar cameras on every trail from the Foothills to the Summit. Nobody sneaks up there again without us knowing."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "...Then there's nothing left to keep them here for. Not one of them."
+    },
+    {
+      "music": "indoors",
+      "speaker": "Dr. Maya:",
+      "event": "debate_done",
+      "text": "<player>, meet us at the north gate at sunrise. It's time to send our leopards home."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Snowdrop, Kanchen, Sora and Chomolung, going home together. Let's do it."
+    }
+  ],
+  "act3_maya_pass_reminder": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "The Syndicate's camp is somewhere past Glacier Pass, <player>. Take the north trail up through the Ridge. Find the camp, radio us, and don't take chances."
+    }
+  ],
+  "act3_maya_release_reminder": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Everyone's heading to the north gate, <player>. Let's send our leopards home together."
+    }
+  ],
+  "act3_release": [
+    {
+      "speaker": "",
+      "text": "At the Sanctuary's north gate, Snowdrop, Kanchen, Sora and Chomolung wait in the snow, ears up. The whole team is here."
+    },
+    {
+      "speaker": "",
+      "text": "Dr. Maya holds out a heavy iron key."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Ready, <player>? You brought every one of them home. You should be the one to let them go."
+    },
+    {
+      "speaker": "Nima:",
+      "text": "I packed extra Alpine Bait for the road. Just in case they get hungry on the way."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Nima, they're snow leopards. They can find their own breakfast."
+    },
+    {
+      "speaker": "Nima:",
+      "text": "Just in case."
+    },
+    {
+      "speaker": "",
+      "event": "tie_prayer_flags",
+      "text": "<player> unlocks the gate, then ties the little string of prayer flags from Kathmandu to the top. The wind catches them right away."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Open the gate slowly. Let them choose the mountain."
+    },
+    {
+      "speaker": "",
+      "event": "open_gate",
+      "text": "The heavy gate swings open with a long, slow creak."
+    },
+    {
+      "music": "release",
+      "speaker": "",
+      "event": "release_snowdrop",
+      "text": "Snowdrop goes first. She sniffs the cold air... then bounds up the trail without looking back."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Look at her go! That paw's as good as new."
+    },
+    {
+      "speaker": "",
+      "event": "release_kanchen",
+      "text": "Kanchen doesn't wait to be asked. He's through the gate in three long strides, then stops on a rock up the trail and looks back. He's waiting for someone."
+    },
+    {
+      "speaker": "",
+      "event": "release_sora",
+      "text": "Sora pauses at the gate and looks back at the Sanctuary once. Then she follows Kanchen. At his rock they touch noses and climb on together, side by side."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "And stay away from strange-smelling snacks, Sora!"
+    },
+    {
+      "speaker": "",
+      "event": "release_chomolung",
+      "text": "Last comes Chomolung. He limps a little, stops beside <player> for a long moment... then lifts his head and walks out of the gate like he owns the mountain."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Forty winters on these peaks, and I have never seen a finer cat."
+    },
+    {
+      "speaker": "",
+      "text": "High on the ridge, four shapes pause against the snow... and then they're gone."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "That's what this place is for, <player>. Not keeping them. Giving them back."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "A snow leopard belongs free on the snow. Never in a cage."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "...You remembered."
+    },
+    {
+      "speaker": "",
+      "event": "bakhra_arrives",
+      "text": "Clip-clop. Clip-clop. Something comes trotting DOWN the trail, the wrong way."
+    },
+    {
+      "stinger": "sting_bakhra",
+      "speaker": "Bakhra:",
+      "text": "Mehhhh."
+    },
+    {
+      "speaker": "Nima:",
+      "text": "...Is that a goat? Why is there a goat?"
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "leopards_released",
+      "text": "Long story. Very, very long story."
+    }
+  ],
+  "credits_roll": [
+    {
+      "speaker": "RANGER RIDGE",
+      "text": "A Sagarmatha Sanctuary story",
+      "style": "title"
+    },
+    {
+      "speaker": "Created by",
+      "text": "elpirata.dev"
+    },
+    {
+      "speaker": "Story & Design",
+      "text": "elpirata.dev"
+    },
+    {
+      "speaker": "Programming",
+      "text": "elpirata.dev"
+    },
+    {
+      "speaker": "Art",
+      "text": "elpirata.dev"
+    },
+    {
+      "speaker": "Music & Sound",
+      "text": "Ranger Ridge Main Theme and original score\ncomposed with Claude (Anthropic)"
+    },
+    {
+      "speaker": "Instrument Samples",
+      "text": "GeneralUser GS\nby S. Christian Collins\nschristiancollins.com"
+    },
+    {
+      "speaker": "Sanctuary Theme",
+      "text": "Composed by Jon K. Fite\nCC-BY 3.0"
+    },
+    {
+      "speaker": "\"I Never Came Home Again\"",
+      "text": "by MouthlessGames\nfrom Snowy Cozyness\nCC-BY 3.0"
+    },
+    {
+      "speaker": "\"Forest Whisper Theme\"",
+      "text": "by Cleyton Kauffman\nCC0"
+    },
+    {
+      "speaker": "\"Trouble Makers\"",
+      "text": "Music by Matthew Pablo\nwww.matthewpablo.com\nCC-BY 3.0 (edited for looping)"
+    },
+    {
+      "speaker": "\"Fantasy: Rising Moon\"",
+      "text": "by RandomMind\nCC0"
+    },
+    {
+      "speaker": "\"Sadness\"",
+      "text": "Music by Kistol\nCC0"
+    },
+    {
+      "speaker": "\"Roof of the World\"",
+      "text": "by Johan Brodd (jobromedia)\nCC-BY-SA 3.0"
+    },
+    {
+      "speaker": "\"Covert Operations\"",
+      "text": "by artisticdude\nCC0"
+    },
+    {
+      "speaker": "\"End of the Journey\"",
+      "text": "by Iñigo del Valle (ietsu)\nfrom A Journey's End\nCC-BY 3.0 (edited for volume)"
+    },
+    {
+      "speaker": "\"And Then We Left\"",
+      "text": "by Kim Lightyear\nCC-BY 3.0 (edited for volume)"
+    },
+    {
+      "speaker": "\"Walking on the Mesmerizing Sky in Spring\"",
+      "text": "by Eliot Corley (el-corleo)\nCC-BY 3.0 (edited for volume and trimmed)"
+    },
+    {
+      "speaker": "Sound Effects",
+      "text": "\"Menu2A\" by ViRiX, CC-BY 3.0 (trimmed)\n\"Goat bleat\" by leone, CC-BY 4.0 (edited)\nPlane flyby by jakobthiesen, CC-BY 3.0\nPencil sounds (CC0): pencil_write by NachtmahrTV,\npencil_erase by damsur\nRadio static: Radio Noise 1 (OpenGameArt)"
+    },
+    {
+      "speaker": "",
+      "text": "Some of the sounds in this project were created by ViRiX Dreamcore\nsoundcloud.com/virix"
+    },
+    {
+      "speaker": "Licences",
+      "text": "Music and sounds from OpenGameArt.org\ncreativecommons.org/licenses"
+    },
+    {
+      "speaker": "Starring",
+      "text": "<player>, Dr. Maya, Pemba, Nima & Elder Dorje"
+    },
+    {
+      "speaker": "The Leopards",
+      "text": "Snowdrop, Kanchen, Sora & Chomolung"
+    },
+    {
+      "speaker": "Also Starring",
+      "text": "Scout Vex, Scout Lina\nand Bakhra the goat (no relation to the map)"
+    },
+    {
+      "speaker": "Featuring",
+      "text": "Mama, Papa & Gaga\nDr. Tenzin, Asha & Bikash\nInspector Shrestha and the park rangers"
+    },
+    {
+      "speaker": "Special Thanks",
+      "text": "Dr. Tenzin, for the antitoxin"
+    },
+    {
+      "speaker": "Built with",
+      "text": "Godot Engine"
+    },
+    {
+      "speaker": "",
+      "text": "Snow leopards are listed as Vulnerable. Only about 6,100 adults are estimated to remain in the wild.",
+      "style": "fact"
+    },
+    {
+      "speaker": "Help protect real snow leopards",
+      "text": "Support the Snow Leopard Trust\nsnowleopard.org",
+      "style": "fact"
+    }
+  ],
+  "epilogue_slides": [
+    {
+      "speaker": "Spring",
+      "text": "",
+      "style": "title_card",
+      "backdrop": "black"
+    },
+    {
+      "speaker": "Snowdrop",
+      "text": "Spotted on a Pine Foothills trail camera, her paw fully healed. She's no longer a cub, and she's leaving tracks of her own, right past the camera <player> put up.",
+      "backdrop": "foothills",
+      "zoom": 1.5,
+      "tint": "#fff4e0",
+      "focus": "SnowDrop",
+      "show": [
+        "SnowDrop"
+      ],
+      "hide": [
+        "DorjeNPC",
+        "VexNPC",
+        "LinaNPC",
+        "PembaNPC",
+        "WireSnare"
+      ],
+      "frames": {
+        "SnowDrop": 64
+      }
+    },
+    {
+      "speaker": "Kanchen & Sora",
+      "text": "Seen together on Rhododendron Ridge. Sora made a full recovery, and the two now hunt the high cliffs side by side.",
+      "backdrop": "ridge",
+      "zoom": 1.5,
+      "tint": "#fff4e0",
+      "focus": "KanchenLeopard",
+      "show": [
+        "KanchenLeopard",
+        "SoraLeopard"
+      ],
+      "hide": [
+        "TaintedBaitCanister"
+      ],
+      "place": {
+        "SoraLeopard": [
+          22,
+          4
+        ]
+      },
+      "frames": {
+        "KanchenLeopard": 78,
+        "SoraLeopard": 84
+      }
+    },
+    {
+      "speaker": "Chomolung",
+      "text": "That notched ear turned up on the new Glacier Pass camera. Still king of the summit, and still nobody's prize.",
+      "backdrop": "glacier_pass",
+      "zoom": 1.5,
+      "focus": "ChomolungDen/Chomolung",
+      "show": [
+        "ChomolungDen",
+        "ChomolungDen/Chomolung"
+      ],
+      "hide": [
+        "BakhraCutscene"
+      ],
+      "frames": {
+        "ChomolungDen/Chomolung": 88
+      }
+    },
+    {
+      "speaker": "Dr. Maya",
+      "text": "She now teaches the valley's herders how to spot poison bait. Not one leopard has come into the Clinic since.",
+      "backdrop": "clinic",
+      "zoom": 2.0,
+      "focus": "MayaNPC",
+      "hide": [
+        "PembaNPC",
+        "DorjeNPC",
+        "SoraLeopard"
+      ],
+      "frames": {
+        "MayaNPC": 16
+      }
+    },
+    {
+      "speaker": "Pemba",
+      "text": "His solar cameras now watch every trail from the Foothills to the Summit. He names every cat they catch on film. He's up to 11. One of them is named <player>. (Very loud.)",
+      "backdrop": "foothills",
+      "zoom": 1.5,
+      "tint": "#fff4e0",
+      "focus": "TrailCamera",
+      "show": [
+        "PembaNPC",
+        "TrailCamera"
+      ],
+      "hide": [
+        "SnowDrop",
+        "DorjeNPC",
+        "VexNPC",
+        "LinaNPC",
+        "WireSnare"
+      ],
+      "place": {
+        "PembaNPC": [
+          -16,
+          4
+        ]
+      },
+      "frames": {
+        "PembaNPC": 38
+      }
+    },
+    {
+      "speaker": "Elder Dorje",
+      "text": "He leads a new group of student rangers up the trails, heel, roll, toe. About <player> he says: \"<g:She|He> was very noisy at first.\" Then: \"<g:She|He> learned.\"",
+      "backdrop": "foothills",
+      "zoom": 1.5,
+      "tint": "#fff4e0",
+      "focus": "DorjeNPC",
+      "show": [
+        "DorjeNPC"
+      ],
+      "hide": [
+        "SnowDrop",
+        "VexNPC",
+        "LinaNPC",
+        "PembaNPC",
+        "WireSnare"
+      ],
+      "frames": {
+        "DorjeNPC": 24
+      }
+    },
+    {
+      "speaker": "Dr. Tenzin",
+      "text": "The officers found more purple bait in the warehouse. Dr. Tenzin's antidote healed the other animals the Syndicate poisoned. Foxes, mostly. One very angry marmot.",
+      "backdrop": "pharmacy",
+      "zoom": 1.5,
+      "focus": "TenzinNPC",
+      "focus_offset": [
+        0,
+        20
+      ]
+    },
+    {
+      "speaker": "Vex & Lina",
+      "text": "Handed over to the park rangers at their own camp. Their sentence: repairing every trail camera they ever cut, under Pemba's supervision. Vex is still rubbing his head. Lina is actually pretty good with a screwdriver.",
+      "backdrop": "foothills",
+      "zoom": 1.5,
+      "focus": "VexNPC",
+      "show": [
+        "VexNPC",
+        "LinaNPC"
+      ],
+      "hide": [
+        "SnowDrop",
+        "DorjeNPC",
+        "PembaNPC"
+      ],
+      "frames": {
+        "VexNPC": 48,
+        "LinaNPC": 56
+      }
+    },
+    {
+      "speaker": "Bakhra & Nima",
+      "text": "Bakhra followed everyone back from the north gate and refused to leave. Nima made him a bed by the courtyard. He ate her logbook. \"...He stays.\"",
+      "backdrop": "sanctuary",
+      "zoom": 1.5,
+      "tint": "#fff4e0",
+      "focus": "NimaNPC",
+      "show": [
+        "NimaNPC",
+        "BakhraRelease"
+      ],
+      "hide": [
+        "SnowdropEnclosure",
+        "KanchenEnclosure",
+        "SoraEnclosure",
+        "ChomolungEnclosure",
+        "MayaNPC"
+      ],
+      "place": {
+        "BakhraRelease": [
+          18,
+          4
+        ]
+      },
+      "frames": {
+        "NimaNPC": 40
+      }
+    },
+    {
+      "speaker": "<player>",
+      "text": "Back at school, <player> types up a final field paper: \"What the Snow Leopards Taught Me.\"",
+      "typed_line": "We didn't keep them safe by building fences. We kept them safe by protecting their home.",
+      "backdrop": "dorm",
+      "background": "night",
+      "zoom": 1.5,
+      "focus": "TextureRect",
+      "focus_offset": [
+        0,
+        20
+      ],
+      "show_player": true,
+      "player_pos": [
+        87,
+        184
+      ]
+    }
+  ],
+  "act3_sendoff_dorje": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "There is one more leopard up there, <player>. The oldest on the mountain. Chomolung."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "I have seen him only three times in forty winters. Bigger than Kanchen. Gray as the rocks. A notch in his left ear from a fight long ago."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "The Syndicate wants him most of all. If you see him..."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Heel, roll, toe. I'll be a shadow."
+    },
+    {
+      "speaker": "Elder Dorje:",
+      "text": "...Good.",
+      "event": "dorje_briefing_done"
+    }
+  ],
+  "act3_sendoff_pemba": [
+    {
+      "speaker": "Pemba:",
+      "text": "I'm fixing the last two cameras on the Ridge this morning. Then I'll be right behind you. Don't have all the fun without me!"
+    }
+  ],
+  "act3_sendoff_nima": [
+    {
+      "speaker": "Nima:",
+      "event": "refill_bait",
+      "text": "Extra socks, warm flatbread, and Alpine Bait. You're packed."
+    },
+    {
+      "speaker": "Nima:",
+      "text": "Calm heart, sweet <g:girl|boy>."
+    }
+  ],
+  "sanctuary_gate_need_intro": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Hold on, <player>! Come see me inside the Clinic first before heading up the north trail."
+    }
+  ],
+  "sanctuary_gate_need_crew": [
+    {
+      "speaker": "Elder Dorje:",
+      "text": "Not so fast, <player>. Finish Dr. Maya's first assignment. Introduce yourself to {names} around the Sanctuary first."
+    }
+  ],
+  "tenzin_hurry_back": [
+    {
+      "speaker": "Dr. Tenzin:",
+      "text": "Hurry back to Sora, <player>! Keep that cooler upright the whole way."
+    }
+  ],
+  "tenzin_after_sora": [
+    {
+      "speaker": "Dr. Tenzin:",
+      "text": "Sora is on her feet again? Wonderful news, <player>. Tell Maya my door is always open."
+    }
+  ],
+  "caption_drive_to_kathmandu": [
+    {
+      "speaker": "",
+      "text": "Down the winding mountain road to Kathmandu..."
+    }
+  ],
+  "caption_drive_home": [
+    {
+      "speaker": "",
+      "text": "She drives all night, one hand on the cooler, all the way back up the mountain..."
+    }
+  ],
+  "caption_night_act1": [
+    {
+      "speaker": "",
+      "text": "Night settles over Sagarmatha Valley Sanctuary as Snowdrop rests safely..."
+    }
+  ],
+  "caption_ridge_meanwhile": [
+    {
+      "speaker": "",
+      "text": "Meanwhile, high on Rhododendron Ridge..."
+    }
+  ],
+  "act2_nima_road_snack": [
+    {
+      "speaker": "",
+      "event": "give_tea_flatbread",
+      "text": "Nima hurries over from the well and presses a thermos of hot tea and a bundle of flatbread into <player>'s hands."
+    },
+    {
+      "speaker": "Nima:",
+      "text": "For the road, <g:sweet girl|sweet boy>. Don't rush the mountain. But don't dawdle, either."
+    }
+  ],
+  "act3_radio_news": [
+    {
+      "speaker": "",
+      "event": "radio_on",
+      "text": "At dawn, Pemba twists the dial of Nima's old radio on the edge of the courtyard well. Static... music... then a voice.",
+      "radio": true
+    },
+    {
+      "speaker": "Radio Kathmandu:",
+      "text": "Morning news bulletin. Criminal syndicate \"the Frost Syndicate\" ARRESTED!"
+    },
+    {
+      "speaker": "Radio Kathmandu:",
+      "text": "Acting on a ledger delivered by pharmacist Dr. Tenzin, wildlife officers arrested the group's leader, known only as \"the Boss,\" at a warehouse near the old city."
+    },
+    {
+      "speaker": "Radio Kathmandu:",
+      "text": "Two scouts were arrested earlier by park rangers near Glacier Pass. Officials thanked Sagarmatha Valley Sanctuary and a student ranger for their courage."
+    },
+    {
+      "speaker": "Radio Kathmandu:",
+      "text": "In the words of one officer: \"Without that ledger, we never would have found them.\""
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "WOOOOO!"
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "The Boss is finished. No more snares. No more purple bait. Now we can do what we're here to do."
+    }
+  ],
+  "act3_fax_ledger": [
+    {
+      "speaker": "",
+      "text": "The old fax machine sits in the corner under a layer of dust. Nobody has used it in years."
+    },
+    {
+      "speaker": "",
+      "text": "<player> smacks it twice. It whirs, beeps and screeches like a robot with a sore throat."
+    },
+    {
+      "speaker": "",
+      "text": "Page by page, <player> feeds in the Frost Syndicate's ledger, then the Boss's orders from the radio log."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Every name. Every route. Every payment. Go on, all the way to Kathmandu."
+    }
+  ],
+  "act3_tenzin_fax": [
+    {
+      "speaker": "",
+      "music": "urgent",
+      "text": "Meanwhile, in Kathmandu..."
+    },
+    {
+      "speaker": "",
+      "event": "fax_printing",
+      "text": "In the back of a tiny pharmacy with a blue door, an old fax machine prints page after page."
+    },
+    {
+      "speaker": "Dr. Tenzin:",
+      "event": "fax_done",
+      "text": "Names. Routes. Payments. Every trail they use and every person who pays them."
+    },
+    {
+      "speaker": "",
+      "text": "Dr. Tenzin picks up the phone and calls the Sanctuary.",
+      "sfx": "phone_ring"
+    },
+    {
+      "speaker": "Dr. Tenzin (Phone):",
+      "text": "I have it all. I know the officers at the Wildlife Bureau. I'm driving it over to them myself. Right now."
+    },
+    {
+      "speaker": "",
+      "text": "Then there is nothing to do but wait."
+    }
+  ],
+  "act3_goodnight": [
+    {
+      "speaker": "",
+      "text": "<player> can't sleep. Wrapped in a wool blanket, <g:she|he> sits down in the frosty grass outside Chomolung's fence."
+    },
+    {
+      "speaker": "",
+      "text": "The old leopard opens one eye and looks at <g:her|him>. He doesn't growl. He just watches, calm and steady, as if he already knows."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Tomorrow, you're going home."
+    }
+  ],
+  "act1_pemba_gear": [
+    {
+      "speaker": "Pemba:",
+      "text": "Wait, wait, wait! You can't go up there empty-handed."
+    },
+    {
+      "speaker": "",
+      "event": "give_act1_gear",
+      "text": "Pemba hands <player> a pair of wire cutters with red rubber handles, and two small green boxes with solar panels on top."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Spare trail cameras. If you find one of ours that's broken, swap it out. Strap around the tree, lens at the trail, press the green button. Easy."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "And the wire cutters?"
+    },
+    {
+      "speaker": "Pemba:",
+      "event": "gear_up_done",
+      "text": "...Hopefully you won't need those."
+    }
+  ],
+  "act2_snowdrop_morning": [
+    {
+      "speaker": "",
+      "text": "<player> goes out to the pens before breakfast, while the sky is still pale pink. Snowdrop is curled up on her straw, her tail wrapped over her nose."
+    },
+    {
+      "speaker": "",
+      "text": "<player> stops a few steps from the fence and just watches. Snowdrop lifts her head, yawns, showing very sharp teeth, and puts her head back down."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Good morning to you too."
+    }
+  ],
+  "act2_pemba_ready": [
+    {
+      "speaker": "Pemba:",
+      "text": "Ready, partner? My new camera caught boot prints on the north trail last night. Big ones, zigzag soles. Not ours."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Ready.",
+      "event": "pemba_ready_done"
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Then let's go. I'll meet you up in the Pine Foothills."
+    }
+  ],
+  "act2_pemba_rope": [
+    {
+      "speaker": "Pemba:",
+      "text": "Wait, you'll need this. Kanchen's too big for the little carrier. Tie this rope to the sled in the Shed.",
+      "event": "give_rope"
+    }
+  ],
+  "act2_sled_ready": [
+    {
+      "speaker": "",
+      "text": "<player> ties Pemba's rope to the sled and straps the big portable enclosure on top. Metal bars, a padded floor, and a door that slides shut."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Heavy. But big enough for the king of the Ridge."
+    }
+  ],
+  "act2_hq_camera_cam5": [
+    {
+      "speaker": "Pemba:",
+      "text": "CAM 5, upper ledges, last night. Watch.",
+      "event": "cam5_start"
+    },
+    {
+      "speaker": "",
+      "text": "Two figures creep into the frame. Vex and Lina. And... a goat?"
+    },
+    {
+      "speaker": "",
+      "text": "Lina sets something on a rock, gloves on, and backs away fast.",
+      "event": "cam5_bait"
+    },
+    {
+      "speaker": "",
+      "text": "Then they're gone, back up the mountain.",
+      "event": "cam5_leave"
+    },
+    {
+      "speaker": "",
+      "text": "A few minutes later, a smaller leopard slinks in. She sniffs the rock... and eats.",
+      "event": "cam5_sora"
+    },
+    {
+      "speaker": "",
+      "text": "Then she wanders off. Wobbly.",
+      "event": "cam5_wobble"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "The second heat signature from the monitor! That has to be Sora."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "If that bait was laced, she's in trouble. Goggles on, back up the Ridge. Fast."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "Oh, and watch out for the goat. Don't ask. Just... watch out for the goat."
+    }
+  ],
+  "act3_pens_talk": [
+    {
+      "speaker": "",
+      "text": "Kanchen has climbed the tallest rock in his pen and is staring up at the Ridge, his long tail twitching. Even Sora, still a little wobbly, lifts her head to look."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "They do that all day. Snowdrop's been pacing since her paw got better. Kanchen climbs that rock every morning and just... stares."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "But they're safe in there. Nobody can poison them in there."
+    },
+    {
+      "speaker": "",
+      "text": "Pemba watches Snowdrop reach the corner of the fence, turn around and start back again."
+    },
+    {
+      "speaker": "Pemba:",
+      "text": "...Safe isn't the same as happy."
+    },
+    {
+      "speaker": "",
+      "text": "Dr. Maya stands at the fence, looking more tired than <player> has ever seen her."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Three snow leopards in one week. I've been doing this for ten years, <player>. I've never had three in one week."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Every time I open that gate and send one home, I wonder if I'm sending it back to a snare.",
+      "event": "pens_talk_done"
+    }
+  ],
+  "act3_trail_map": [
+    {
+      "speaker": "",
+      "text": "The big paper map of the valley covers half the wall. Red pins mark Pemba's cameras."
+    },
+    {
+      "speaker": "",
+      "text": "<player> traces the route with a finger: up the north trail, through the Pine Foothills, across Rhododendron Ridge, then up through a narrow gap between two mountains, where the ice never melts."
+    },
+    {
+      "speaker": "<player>:",
+      "text": "Glacier Pass. I could find it with my eyes closed.",
+      "event": "trail_map_done"
+    }
+  ],
+  "act3_pack_gear": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Backpack, <player>. Let me check it. Twice."
+    },
+    {
+      "speaker": "",
+      "text": "Thermal Goggles. Radio. Alpine Bait. Wire cutters. Rope. A first aid kit. Extra socks, because Nima insisted."
+    },
+    {
+      "speaker": "Dr. Maya:",
+      "text": "The Syndicate's camp is somewhere past Glacier Pass. Find the camp. Radio us. Don't take chances.",
+      "event": "gear_packed"
+    },
+    {
+      "speaker": "<player>:",
+      "text": "I won't."
+    }
+  ],
+  "act2_meet_at_pens_pemba": [
+    {
+      "speaker": "Pemba:",
+      "text": "Meet me by the pens, <player>."
+    }
+  ],
+  "act2_meet_at_pens_maya": [
+    {
+      "speaker": "Dr. Maya:",
+      "text": "Meet us by the pens, <player>."
+    }
+  ],
+  "toasts": {
+    "bait_out": "Out of Alpine Bait. Nima keeps extra in the Sanctuary.",
+    "camp_banner_down": "Syndicate banner down!",
+    "camp_cage_count": "Cages open: %d of %d",
+    "camp_generator_off": "Generator off!",
+    "camp_padlocked": "Padlocked. Find the cage keys first.",
+    "camp_pemba_watching": "Pemba is watching the trail. Check your Logbook for what's left.",
+    "camp_shut_down_find_chomolung": "Camp shut down! Now find Chomolung.",
+    "camp_shut_down_trail": "Camp shut down! Head back to the trail.",
+    "camp_snare_count": "Snares disarmed: %d of %d",
+    "clinic_hurry_to_jeep": "Hurry! The Jeep is outside the Clinic.",
+    "clinic_meet_at_gate": "Everyone's meeting at the north gate.",
+    "clinic_snares_first": "Cut all six snares in the Pine Foothills first.",
+    "clinic_sora_healed": "Sora is healed!",
+    "dorm_not_sleepy": "Not sleepy yet. There's still work to do.",
+    "field_logbook_entry": "Field Logbook: %s",
+    "foothills_bait_placed": "Bait placed. Now duck behind a boulder and wait.",
+    "foothills_camera_wires_cut": "Trail camera offline. The wires are cut!",
+    "foothills_need_cutters": "You need wire cutters for that.",
+    "foothills_need_spare_camera": "You need a spare camera from Pemba first.",
+    "foothills_snare_count": "Snares cut: %d of %d",
+    "foothills_snare_disarmed": "Snare disarmed!",
+    "foothills_snare_first": "Cut the wire snare first.",
+    "foothills_snares_all_cut": "All six snares cut! Report to the Clinic.",
+    "foothills_snares_found": "The Syndicate left snares on this trail. Cut all six.",
+    "foothills_snowdrop_rescued": "Snowdrop rescued! Bring her home to Dr. Maya.",
+    "got_acceptance_letter": "Got Acceptance Letter!",
+    "got_alpine_bait": "Got Alpine Bait (x3)!",
+    "got_antitoxin": "Got Antitoxin Serum! Keep the cooler upright.",
+    "got_carrier_sled": "Got Carrier Sled!",
+    "got_cutters_and_cameras": "Got Wire Cutters and Trail Cameras!",
+    "got_field_logbook": "Got Field Logbook!",
+    "got_ledger_and_keys": "Got Poacher Ledger and Cage Keys!",
+    "got_prayer_flags": "Got Prayer Flags!",
+    "got_radio_log": "Got Radio Log!",
+    "got_rope": "Got Rope!",
+    "got_tainted_bait": "Got Purple Bait Sample! Rush Sora to Dr. Maya.",
+    "got_tea_and_flatbread": "Got Tea and Flatbread!",
+    "got_thermal_goggles": "Got Thermal Goggles!",
+    "hq_fax_machine": "An old fax machine, under a layer of dust.",
+    "hq_monitor_quiet": "The monitor feed is quiet.",
+    "hq_trail_map": "The big paper map of the valley. Red pins mark Pemba's cameras.",
+    "morning_default": "Morning!",
+    "need_goggles": "You need Pemba's Thermal Goggles first.",
+    "pass_bait_placed": "Bait placed. Now duck behind a boulder and wait.",
+    "pass_blizzard_goggles": "Blizzard! Tap GOGGLES to spot Chomolung's heat.",
+    "pass_chomolung_rescued": "Chomolung rescued! Bring him home to Dr. Maya.",
+    "pass_find_chomolung_first": "Chomolung is out in this storm. Find him first.",
+    "pass_syndicate_fled": "The Syndicate ran off. Follow their tracks north to the camp.",
+    "plaza_serum_first": "Get the serum from Dr. Tenzin first.",
+    "rest_default": "The sun's going down. Time to rest in your room.",
+    "ridge_back_to_clinic": "Dr. Maya wants you back at the Clinic.",
+    "ridge_bait_placed": "Bait placed. Now duck behind a boulder and wait.",
+    "ridge_check_monitor_first": "Check the night-vision monitor in Ranger HQ first.",
+    "ridge_find_sora_goggles": "Find Sora! Tap GOGGLES to spot her heat.",
+    "ridge_kanchen_wary": "Kanchen is wary. Bait the marked spot, then hide.",
+    "ridge_need_sled": "Kanchen's too big for the small carrier. Get the sled from the Shed.",
+    "ridge_pass_too_dangerous": "The pass is too dangerous right now. Help Sora first.",
+    "ridge_return_to_clinic": "Bring Kanchen home to the Clinic.",
+    "ridge_whiteout_goggles": "Whiteout! Tap GOGGLES to see heat tracks.",
+    "sanctuary_chomolung_resting": "Chomolung is resting his paw. Dr. Maya wants to talk in the Clinic.",
+    "sanctuary_crew_waiting": "Morning! The crew is waiting in the Clinic.",
+    "sanctuary_everyone_asleep": "Everyone's asleep. Check on Chomolung first.",
+    "sanctuary_fax_first": "Send the ledger to Dr. Tenzin first. The fax is in Ranger HQ.",
+    "sanctuary_get_ready_first": "Get ready first: the trail map in Ranger HQ, your pack with Dr. Maya, and a word with Elder Dorje.",
+    "sanctuary_getting_late": "It's getting late. Time to rest in your room.",
+    "sanctuary_jeep_idle": "The Sanctuary Jeep. No trips today.",
+    "sanctuary_leopards_free": "All four snow leopards are free!",
+    "sanctuary_pemba_waiting": "Pemba's waiting for you by Ranger HQ.",
+    "sanctuary_pemba_waving": "Pemba's waving you over by Ranger HQ.",
+    "sanctuary_rest_first": "It's getting late. Time to rest in your room.",
+    "sanctuary_serum_to_maya": "Bring the serum to Dr. Maya in the Clinic.",
+    "sanctuary_too_dark_trail": "It's too dark for the trail. Check on Chomolung first.",
+    "save_failed": "Couldn't save.",
+    "save_slot_saved": "Slot %d saved.",
+    "shed_sled_look": "The big carrier sled, for the big cats.",
+    "shed_sled_needs_rope": "It needs a rope to pull it. Pemba has one."
+  }
 }

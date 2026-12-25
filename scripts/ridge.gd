@@ -154,11 +154,11 @@ func _show_entry_hint() -> void:
 	var cutscene_done: bool = "act2_planting_cutscene_done" in GameState and bool(GameState.act2_planting_cutscene_done)
 	var bagged: bool = "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
 	if kanchen_saved and not cutscene_done:
-		item_toast.show_item("Dr. Maya wants you back at the Clinic!", 3, 3.0)
+		item_toast.show_item(DialogueLoader.toast("ridge_back_to_clinic"), 3, 3.0)
 	elif cutscene_done and not bagged:
-		item_toast.show_item("Find Sora! Tap GOGGLES to spot her heat signature.", 7, 3.0)
+		item_toast.show_item(DialogueLoader.toast("ridge_find_sora_goggles"), 7, 3.0)
 	else:
-		item_toast.show_item("Whiteout! Tap GOGGLES to see heat tracks.", 7, 3.0)
+		item_toast.show_item(DialogueLoader.toast("ridge_whiteout_goggles"), 7, 3.0)
 
 
 func _setup_camera_limits() -> void:
@@ -241,7 +241,7 @@ func _toggle_goggles() -> void:
 		return
 	if "has_thermal_goggles" in GameState and not bool(GameState.has_thermal_goggles):
 		if item_toast:
-			item_toast.show_item("You need Pemba's Thermal Goggles!", 7, 2.4)
+			item_toast.show_item(DialogueLoader.toast("need_goggles"), 7, 2.4)
 		return
 	goggles_on = not goggles_on
 	_apply_goggles(true)
@@ -389,15 +389,15 @@ func _on_bait_spot_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
 
 	if require_hq_footage and "hq_footage_checked" in GameState and not bool(GameState.hq_footage_checked):
 		if item_toast:
-			item_toast.show_item("Check the night-vision monitor in Ranger HQ first.", 7, 2.6)
+			item_toast.show_item(DialogueLoader.toast("ridge_check_monitor_first"), 7, 2.6)
 		return
 	if not bool(GameState.has_carrier_sled) and not bool(GameState.kanchen_rescued):
 		if item_toast:
-			item_toast.show_item("Kanchen's too big for the small carrier. Get the sled from the Shed.", 3, 2.8)
+			item_toast.show_item(DialogueLoader.toast("ridge_need_sled"), 3, 2.8)
 		return
 	if GameState.alpine_bait_count <= 0:
 		if item_toast:
-			item_toast.show_item("Out of Alpine Bait! Visit Nima at the Sanctuary.", 5, 2.5)
+			item_toast.show_item(DialogueLoader.toast("bait_out"), 5, 2.5)
 		return
 
 	GameState.alpine_bait_count -= 1
@@ -409,7 +409,7 @@ func _on_kanchen_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) ->
 		return
 	_consume_click()
 	if item_toast:
-		item_toast.show_item("Kanchen is wary. Bait the marked spot, then hide!", 5, 2.6)
+		item_toast.show_item(DialogueLoader.toast("ridge_kanchen_wary"), 5, 2.6)
 
 
 func _start_bait_sequence() -> void:
@@ -420,7 +420,7 @@ func _start_bait_sequence() -> void:
 		bait_sprite.visible = true
 		bait_sprite.modulate.a = 1.0
 	if item_toast:
-		item_toast.show_item("Placed Alpine Bait! Hide behind a boulder!", 5, 2.6)
+		item_toast.show_item(DialogueLoader.toast("ridge_bait_placed"), 5, 2.6)
 
 	await get_tree().create_timer(lure_delay).timeout
 	if not is_inside_tree() or kanchen == null or bait_spot == null:
@@ -539,14 +539,14 @@ func _on_dialogue_finished() -> void:
 			_play_dialogue("act2_maya_radio_return")
 		"act2_maya_radio_return":
 			if item_toast:
-				item_toast.show_item("Return to the Clinic!", 3, 2.6)
+				item_toast.show_item(DialogueLoader.toast("ridge_return_to_clinic"), 3, 2.6)
 		"act2_sora_toxin_found":
 			if sora:
 				heat_nodes.erase(sora)
 				sora.visible = false
 				sora.input_pickable = false
 			if item_toast:
-				item_toast.show_item("Got Tainted Bait Sample! Rush Sora to Dr. Maya!", 5, 3.0)
+				item_toast.show_item(DialogueLoader.toast("got_tainted_bait"), 5, 3.0)
 
 
 func _on_south_exit_entered(body: Node) -> void:
@@ -594,7 +594,7 @@ func _on_north_pass_entered(body: Node) -> void:
 		_stop_player_walk()
 		player.global_position.y += 12.0
 		if item_toast:
-			item_toast.show_item("The pass is too dangerous right now. Finish helping Sora first.", 3, 2.6)
+			item_toast.show_item(DialogueLoader.toast("ridge_pass_too_dangerous"), 3, 2.6)
 		return
 
 	is_transitioning = true

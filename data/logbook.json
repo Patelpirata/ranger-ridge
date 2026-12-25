@@ -1,5 +1,5 @@
 {
-	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left. Objectives: \"show\" = hidden until met; \"until\" = passed over once met (older saves, or a new assignment the story has moved past); \"off\": true = hidden while its gameplay isn't built yet. \"field\": true = a daytime entry: written the moment its unlock is met (a toast, then the Field Logbook opens on the Journal page); optional \"toast\" for the toast's words.",
+	"_about": "Words for the Field Logbook screen (scripts/field_logbook_ui.gd). Requirements: a GameState flag, item:<id>, camp:<task>, !opposite, a&b (all), a|b (any), or empty (always). <player> becomes the player's name. Journal: \"id\" names an entry; \"bedtime\": true makes Rory write it in bed in sanctuary_dorm.tscn at the end of its day, with an optional \"intro\" and \"outro\" line of narration. \"until\": the night is skipped once this is met (older saves already past that day). \"days\": the day shown at the top of the Field Logbook is the highest one whose \"when\" is met (\"night:<id>\" = that bedtime entry is written). Each day also lists story flags so older saves show the right day. In a line, ~old~ is crossed out as she writes it (\"~0~ 1\"); the Field Logbook screen shows only what's left. Objectives: \"show\" = hidden until met; \"until\" = passed over once met (older saves, or a new assignment the story has moved past); \"off\": true = hidden while its gameplay isn't built yet. \"field\": true = a daytime entry: written the moment its unlock is met (a toast, then the Field Logbook opens on the Journal page); optional \"toast\" for the toast's words. \"night\": true = written in bed in the dorm when a scene sends Rory there (GameState.send_to_bed); \"morning\" = the toast if she wakes in her room.",
 	"complete_text": "Semester complete! Snowdrop, Kanchen, Sora and Chomolung are home.",
 	"counter_empty_suffix": ". (For now.)",
 	"counter_suffix": ".",
@@ -38,7 +38,7 @@
 		{
 			"title": "Rest for the night",
 			"done": "night:day1_night",
-			"hint": "Your room is in the dorm. Tap the bed when you're ready to write up Day 1.",
+			"hint": "Head to your room in the dorm.",
 			"show": "met_pemba_greeting&met_nima_greeting&met_dorje_greeting",
 			"until": "foothills_camera_checked|snowdrop_rescued"
 		},
@@ -125,6 +125,13 @@
 			"hint": "Dr. Maya, Pemba and Elder Dorje are waiting."
 		},
 		{
+			"title": "Rest for the night",
+			"done": "night:day3_night",
+			"hint": "Head to your room in the dorm.",
+			"show": "act2_clinic_debrief_done",
+			"until": "hq_footage_checked|kanchen_rescued"
+		},
+		{
 			"title": "Check the night-vision monitor in Ranger HQ",
 			"done": "hq_footage_checked|kanchen_rescued"
 		},
@@ -149,6 +156,13 @@
 			"title": "Find Kanchen on Rhododendron Ridge",
 			"done": "kanchen_rescued",
 			"hint": "Goggles on in the whiteout. If he steals the bait, set it deeper and try again."
+		},
+		{
+			"title": "Rest for the night",
+			"done": "night:day4_night",
+			"hint": "Head to your room in the dorm.",
+			"show": "kanchen_rescued",
+			"until": "act2_planting_cutscene_done|tainted_bait_collected"
 		},
 		{
 			"title": "Dr. Maya radioed: come straight back to the Clinic",
@@ -198,10 +212,17 @@
 			"until": "act3_bakhra_cutscene_done|summit_camp_cleared"
 		},
 		{
+			"title": "Rest for the night",
+			"done": "night:day6",
+			"hint": "Head to your room in the dorm.",
+			"show": "pens_talk_done",
+			"until": "act3_bakhra_cutscene_done|summit_camp_cleared"
+		},
+		{
 			"title": "Get ready for Glacier Pass",
 			"done": "glacier_prep_done",
 			"hint": "Thermal Goggles, radio, Alpine Bait, wire cutters, rope, first aid kit. Extra socks, because Nima insisted.",
-			"show": "sora_healed",
+			"show": "night:day6",
 			"until": "act3_bakhra_cutscene_done|summit_camp_cleared",
 			"steps": [
 				{
@@ -397,17 +418,24 @@
 				"Nima was right. The calm ranger notices.",
 				"More leopards are sick up on Rhododendron Ridge.",
 				"Tomorrow, we go higher."
-			]
+			],
+			"night": true
 		},
 		{
-			"id": "day3",
-			"unlock": "act2_foothills_cutscene_done",
-			"title": "Day 3",
+			"id": "day3_night",
+			"unlock": "act2_clinic_debrief_done",
+			"title": "Day 3, night",
 			"lines": [
+				"Snowdrop yawned at me. (Progress!)",
 				"Met the Frost Syndicate: Vex and Lina. They BONKED.",
+				"Six snares pulled. Six.",
 				"They ran to Rhododendron Ridge, where the sick leopards are.",
 				"Next: find Kanchen."
-			]
+			],
+			"bedtime": true,
+			"until": "hq_footage_checked|kanchen_rescued",
+			"morning": "Morning! Check the night-vision monitor in Ranger HQ.",
+			"rest_toast": "Long day. Time to rest in your room."
 		},
 		{
 			"id": "day4_night",
@@ -416,8 +444,15 @@
 			"lines": [
 				"Kanchen: king of the Ridge. Fast. Smart. Stole my first bait.",
 				"Second try: CLICK.",
-				"Snow leopards in the sanctuary: 2."
-			]
+				"Snow leopards in the sanctuary: 2.",
+				"The Syndicate was out there in the storm.",
+				"So was the little white blob from Camera Three."
+			],
+			"intro": "That night, with Kanchen settled in the pen next to Snowdrop, <player> opens the Field Logbook.",
+			"bedtime": true,
+			"until": "act2_planting_cutscene_done|tainted_bait_collected",
+			"morning": "Morning! Dr. Maya wants you in the Clinic.",
+			"rest_toast": "Kanchen is safe. Time to rest in your room."
 		},
 		{
 			"id": "day5",
@@ -433,14 +468,23 @@
 		},
 		{
 			"id": "day6",
-			"unlock": "sora_healed",
+			"unlock": "pens_talk_done",
 			"title": "Day 6",
 			"lines": [
 				"Kathmandu: temples, tea, kids in the plaza.",
 				"The old man said: walk with a calm heart.",
 				"Sora woke up and growled at us. Best sound ever.",
 				"Snow leopards in the sanctuary: 3.",
-				"Pemba says safe isn't the same as happy. Is he right?"
+				"Pemba says safe isn't the same as happy. Is he right?",
+				"Next stop: Glacier Pass."
+			],
+			"bedtime": true,
+			"until": "act3_bakhra_cutscene_done|summit_camp_cleared",
+			"morning": "Morning!",
+			"rest_toast": "It's getting late. Time to rest in your room.",
+			"next": "res://scenes/act2_transition.tscn",
+			"sets": [
+				"act3_intro_seen"
 			]
 		},
 		{
@@ -479,7 +523,8 @@
 				"Snow leopards in the sanctuary: 4.",
 				"Should he stay? I don't know."
 			],
-			"intro": "That night, <player> sits on the bed wrapped in two blankets, hands around a mug of Nima's tea, and opens the Field Logbook."
+			"intro": "That night, <player> sits on the bed wrapped in two blankets, hands around a mug of Nima's tea, and opens the Field Logbook.",
+			"night": true
 		},
 		{
 			"id": "day8_late",
@@ -489,7 +534,8 @@
 				"Every pen has a leopard in it now.",
 				"Chomolung is safe behind the fence. Nobody can reach him.",
 				"So why does it feel so wrong?"
-			]
+			],
+			"night": true
 		},
 		{
 			"id": "day9_night",
@@ -500,7 +546,8 @@
 				"A fence protects one leopard.",
 				"Stopping the hunters protects all of them.",
 				"Tomorrow: the north gate."
-			]
+			],
+			"night": true
 		},
 		{
 			"id": "day10",
@@ -512,7 +559,8 @@
 				"Snow leopards in the sanctuary: 0.",
 				"Best number ever.",
 				"Goats in the sanctuary: 1."
-			]
+			],
+			"night": true
 		}
 	],
 	"days": [

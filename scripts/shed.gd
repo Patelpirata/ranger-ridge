@@ -127,11 +127,11 @@ func _on_sled_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 		player.is_moving_to_tap = false
 	if not bool(GameState.act2_clinic_debrief_done):
 		if item_toast:
-			item_toast.show_item("The big carrier sled, for the big cats.", 3, 2.4)
+			item_toast.show_item(DialogueLoader.toast("shed_sled_look"), 3, 2.4)
 		return
 	if not GameState.has_item("rope"):
 		if item_toast:
-			item_toast.show_item("It needs a rope to pull it. Pemba has one.", 4, 2.6, GameState.get_item_icon("rope"))
+			item_toast.show_item(DialogueLoader.toast("shed_sled_needs_rope"), 4, 2.6, GameState.get_item_icon("rope"))
 		return
 	_tying_sled = true
 	dialogue_box.start_dialogue(DialogueLoader.get_conversation("act2_sled_ready"))
@@ -142,7 +142,7 @@ func _on_dialogue_event(event_name: String) -> void:
 		"give_bait", "refill_bait":
 			if "alpine_bait_count" in GameState:
 				GameState.alpine_bait_count = 3
-			pending_toast_text = "Got Alpine Bait (x3)!"
+			pending_toast_text = DialogueLoader.toast("got_alpine_bait")
 			pending_toast_frame = 5
 
 
@@ -153,7 +153,7 @@ func _on_dialogue_finished() -> void:
 		if carrier_sled:
 			carrier_sled.visible = false
 		if item_toast:
-			item_toast.show_item("Got the Carrier Sled!", 3, 2.6)
+			item_toast.show_item(DialogueLoader.toast("got_carrier_sled"), 3, 2.6)
 		return
 	if pending_toast_text != "" and item_toast:
 		var msg := pending_toast_text
