@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dc1w2w0so0h4n"]
 
-[ext_resource type="Script" uid="uid://clulk6iiy0sg6" path="res://scripts/act_transistion_night.gd" id="1_ssl4y"]
+[ext_resource type="Script" uid="uid://clulk6iiy0sg6" path="res://scripts/act_transition_night.gd" id="1_ssl4y"]
 
 [node name="ActTransistionNight" type="Node2D" unique_id=1477575972]
 script = ExtResource("1_ssl4y")

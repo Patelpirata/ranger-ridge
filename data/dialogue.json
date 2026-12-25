@@ -1502,15 +1502,19 @@
     },
     {
       "speaker": "Story & Design",
-      "text": "elpirata.dev"
+      "text": "elpirata.dev\ndialogue written with help from Claude (Anthropic)"
+    },
+    {
+      "speaker": "Based on the novella",
+      "text": "Rory's Semester in the Snow\nby elpirata.dev"
     },
     {
       "speaker": "Programming",
-      "text": "elpirata.dev"
+      "text": "elpirata.dev\nwith help from Claude (Anthropic)"
     },
     {
       "speaker": "Art",
-      "text": "elpirata.dev"
+      "text": "elpirata.dev\ncreated with Google Gemini as a tool"
     },
     {
       "speaker": "Music & Sound",
@@ -1566,7 +1570,7 @@
     },
     {
       "speaker": "Sound Effects",
-      "text": "\"Menu2A\" by ViRiX, CC-BY 3.0 (trimmed)\n\"Goat bleat\" by leone, CC-BY 4.0 (edited)\nPlane flyby by jakobthiesen, CC-BY 3.0\nPencil sounds (CC0): pencil_write by NachtmahrTV,\npencil_erase by damsur\nRadio static: Radio Noise 1 (OpenGameArt)"
+      "text": "\"Menu2A\" by ViRiX, CC-BY 3.0 (trimmed)\n\"Goat bleat\" by leone, CC-BY 4.0 (edited)\nPlane flyby by jakobthiesen, CC-BY 3.0\nPencil sounds (CC0): pencil_write by NachtmahrTV,\npencil_erase by damsur\nPhone ring, jeep horn and radio static:\noriginal, synthesised with Claude (Anthropic)"
     },
     {
       "speaker": "",
@@ -1590,7 +1594,7 @@
     },
     {
       "speaker": "Featuring",
-      "text": "Mama, Papa & Gaga\nDr. Tenzin, Asha & Bikash\nInspector Shrestha and the park rangers"
+      "text": "Mama, Papa & Gaga\nDr. Tenzin, Sabitri Didi, Krishna Dai & Hari Baba\nAsha & Bikash\nCaptain Gurung and the park rangers\nand the Boss (on the radio)"
     },
     {
       "speaker": "Special Thanks",
@@ -1598,7 +1602,11 @@
     },
     {
       "speaker": "Built with",
-      "text": "Godot Engine"
+      "text": "Godot Engine\ngodotengine.org"
+    },
+    {
+      "speaker": "Godot Engine licence",
+      "text": "This game uses Godot Engine, available under the MIT license.\nCopyright (c) 2014-present Godot Engine contributors.\nCopyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.\nFull licence: godotengine.org/license"
     },
     {
       "speaker": "",

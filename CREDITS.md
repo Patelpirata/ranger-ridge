@@ -2,7 +2,33 @@
 
 **Ranger Ridge** is created by [elpirata.dev](https://elpirata.dev): story, design, programming and art.
 
-Built with the [Godot Engine](https://godotengine.org).
+## Story
+
+Based on the novella ***Rory's Semester in the Snow*** by elpirata.dev.
+
+## AI tools
+
+This game was made with the help of AI tools, used under elpirata.dev's direction and edited by hand:
+
+- **Programming:** code written with help from Claude (Anthropic).
+- **Dialogue and in-game text:** written and adapted from the novella with help from Claude (Anthropic).
+- **Original score and original sound effects:** composed and synthesised with Claude (Anthropic) (see Music and Sound effects).
+- **Art:** created with Google Gemini (see Art).
+
+## Art
+
+All art was created by elpirata.dev using **Google Gemini** as a tool (AI image generation), then cleaned up and edited for the game (background removal, pixel-grid snapping, colour and cropping).
+
+## Engine
+
+Built with the [Godot Engine](https://godotengine.org), used under the MIT licence:
+
+> This game uses Godot Engine, available under the following license:
+>
+> Copyright (c) 2014-present Godot Engine contributors.
+> Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+The full licence text is in [`GODOT_LICENSE.txt`](GODOT_LICENSE.txt), and the licences of the third-party libraries included in Godot are in [`GODOT_COPYRIGHT.txt`](GODOT_COPYRIGHT.txt). Both ship with the desktop builds. See also [godotengine.org/license](https://godotengine.org/license).
 
 ## Music
 
@@ -22,6 +48,16 @@ Instrument samples: [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-G
 | Blizzard theme | `blizzard.ogg` |
 | Debate theme | `debate.ogg` |
 | Rescue, Healed, Act Clear and Syndicate stingers | `sting_rescue.ogg`, `sting_healed.ogg`, `sting_act_clear.ogg`, `sting_syndicate.ogg` |
+
+### Original sound effects
+
+Synthesised for the game with Claude (Anthropic).
+
+| Sound | Used for |
+|---|---|
+| Phone ring | `phone_ring.ogg` (the call home) |
+| Jeep horn | `jeep_horn.ogg` (the arrival at the Sanctuary) |
+| Radio static | `radio_static.ogg` (static under radio lines in dialogue) |
 
 ### Licensed music
 
@@ -50,13 +86,12 @@ All from [OpenGameArt.org](https://opengameart.org).
 | [Plane flyby](https://opengameart.org/node/132364) | jakobthiesen | [CC-BY 3.0][by3] | `plane_flyby.ogg` | |
 | [pencil_write](https://opengameart.org/node/132692) (from *Pencil Sounds*) | NachtmahrTV | [CC0][cc0] | `pencil_write.ogg` | |
 | [pencil_erase](https://opengameart.org/node/132692) (from *Pencil Sounds*) | damsur | [CC0][cc0] | `pencil_erase.ogg` | |
-| [Radio Noise 1](https://opengameart.org/content/radio-noise-1) (`radio_noise_loop.wav`) | Not listed on the page | Not listed on the page | `radio_static.ogg` (static under radio lines in dialogue) | Converted to OGG |
 
 Some of the sounds in this project were created by ViRiX Dreamcore [soundcloud.com/virix](https://soundcloud.com/virix)
 
 ## Licences
 
-The licences above apply to those audio files only. They don't cover the rest of the game.
+The licences above apply to those audio files (and, for Godot, the engine) only. They don't cover the rest of the game.
 
 [cc0]: https://creativecommons.org/publicdomain/zero/1.0/
 [by3]: https://creativecommons.org/licenses/by/3.0/
