@@ -116,7 +116,7 @@ size = Vector2(52, 20)
 size = Vector2(3, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enj1u"]
-size = Vector2(4, 13)
+size = Vector2(4, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujyrb"]
 size = Vector2(33, 10.5)
@@ -278,10 +278,10 @@ debug_color = Color(7.52043e-09, 0.06844782, 0.087294675, 0.42)
 y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/WestGate" unique_id=221063064]
-position = Vector2(10, 291)
-scale = Vector2(0.03, 0.03)
+position = Vector2(9, 291)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_6coev")
-offset = Vector2(0, -133.3333)
+offset = Vector2(0, -50)
 hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/WestGate" unique_id=1058587884]
@@ -292,15 +292,14 @@ shape = SubResource("RectangleShape2D_r7y2a")
 y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/WestGate2" unique_id=1783669327]
-position = Vector2(10, 315.5)
-scale = Vector2(0.03, 0.03)
+position = Vector2(11, 291)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_6coev")
-offset = Vector2(0, -883.3333)
 hframes = 2
 frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/WestGate2" unique_id=742678257]
-position = Vector2(2, 309)
+position = Vector2(2, 310)
 shape = SubResource("RectangleShape2D_enj1u")
 
 [node name="Jeep" type="StaticBody2D" parent="WorldObjects" unique_id=807367246]
@@ -482,7 +481,7 @@ position = Vector2(89, 7)
 
 [node name="BakhraRelease" type="Sprite2D" parent="WorldObjects" unique_id=1252946321]
 position = Vector2(227, 146)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.0533, 0.0533)
 texture = ExtResource("11_1n0jw")
 hframes = 8
 

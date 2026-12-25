@@ -28,8 +28,7 @@ func _is_dialogue_blocking() -> bool:
 
 
 func _ready() -> void:
-	if "rory_row" in GameState:
-		character_row = GameState.rory_row
+	character_row = GameState.rory_row
 	target_position = global_position
 	if sprite:
 		sprite.frame = (character_row * 8) + facing_col

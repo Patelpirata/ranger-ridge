@@ -70,8 +70,6 @@ func _ready() -> void:
 func _apply_incoming_spawn() -> bool:
 	if player == null:
 		return false
-	if not ("next_spawn_pos" in GameState and "next_facing_offset" in GameState):
-		return false
 	if GameState.next_facing_offset == -1 or GameState.next_spawn_pos == Vector2.ZERO:
 		return false
 	player.global_position = GameState.next_spawn_pos

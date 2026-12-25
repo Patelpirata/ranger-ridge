@@ -23,7 +23,7 @@ func _ready() -> void:
 	if pemba_sprite:
 		pemba_sprite.frame = 32 # Pemba idle facing down (Row 4 * 8)
 
-	if player and "rory_row" in GameState:
+	if player:
 		if "facing_col" in player:
 			player.facing_col = 2 # Face Up into the shed away from the exit door
 		if "facing_offset" in player:
@@ -64,10 +64,8 @@ func _on_exit_door_body_entered(body: Node) -> void:
 		return
 	if body == player or body.name == "Player":
 		is_exiting = true
-		if "next_spawn_pos" in GameState:
-			GameState.next_spawn_pos = shed_exit_pos
-		if "next_facing_offset" in GameState:
-			GameState.next_facing_offset = 0 # Face Down away from the shed door
+		GameState.next_spawn_pos = shed_exit_pos
+		GameState.next_facing_offset = 0 # Face Down away from the shed door
 		if not is_inside_tree():
 			return
 		ScreenManager.go("res://scenes/sanctuary.tscn")
@@ -102,11 +100,11 @@ func _face_pemba_toward_player() -> void:
 
 
 func _get_current_pemba_assignment_id() -> String:
-	var intro_done := "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
+	var intro_done: bool = GameState.maya_clinic_intro_done
 	if not intro_done:
 		return "greet_pemba_maya_looking"
 
-	if "met_pemba_greeting" in GameState and not GameState.met_pemba_greeting:
+	if not GameState.met_pemba_greeting:
 		GameState.met_pemba_greeting = true
 		return "act1_intro_pemba"
 
@@ -140,8 +138,7 @@ func _on_sled_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 func _on_dialogue_event(event_name: String) -> void:
 	match event_name:
 		"give_bait", "refill_bait":
-			if "alpine_bait_count" in GameState:
-				GameState.alpine_bait_count = 3
+			GameState.alpine_bait_count = 3
 			pending_toast_text = DialogueLoader.toast("got_alpine_bait")
 			pending_toast_frame = 5
 

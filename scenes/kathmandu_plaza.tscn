@@ -115,13 +115,13 @@ sources/0 = SubResource("TileSetAtlasSource_g5p4x")
 size = Vector2(32, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7y2a"]
-size = Vector2(8, 13)
+size = Vector2(8, 14.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujyrb"]
 size = Vector2(8, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1asa"]
-size = Vector2(9, 14)
+size = Vector2(9, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8l2g"]
 size = Vector2(7, 11)
@@ -173,10 +173,10 @@ y_sort_enabled = true
 position = Vector2(88, 104)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Jeep" unique_id=509399032]
-offset = Vector2(0, -287.5)
 position = Vector2(-54, 24)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("2_d7wee")
+offset = Vector2(0, -287.5)
 hframes = 4
 vframes = 2
 frame = 1
@@ -186,16 +186,16 @@ position = Vector2(-54, 13)
 shape = SubResource("RectangleShape2D_d22o8")
 
 [node name="MarketStall" type="Sprite2D" parent="WorldObjects" unique_id=567686242]
-offset = Vector2(0, -665)
-position = Vector2(219, 118.3)
-scale = Vector2(0.02, 0.02)
+position = Vector2(189, 153)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_mp421")
+offset = Vector2(0, -665)
 
 [node name="Pharmacy" type="Sprite2D" parent="WorldObjects" unique_id=1154845693]
-offset = Vector2(0, -820)
-position = Vector2(129, 119.6)
-scale = Vector2(0.03, 0.03)
+position = Vector2(129, 158)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("4_w4ugu")
+offset = Vector2(0, -820)
 
 [node name="Player" parent="WorldObjects" unique_id=1813383528 instance=ExtResource("5_g5p4x")]
 position = Vector2(62, 122)
@@ -205,52 +205,50 @@ zoom = Vector2(1.5, 1.5)
 
 [node name="Krishna" type="Area2D" parent="WorldObjects" unique_id=1929091766]
 y_sort_enabled = true
-position = Vector2(201, 107)
+position = Vector2(205, 125)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Krishna" unique_id=962227169]
-offset = Vector2(0, -187.5)
-position = Vector2(0, 7.5)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_w28ft")
+offset = Vector2(0, -187.5)
 hframes = 8
 vframes = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Krishna" unique_id=405839504]
-position = Vector2(0, 0.5)
+position = Vector2(0, -13.75)
 shape = SubResource("RectangleShape2D_r7y2a")
 
 [node name="Sabitri" type="Area2D" parent="WorldObjects" unique_id=1134015267]
 y_sort_enabled = true
-position = Vector2(170, 103)
+position = Vector2(168, 107)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Sabitri" unique_id=168572944]
-offset = Vector2(0, -192.5)
 position = Vector2(0, 7.7)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_w28ft")
+offset = Vector2(0, -192.5)
 hframes = 8
 vframes = 5
 frame = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Sabitri" unique_id=979851431]
-position = Vector2(0, 0.5)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_ujyrb")
 
 [node name="HariBaba" type="Area2D" parent="WorldObjects" unique_id=1972455579]
 y_sort_enabled = true
-position = Vector2(72, 94)
+position = Vector2(73, 107)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/HariBaba" unique_id=147440590]
-offset = Vector2(0, -192.5)
-position = Vector2(0, 7.7)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_w28ft")
+offset = Vector2(0, -192.5)
 hframes = 8
 vframes = 5
 frame = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/HariBaba" unique_id=1258808048]
-position = Vector2(-0.5, 0)
+position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_l1asa")
 
 [node name="Asha" type="Area2D" parent="WorldObjects" unique_id=1016911796]
@@ -258,16 +256,16 @@ y_sort_enabled = true
 position = Vector2(99, 141)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Asha" unique_id=151934029]
-offset = Vector2(0, -185)
 position = Vector2(0, 7.4)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_w28ft")
+offset = Vector2(0, -185)
 hframes = 8
 vframes = 5
 frame = 22
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Asha" unique_id=4107435]
-position = Vector2(-0.5, 0.5)
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_b8l2g")
 
 [node name="Bikash" type="Area2D" parent="WorldObjects" unique_id=960153389]
@@ -275,16 +273,16 @@ y_sort_enabled = true
 position = Vector2(116, 140)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/Bikash" unique_id=12358037]
-offset = Vector2(0, -195)
 position = Vector2(0, 7.8)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_w28ft")
+offset = Vector2(0, -195)
 hframes = 8
 vframes = 5
 frame = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldObjects/Bikash" unique_id=892500038]
-position = Vector2(0, 1.5)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_enj1u")
 
 [node name="PharmacyDoor" type="Area2D" parent="WorldObjects" unique_id=722964175]

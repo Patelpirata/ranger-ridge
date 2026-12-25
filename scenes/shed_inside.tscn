@@ -212,7 +212,7 @@ position_smoothing_speed = 10.0
 position = Vector2(61, 38)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/CarrierSled" unique_id=209103324]
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_iuw15")
 hframes = 4
 frame = 3

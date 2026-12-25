@@ -77,7 +77,8 @@ var active_npc_row: int = 0
 
 
 func _ready() -> void:
-	if player and "next_spawn_pos" in GameState and "next_facing_offset" in GameState:
+	set_process(false) # only on release morning (_stage_release), to watch for Rory reaching the group
+	if player:
 		if GameState.next_facing_offset != -1:
 			player.global_position = GameState.next_spawn_pos
 			if "has_tap_target" in player:
@@ -97,7 +98,7 @@ func _ready() -> void:
 			var p_sprite: Sprite2D = player.get_node_or_null("Sprite2D")
 			if p_sprite == null:
 				p_sprite = player.get_node_or_null("PlayerSprite")
-			if p_sprite and "rory_row" in GameState:
+			if p_sprite:
 				p_sprite.frame = (GameState.rory_row * 8) + GameState.next_facing_offset
 			GameState.next_facing_offset = -1
 			GameState.next_spawn_pos = Vector2.ZERO
@@ -162,8 +163,8 @@ func _ready() -> void:
 func _update_chomolung_enclosure() -> void:
 	if chomolung_enclosure == null:
 		return
-	var rescued: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
-	var released: bool = "leopards_released" in GameState and bool(GameState.leopards_released)
+	var rescued: bool = GameState.chomolung_rescued
+	var released: bool = GameState.leopards_released
 	var here := rescued and not released
 	chomolung_enclosure.visible = here
 	chomolung_enclosure.modulate = Color.WHITE # Clears any blizzard glow or fade copied from the pass
@@ -227,11 +228,11 @@ static func apply_story_visibility(root: Node) -> void:
 		goat.visible = GameState.is_here("bakhra", "sanctuary")
 
 func _is_act1_locked() -> bool:
-	if "act1_complete" in GameState and bool(GameState.act1_complete):
+	if GameState.act1_complete:
 		return true
-	if "snowdrop_rescued" in GameState and bool(GameState.snowdrop_rescued):
+	if GameState.snowdrop_rescued:
 		return true
-	if "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done):
+	if GameState.act2_foothills_cutscene_done:
 		return true
 	return false
 
@@ -282,26 +283,26 @@ func _face_npc_toward_player(npc: Area2D, sheet_row: int) -> void:
 
 
 func _is_first_assignment_satisfied() -> bool:
-	var intro_done: bool = "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
-	var met_pemba: bool = "met_pemba_greeting" in GameState and bool(GameState.met_pemba_greeting)
-	var met_nima: bool = "met_nima_greeting" in GameState and bool(GameState.met_nima_greeting)
-	var met_dorje: bool = "met_dorje_greeting" in GameState and bool(GameState.met_dorje_greeting)
+	var intro_done: bool = GameState.maya_clinic_intro_done
+	var met_pemba: bool = GameState.met_pemba_greeting
+	var met_nima: bool = GameState.met_nima_greeting
+	var met_dorje: bool = GameState.met_dorje_greeting
 	return intro_done and met_pemba and met_nima and met_dorje
 
 
 ## The line that turns Rory back at the north gate before Act I is under way.
 ## Both lines live in dialogue.json; {names} is filled with the crew she hasn't met yet.
 func _get_north_gate_blocker_line() -> Dictionary:
-	var intro_done: bool = "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
+	var intro_done: bool = GameState.maya_clinic_intro_done
 	if not intro_done:
 		return DialogueLoader.get_conversation("sanctuary_gate_need_intro")[0]
 
 	var missing: Array[String] = []
-	if not ("met_pemba_greeting" in GameState and bool(GameState.met_pemba_greeting)):
+	if not (GameState.met_pemba_greeting):
 		missing.append("Pemba")
-	if not ("met_nima_greeting" in GameState and bool(GameState.met_nima_greeting)):
+	if not (GameState.met_nima_greeting):
 		missing.append("Nima")
-	if not ("met_dorje_greeting" in GameState and bool(GameState.met_dorje_greeting)):
+	if not (GameState.met_dorje_greeting):
 		missing.append("Elder Dorje")
 
 	var line: Dictionary = DialogueLoader.get_conversation("sanctuary_gate_need_crew")[0]
@@ -394,8 +395,8 @@ func _on_jeep_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 	if "is_moving_to_tap" in player:
 		player.is_moving_to_tap = false
 
-	var unlocked: bool = "kathmandu_unlocked" in GameState and bool(GameState.kathmandu_unlocked)
-	var healed: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
+	var unlocked: bool = GameState.kathmandu_unlocked
+	var healed: bool = GameState.sora_healed
 	if GameState.has_item("sora_antidote"):
 		if item_toast:
 			item_toast.show_item(DialogueLoader.toast("sanctuary_serum_to_maya"), 3, 2.6)
@@ -431,12 +432,12 @@ func _on_pemba_interacted() -> void:
 		_start_formatted_dialogue("act3_sendoff_pemba")
 		return
 
-	if "has_thermal_goggles" in GameState and bool(GameState.has_thermal_goggles) \
-		and not ("kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)):
+	if GameState.has_thermal_goggles \
+		and not (GameState.kanchen_rescued):
 		_start_formatted_dialogue("act2_check_hq_footage")
 		return
 
-	if "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done):
+	if GameState.act2_foothills_cutscene_done:
 		_start_formatted_dialogue_with_fallback("act2_post_cutscene_pemba", "act2_sanctuary_pemba")
 		return
 
@@ -504,7 +505,7 @@ func _talk_to_npc_with_greeting(
 	if dialogue_box == null:
 		return
 
-	var intro_done: bool = "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
+	var intro_done: bool = GameState.maya_clinic_intro_done
 	if not intro_done:
 		_start_formatted_dialogue(before_maya_id)
 		return
@@ -529,7 +530,7 @@ func _start_formatted_dialogue(conversation_id: String) -> void:
 	if dialogue_box == null:
 		return
 	var active_name: String = "Rory"
-	if "player_name" in GameState and not str(GameState.player_name).strip_edges().is_empty():
+	if not str(GameState.player_name).strip_edges().is_empty():
 		active_name = str(GameState.player_name).strip_edges()
 
 	var raw_lines: Array = DialogueLoader.get_conversation(conversation_id)
@@ -631,8 +632,7 @@ func _on_release_event(event_name: String) -> void:
 		"bakhra_arrives":
 			_bakhra_arrives()
 		"leopards_released":
-			if "leopards_released" in GameState:
-				GameState.leopards_released = true
+			GameState.leopards_released = true
 
 
 func _on_dialogue_finished() -> void:
@@ -1090,6 +1090,7 @@ func _sprite_of(node: Node) -> Sprite2D:
 
 
 func _stage_release() -> void:
+	set_process(true)
 	var gather := _gather_point()
 
 	# The team waits by the gate, facing Rory as he walks up.
@@ -1204,8 +1205,7 @@ func _bakhra_arrives() -> void:
 
 
 func _finish_release() -> void:
-	if "leopards_released" in GameState:
-		GameState.leopards_released = true
+	GameState.leopards_released = true
 
 	# Fade to black, then the epilogue.
 	var layer := CanvasLayer.new()
@@ -1569,17 +1569,6 @@ var _bedtime_told := ""
 
 
 var _pens_night_pending := false # the pens talk just ended: Night 5 next
-
-
-## Night 4: home from the Ridge with Kanchen; Day 4 in bed before the goat footage.
-func _night4_due() -> bool:
-	return bool(GameState.kanchen_rescued) and not bool(GameState.act2_planting_cutscene_done) \
-		and not bool(GameState.tainted_bait_collected) and not GameState.nights_written.has("day4_night")
-
-
-func _go_to_bed(ids: Array, next_scene: String, morning: String) -> void:
-	if not GameState.send_to_bed(ids, next_scene, morning):
-		is_transitioning = false
 
 
 func _check_bedtime(delay: float = 0.4) -> void:

@@ -95,13 +95,12 @@ func _ready() -> void:
 
 func _on_gender_selected(rory_row: int) -> void:
 	selected_rory_row = rory_row
-	if "rory_row" in GameState:
-		GameState.rory_row = rory_row
+	GameState.rory_row = rory_row
 	character_select.visible = false
 
 	if name_entry_ui and name_entry_ui.has_method("open_name_entry"):
 		var default_name := "Rory"
-		if "player_name" in GameState and not str(GameState.player_name).is_empty():
+		if not str(GameState.player_name).is_empty():
 			default_name = str(GameState.player_name)
 		name_entry_ui.call("open_name_entry", default_name)
 	else:
@@ -112,15 +111,14 @@ func _on_name_confirmed(chosen_name: String) -> void:
 	var final_name := chosen_name.strip_edges()
 	if final_name.is_empty():
 		final_name = "Rory"
-	if "player_name" in GameState:
-		GameState.player_name = final_name
+	GameState.player_name = final_name
 	_start_dorm_opening()
 
 
 func _play_stage(stage_id: String) -> void:
 	current_stage = stage_id
 	var active_name := "Rory"
-	if "player_name" in GameState and not str(GameState.player_name).is_empty():
+	if not str(GameState.player_name).is_empty():
 		active_name = str(GameState.player_name)
 
 	var lines := DialogueLoader.get_conversation(stage_id)

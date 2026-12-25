@@ -101,8 +101,8 @@ func _ready() -> void:
 			heat_nodes.append(n)
 
 	# Sora and the tainted bait appear after the planting cutscene, until she's rescued
-	var cutscene_done: bool = "act2_planting_cutscene_done" in GameState and bool(GameState.act2_planting_cutscene_done)
-	var already_bagged: bool = "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
+	var cutscene_done: bool = GameState.act2_planting_cutscene_done
+	var already_bagged: bool = GameState.tainted_bait_collected
 	var sora_unlocked: bool = cutscene_done and not already_bagged
 	for n in [sora, canister]:
 		if n == null:
@@ -150,9 +150,9 @@ func _ready() -> void:
 func _show_entry_hint() -> void:
 	if item_toast == null:
 		return
-	var kanchen_saved: bool = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
-	var cutscene_done: bool = "act2_planting_cutscene_done" in GameState and bool(GameState.act2_planting_cutscene_done)
-	var bagged: bool = "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
+	var kanchen_saved: bool = GameState.kanchen_rescued
+	var cutscene_done: bool = GameState.act2_planting_cutscene_done
+	var bagged: bool = GameState.tainted_bait_collected
 	if kanchen_saved and not cutscene_done:
 		item_toast.show_item(DialogueLoader.toast("ridge_back_to_clinic"), 3, 3.0)
 	elif cutscene_done and not bagged:
@@ -239,7 +239,7 @@ func _process(delta: float) -> void:
 func _toggle_goggles() -> void:
 	if dialogue_box and dialogue_box.is_active:
 		return
-	if "has_thermal_goggles" in GameState and not bool(GameState.has_thermal_goggles):
+	if not GameState.has_thermal_goggles:
 		if item_toast:
 			item_toast.show_item(DialogueLoader.toast("need_goggles"), 7, 2.4)
 		return
@@ -305,7 +305,7 @@ func _init_kanchen_state() -> void:
 	_build_marker_ring()
 	if kanchen:
 		kanchen_home = kanchen.global_position
-	if "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued):
+	if GameState.kanchen_rescued:
 		_remove_kanchen_from_scene()
 		return
 	if bait_sprite:
@@ -387,7 +387,7 @@ func _on_bait_spot_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
 	if bait_state != BaitState.IDLE:
 		return
 
-	if require_hq_footage and "hq_footage_checked" in GameState and not bool(GameState.hq_footage_checked):
+	if require_hq_footage and not GameState.hq_footage_checked:
 		if item_toast:
 			item_toast.show_item(DialogueLoader.toast("ridge_check_monitor_first"), 7, 2.6)
 		return
@@ -513,12 +513,10 @@ func _play_dialogue(conversation_id: String) -> void:
 func _on_dialogue_event(event_name: String) -> void:
 	match event_name:
 		"capture_kanchen":
-			if "kanchen_rescued" in GameState:
-				GameState.kanchen_rescued = true
+			GameState.kanchen_rescued = true
 			_remove_kanchen_from_scene()
 		"collect_tainted_bait":
-			if "tainted_bait_collected" in GameState:
-				GameState.tainted_bait_collected = true
+			GameState.tainted_bait_collected = true
 			GameState.add_item("tainted_bait", 1)
 			if canister:
 				heat_nodes.erase(canister)
@@ -556,10 +554,8 @@ func _on_south_exit_entered(body: Node) -> void:
 		return
 	is_transitioning = true
 	if foothills_return_pos != Vector2.ZERO:
-		if "next_spawn_pos" in GameState:
-			GameState.next_spawn_pos = foothills_return_pos
-		if "next_facing_offset" in GameState:
-			GameState.next_facing_offset = 0 # Face Down, walking back south
+		GameState.next_spawn_pos = foothills_return_pos
+		GameState.next_facing_offset = 0 # Face Down, walking back south
 	ScreenManager.go("res://scenes/foothills.tscn")
 
 
@@ -568,7 +564,7 @@ func _on_south_exit_entered(body: Node) -> void:
 # Places Rory when arriving from another scene (e.g. walking back down from Glacier Pass).
 func _apply_spawn() -> void:
 	_spawn_grace = spawn_grace_seconds
-	if player == null or not ("next_spawn_pos" in GameState):
+	if player == null:
 		return
 	if GameState.next_spawn_pos != Vector2.ZERO:
 		player.global_position = GameState.next_spawn_pos
@@ -589,7 +585,7 @@ func _on_north_pass_entered(body: Node) -> void:
 		return
 
 	# Glacier Pass opens in Act III, once Sora has been healed.
-	var act3_open: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
+	var act3_open: bool = GameState.sora_healed
 	if not act3_open:
 		_stop_player_walk()
 		player.global_position.y += 12.0
@@ -598,8 +594,6 @@ func _on_north_pass_entered(body: Node) -> void:
 		return
 
 	is_transitioning = true
-	if "next_spawn_pos" in GameState:
-		GameState.next_spawn_pos = glacier_pass_entry_pos
-	if "next_facing_offset" in GameState:
-		GameState.next_facing_offset = 2 # Face Up, heading into the pass
+	GameState.next_spawn_pos = glacier_pass_entry_pos
+	GameState.next_facing_offset = 2 # Face Up, heading into the pass
 	ScreenManager.go(glacier_pass_scene_path)

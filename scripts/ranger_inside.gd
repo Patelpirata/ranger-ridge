@@ -28,7 +28,7 @@ var _pending_icon: Texture2D
 
 
 func _ready() -> void:
-	if player and "rory_row" in GameState:
+	if player:
 		if "facing_col" in player:
 			player.facing_col = 2 # Face Up into Ranger HQ away from the exit door
 		if "facing_offset" in player:
@@ -77,10 +77,8 @@ func _on_exit_door_body_entered(body: Node) -> void:
 		return
 	if body == player or body.name == "Player":
 		is_exiting = true
-		if "next_spawn_pos" in GameState:
-			GameState.next_spawn_pos = ranger_exit_pos
-		if "next_facing_offset" in GameState:
-			GameState.next_facing_offset = 0 # Face Down away from Ranger HQ door
+		GameState.next_spawn_pos = ranger_exit_pos
+		GameState.next_facing_offset = 0 # Face Down away from Ranger HQ door
 		if not is_inside_tree():
 			return
 		ScreenManager.go("res://scenes/sanctuary.tscn")
@@ -123,8 +121,8 @@ func _check_monitor() -> void:
 		dialogue_box.start_dialogue(DialogueLoader.get_conversation("act2_hq_camera_cam5"))
 		return
 
-	var has_goggles: bool = "has_thermal_goggles" in GameState and bool(GameState.has_thermal_goggles)
-	var kanchen_saved: bool = "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
+	var has_goggles: bool = GameState.has_thermal_goggles
+	var kanchen_saved: bool = GameState.kanchen_rescued
 	if not has_goggles or kanchen_saved:
 		if item_toast:
 			item_toast.show_item(DialogueLoader.toast("hq_monitor_quiet"), 6, 2.2)
@@ -232,5 +230,4 @@ func _on_dialogue_finished() -> void:
 		return
 	if monitor and monitor.visible:
 		monitor.close()
-		if "hq_footage_checked" in GameState:
-			GameState.hq_footage_checked = true
+		GameState.hq_footage_checked = true

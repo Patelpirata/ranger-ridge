@@ -398,7 +398,7 @@ frame = 56
 
 [node name="Bakhra" type="Sprite2D" parent="WorldObjects/ReturnCutscene" unique_id=306131107]
 position = Vector2(227, 146)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.0533, 0.0533)
 texture = ExtResource("9_ver77")
 hframes = 8
 

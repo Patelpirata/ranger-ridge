@@ -165,10 +165,10 @@ y_sort_enabled = true
 position = Vector2(285, 65)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/KanchenLeopard" unique_id=1865201656]
-offset = Vector2(0, -92.5)
 position = Vector2(0, 7.4)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_sbpyy")
+offset = Vector2(0, -92.5)
 hframes = 8
 vframes = 12
 frame = 72
@@ -193,10 +193,10 @@ y_sort_enabled = true
 position = Vector2(190, 235)
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObjects/SoraLeopard" unique_id=1373058526]
-offset = Vector2(0, -93.75)
 position = Vector2(0, 7.5)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("3_sbpyy")
+offset = Vector2(0, -93.75)
 hframes = 8
 vframes = 12
 frame = 80
@@ -232,8 +232,8 @@ position = Vector2(312, 40)
 shape = SubResource("RectangleShape2D_ujyrb")
 
 [node name="PlantingCutscene" type="Node2D" parent="WorldObjects" unique_id=2081244218]
-y_sort_enabled = true
 visible = false
+y_sort_enabled = true
 
 [node name="Lina" type="Sprite2D" parent="WorldObjects/PlantingCutscene" unique_id=1384928525]
 texture_filter = 1
@@ -247,7 +247,7 @@ frame = 56
 [node name="Bakhra" type="Sprite2D" parent="WorldObjects/PlantingCutscene" unique_id=1412651484]
 texture_filter = 1
 position = Vector2(181.31999, 205.36)
-scale = Vector2(0.06, 0.06)
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_tkm47")
 hframes = 8
 

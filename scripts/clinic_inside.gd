@@ -65,7 +65,7 @@ func _ready() -> void:
 	if pemba_sprite:
 		pemba_sprite.frame = 32 # Pemba idle facing down (Row 4 * 8)
  
-	if player and "rory_row" in GameState:
+	if player:
 		if "facing_col" in player:
 			player.facing_col = 2 # Face Up into the clinic
 		if "facing_offset" in player:
@@ -120,17 +120,17 @@ func _set_npc_present(npc: Area2D, present: bool) -> void:
  
  
 func _is_pemba_reporting() -> bool:
-	var kanchen_saved := "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
-	var tainted_found := "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
+	var kanchen_saved: bool = GameState.kanchen_rescued
+	var tainted_found: bool = GameState.tainted_bait_collected
 	return kanchen_saved and not tainted_found
  
 func _is_pemba_in_clinic() -> bool:
-	var kanchen_saved := "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
-	var sora_done := "sora_healed" in GameState and bool(GameState.sora_healed)
+	var kanchen_saved: bool = GameState.kanchen_rescued
+	var sora_done: bool = GameState.sora_healed
 	return kanchen_saved and not sora_done
  
 func _should_play_planting_cutscene() -> bool:
-	var cutscene_done := "act2_planting_cutscene_done" in GameState and bool(GameState.act2_planting_cutscene_done)
+	var cutscene_done: bool = GameState.act2_planting_cutscene_done
 	return _is_pemba_reporting() and not cutscene_done
  
  
@@ -150,8 +150,7 @@ func _start_planting_cutscene() -> void:
  
  
 func _finish_planting_cutscene() -> void:
-	if "act2_planting_cutscene_done" in GameState:
-		GameState.act2_planting_cutscene_done = true
+	GameState.act2_planting_cutscene_done = true
 	# Pemba stays for his report ("You need to see this"); next visit he's in Ranger HQ (9.5).
 	if cutscene:
 		await cutscene.finish()
@@ -163,10 +162,10 @@ func _finish_planting_cutscene() -> void:
 	MusicManager.play("indoors")
 	
 func _is_crew_in_clinic() -> bool:
-	var act1_done := "act1_complete" in GameState and bool(GameState.act1_complete)
-	var syndicate_seen := "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done)
-	var debrief_done := "act2_clinic_debrief_done" in GameState and bool(GameState.act2_clinic_debrief_done)
-	var kanchen_saved := "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
+	var act1_done: bool = GameState.act1_complete
+	var syndicate_seen: bool = GameState.act2_foothills_cutscene_done
+	var debrief_done: bool = GameState.act2_clinic_debrief_done
+	var kanchen_saved: bool = GameState.kanchen_rescued
 	return act1_done and syndicate_seen and not debrief_done and not kanchen_saved
  
 func _resolve_night_transition_scene() -> String:
@@ -185,16 +184,14 @@ func _on_exit_door_body_entered(body: Node) -> void:
 	if body != player and body.name != "Player":
 		return
 	is_exiting = true
-	if "next_spawn_pos" in GameState:
-		GameState.next_spawn_pos = sanctuary_exit_pos
-	if "next_facing_offset" in GameState:
-		GameState.next_facing_offset = 0 # Face Down away from the Clinic door
+	GameState.next_spawn_pos = sanctuary_exit_pos
+	GameState.next_facing_offset = 0 # Face Down away from the Clinic door
 	if not is_inside_tree():
 		return
 
-	var act3_seen: bool = "act3_intro_seen" in GameState and bool(GameState.act3_intro_seen)
+	var act3_seen: bool = GameState.act3_intro_seen
 	# Once Chomolung is rescued, Act III is well underway: never replay the Act II -> III intro.
-	var act3_underway: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
+	var act3_underway: bool = GameState.chomolung_rescued
 	if act3_underway and not act3_seen:
 		GameState.act3_intro_seen = true
 		act3_seen = true
@@ -262,7 +259,7 @@ func _play_formatted_dialogue(quest_id: String) -> void:
  
 	active_conversation_id = quest_id
 	var active_name := "Rory"
-	if "player_name" in GameState and not str(GameState.player_name).strip_edges().is_empty():
+	if not str(GameState.player_name).strip_edges().is_empty():
 		active_name = str(GameState.player_name).strip_edges()
  
 	var formatted_lines: Array[Dictionary] = []
@@ -294,17 +291,14 @@ func _on_dialogue_event(event_name: String) -> void:
 			GameState.gear_packed_with_maya = true
 			GameState.check_glacier_prep()
 		"start_assignment_1":
-			if "maya_clinic_intro_done" in GameState:
-				GameState.maya_clinic_intro_done = true
+			GameState.maya_clinic_intro_done = true
 		"complete_act1":
-			if "act1_complete" in GameState:
-				GameState.act1_complete = true
+			GameState.act1_complete = true
 			pending_act1_night_transition = true
 			_update_clinic_crew_state()
 		"give_thermal_goggles":
-			if "act2_clinic_debrief_done" in GameState:
-				GameState.act2_clinic_debrief_done = true
-			if "has_thermal_goggles" in GameState and not bool(GameState.has_thermal_goggles):
+			GameState.act2_clinic_debrief_done = true
+			if not GameState.has_thermal_goggles:
 				if GameState.has_method("add_item"):
 					GameState.add_item("thermal_goggles", 1)
 				else:
@@ -318,17 +312,13 @@ func _on_dialogue_event(event_name: String) -> void:
 		"step_dorje":
 			_debate_step(dorje_npc)
 		"debate_done":
-			if "act3_debate_done" in GameState:
-				GameState.act3_debate_done = true
+			GameState.act3_debate_done = true
 		"unlock_kathmandu_jeep":
-			if "kathmandu_unlocked" in GameState:
-				GameState.kathmandu_unlocked = true
+			GameState.kathmandu_unlocked = true
 		"heal_sora":
-			var newly_healed: bool = not ("sora_healed" in GameState and bool(GameState.sora_healed))
-			if "sora_rescued" in GameState:
-				GameState.sora_rescued = true
-			if "sora_healed" in GameState:
-				GameState.sora_healed = true
+			var newly_healed: bool = not (GameState.sora_healed)
+			GameState.sora_rescued = true
+			GameState.sora_healed = true
 			if GameState.has_item("sora_antidote"):
 				GameState.remove_item("sora_antidote", 1)
 			_sora_wakes_up()
@@ -345,11 +335,10 @@ func _on_dialogue_finished() -> void:
 		return
 	if maya_sprite:
 		maya_sprite.frame = 16
-	if active_conversation_id == "act1_intro_maya" and "maya_clinic_intro_done" in GameState:
+	if active_conversation_id == "act1_intro_maya":
 		GameState.maya_clinic_intro_done = true
 	elif active_conversation_id == "clinic_maya_act1_complete":
-		if "act1_complete" in GameState:
-			GameState.act1_complete = true
+		GameState.act1_complete = true
 		pending_act1_night_transition = true
 		_update_clinic_crew_state()
 	elif active_conversation_id == "act2_maya_kathmandu_brief":
@@ -358,8 +347,7 @@ func _on_dialogue_finished() -> void:
 	elif active_conversation_id == "act2_maya_sora_healed":
 		_sora_leaves_bed()
 	elif active_conversation_id == "act3_clinic_debate":
-		if "act3_debate_done" in GameState:
-			GameState.act3_debate_done = true
+		GameState.act3_debate_done = true
 		_debate_active = false
 		_crew_heads_to_gate()
 	active_conversation_id = ""
@@ -379,15 +367,15 @@ func _face_npc_toward_player(npc: Area2D, spr: Sprite2D, sheet_row: int) -> void
  
  
 func _get_current_maya_assignment_id() -> String:
-	var intro_done := "maya_clinic_intro_done" in GameState and bool(GameState.maya_clinic_intro_done)
-	var snowdrop_saved := "snowdrop_rescued" in GameState and bool(GameState.snowdrop_rescued)
-	var act1_done := "act1_complete" in GameState and bool(GameState.act1_complete)
-	var syndicate_seen := "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done)
-	var has_goggles := "has_thermal_goggles" in GameState and bool(GameState.has_thermal_goggles)
-	var kanchen_saved := "kanchen_rescued" in GameState and bool(GameState.kanchen_rescued)
-	var tainted_found := "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
+	var intro_done: bool = GameState.maya_clinic_intro_done
+	var snowdrop_saved: bool = GameState.snowdrop_rescued
+	var act1_done: bool = GameState.act1_complete
+	var syndicate_seen: bool = GameState.act2_foothills_cutscene_done
+	var has_goggles: bool = GameState.has_thermal_goggles
+	var kanchen_saved: bool = GameState.kanchen_rescued
+	var tainted_found: bool = GameState.tainted_bait_collected
 	var has_antidote := GameState.has_item("sora_antidote") if GameState.has_method("has_item") else false
-	var sora_saved := "sora_rescued" in GameState and bool(GameState.sora_rescued)
+	var sora_saved: bool = GameState.sora_rescued
  
 	if not intro_done:
 		return "act1_intro_maya"
@@ -396,8 +384,8 @@ func _get_current_maya_assignment_id() -> String:
 		return "clinic_maya_act1_complete"
  
 	# Act III
-	var chomolung_saved := "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
-	var debated := "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
+	var chomolung_saved: bool = GameState.chomolung_rescued
+	var debated: bool = GameState.act3_debate_done
 	if chomolung_saved:
 		return "act3_maya_release_reminder" if debated else "act3_clinic_debate"
 	# After the antitoxin: everyone meets at the pens (13.5) before anything else.
@@ -407,7 +395,7 @@ func _get_current_maya_assignment_id() -> String:
 	if bool(GameState.sora_healed) and not bool(GameState.gear_packed_with_maya) \
 			and not bool(GameState.act3_bakhra_cutscene_done) and GameState.nights_written.has("day6"):
 		return "act3_pack_gear"
-	if sora_saved and act1_done and "act3_intro_seen" in GameState and bool(GameState.act3_intro_seen):
+	if sora_saved and act1_done and GameState.act3_intro_seen:
 		return "act3_maya_pass_reminder"
 
 	if sora_saved and act1_done:
@@ -435,8 +423,8 @@ func _get_current_maya_assignment_id() -> String:
 func _update_sora_on_bed() -> void:
 	if sora_leopard == null:
 		return
-	var bagged: bool = "tainted_bait_collected" in GameState and bool(GameState.tainted_bait_collected)
-	var healed: bool = "sora_healed" in GameState and bool(GameState.sora_healed)
+	var bagged: bool = GameState.tainted_bait_collected
+	var healed: bool = GameState.sora_healed
 	var sick := bagged and not healed
 	sora_leopard.visible = sick
 	sora_leopard.input_pickable = false # Decoration only, so she never blocks taps on Maya or Pemba
@@ -503,7 +491,7 @@ func _sora_leaves_bed() -> void:
  
  
 func _get_clinic_crew_debrief_id() -> String:
-	if "has_thermal_goggles" in GameState and bool(GameState.has_thermal_goggles):
+	if GameState.has_thermal_goggles:
 		return "act2_check_hq_footage"
 	return "act2_clinic_debrief"
 
@@ -511,9 +499,9 @@ func _get_clinic_crew_debrief_id() -> String:
 # --- Act III: the debate over Chomolung's future (Rory stays where he walked in) ---
 
 func _is_debate_time() -> bool:
-	var rescued: bool = "chomolung_rescued" in GameState and bool(GameState.chomolung_rescued)
-	var debated: bool = "act3_debate_done" in GameState and bool(GameState.act3_debate_done)
-	var visited: bool = "chomolung_pen_visited" in GameState and bool(GameState.chomolung_pen_visited)
+	var rescued: bool = GameState.chomolung_rescued
+	var debated: bool = GameState.act3_debate_done
+	var visited: bool = GameState.chomolung_pen_visited
 	return rescued and visited and not debated
 
 

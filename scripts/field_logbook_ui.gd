@@ -7,7 +7,6 @@ extends CanvasLayer
 ## CanvasLayer and its LogbookButton. All the words live in res://data/logbook.json.
 ## The game pauses while the logbook is open.
 
-const DATA_PATH := "res://data/logbook.json"
 
 # Sprite sheets (frame sizes match the sheets in assets/sprites)
 const WALK_SHEET := preload("res://assets/sprites/overworld_walk_sheet.png")
@@ -72,8 +71,8 @@ func _ready() -> void:
 	if legacy:
 		legacy.queue_free()
 
-	_load_data()
-	_build_screen()
+	# The notebook itself is built the first time it opens (_ensure_built), so loading a
+	# scene only sets up the button.
 	_refresh_button_visibility()
 
 	if logbook_button:
@@ -151,6 +150,7 @@ func _input(event: InputEvent) -> void:
 
 func open_logbook() -> void:
 	_refresh_button_visibility()
+	_ensure_built()
 	if _root == null:
 		return
 	_save_button.text = "Save"
@@ -208,53 +208,22 @@ func _on_inventory_changed(_item_id: String, _count: int) -> void:
 
 # --- Data ---
 
-func _load_data() -> void:
-	_data = {}
-	if not FileAccess.file_exists(DATA_PATH):
-		push_warning("Field Logbook: missing " + DATA_PATH)
+## Builds the notebook the first time it is needed in this scene. The logbook data is
+## GameState's copy of data/logbook.json (read once per game).
+func _ensure_built() -> void:
+	if _root != null:
 		return
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
-	if typeof(parsed) == TYPE_DICTIONARY:
-		_data = parsed
-	else:
-		push_warning("Field Logbook: could not read " + DATA_PATH)
+	_data = GameState.logbook_data()
+	_build_screen()
+	var screen_manager := get_node_or_null("/root/ScreenManager")
+	if screen_manager:
+		_on_layout_changed(screen_manager.is_wide, screen_manager.visible_size)
 
 
-## A requirement is written in logbook.json as text:
-##   "kanchen_rescued"   a GameState flag (or property such as has_thermal_goggles)
-##   "item:cage_keys"    the player holds that item
-##   "camp:ledger"       a summit camp task is done
-##   "!flag"             the opposite
-##   "a&b"               all of them;  "a|b"  any of them ("|" is checked first)
-##   ""                  always met
+## Requirements ("flag", "item:x", "camp:x", "night:x", "!", "&", "|") are checked by
+## GameState.requirement_met, the same rules everywhere.
 func _met(requirement: String) -> bool:
-	var req := requirement.strip_edges()
-	if req.is_empty():
-		return true
-	for any_part in req.split("|"):
-		var all_met := true
-		for all_part in any_part.split("&"):
-			if not _met_one(all_part.strip_edges()):
-				all_met = false
-				break
-		if all_met:
-			return true
-	return false
-
-
-func _met_one(req: String) -> bool:
-	if req.begins_with("!"):
-		return not _met_one(req.substr(1))
-	if req.begins_with("item:"):
-		return GameState.has_item(req.substr(5))
-	if req.begins_with("camp:"):
-		return bool(GameState.summit_camp_progress.get(req.substr(5), false))
-	if req.begins_with("night:"):
-		return GameState.nights_written.has(req.substr(6))
-	if req in GameState:
-		return bool(GameState.get(req))
-	push_warning("Field Logbook: unknown requirement '%s'" % req)
-	return false
+	return GameState.requirement_met(requirement)
 
 
 func _camp_count(prefix: String) -> int:

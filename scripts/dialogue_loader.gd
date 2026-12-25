@@ -59,10 +59,6 @@ static func toast(key: String) -> String:
 	return fill_tokens(str(all[key]))
 
 
-static func has_conversation(conversation_id: String) -> bool:
-	_ensure_loaded()
-	return _conversations.has(conversation_id)
-
 
 ## Fills <player> and <g:girl|boy> in any text (other scripts can use it for their own text).
 static func fill_tokens(text: String, player_name: String = "", is_girl: Variant = null) -> String:
@@ -76,11 +72,6 @@ static func fill_tokens(text: String, player_name: String = "", is_girl: Variant
 		out = _gender_token.sub(out, "$1" if girl else "$2", true)
 	return out
 
-
-## Reads the file again (only needed if dialogue.json changes while the game is running).
-static func reload() -> void:
-	_loaded = false
-	_ensure_loaded()
 
 
 static func _ensure_loaded() -> void:

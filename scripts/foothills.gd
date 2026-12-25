@@ -53,10 +53,8 @@ func _ready() -> void:
 		logbook_ui.visible = true
 
 func _sync_state_from_gamestate() -> void:
-	if "foothills_camera_checked" in GameState:
-		camera_checked = bool(GameState.foothills_camera_checked)
-	if "snowdrop_rescued" in GameState:
-		snowdrop_rescued = bool(GameState.snowdrop_rescued)
+	camera_checked = bool(GameState.foothills_camera_checked)
+	snowdrop_rescued = bool(GameState.snowdrop_rescued)
 
 	if snowdrop_rescued:
 		snare_disarmed = true
@@ -64,8 +62,6 @@ func _sync_state_from_gamestate() -> void:
 
 func _apply_incoming_spawn() -> void:
 	if not player:
-		return
-	if not ("next_spawn_pos" in GameState and "next_facing_offset" in GameState):
 		return
 	if GameState.next_facing_offset == -1 or GameState.next_spawn_pos == Vector2.ZERO:
 		return
@@ -78,8 +74,8 @@ func _apply_incoming_spawn() -> void:
 	GameState.next_facing_offset = -1
 
 func _init_visuals() -> void:
-	var act1_done := "act1_complete" in GameState and bool(GameState.act1_complete)
-	var ambush_done := "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done)
+	var act1_done: bool = GameState.act1_complete
+	var ambush_done: bool = GameState.act2_foothills_cutscene_done
 	var show_act2_ambush := act1_done and not ambush_done
 
 	# Elder Dorje waits on the trail in Act I (GameState.where_is decides when).
@@ -207,8 +203,7 @@ func _on_trail_camera_clicked(_viewport: Node, event: InputEvent, _shape_idx: in
 		return
 	GameState.remove_item("solar_camera", 1) # swapped for the broken one
 	camera_checked = true
-	if "foothills_camera_checked" in GameState:
-		GameState.foothills_camera_checked = true
+	GameState.foothills_camera_checked = true
 	if item_toast:
 		item_toast.show_item(DialogueLoader.toast("foothills_camera_wires_cut"), 6, 2.2)
 	_play_dialogue("foothills_camera_checked")
@@ -288,7 +283,7 @@ func _on_syndicate_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) 
 func _start_act2_syndicate_cutscene() -> void:
 	if act2_cutscene_playing:
 		return
-	if "act2_foothills_cutscene_done" in GameState and bool(GameState.act2_foothills_cutscene_done):
+	if GameState.act2_foothills_cutscene_done:
 		return
 
 	act2_cutscene_playing = true
@@ -351,7 +346,7 @@ func _on_north_ridge_entered(body: Node) -> void:
 	if body != player and body.name != "Player":
 		return
 
-	var has_goggles := "has_thermal_goggles" in GameState and bool(GameState.has_thermal_goggles)
+	var has_goggles: bool = GameState.has_thermal_goggles
 	if not has_goggles:
 		_stop_player_walk()
 		if player:
@@ -373,7 +368,7 @@ func _play_dialogue(primary_key: String, fallback_key: String = "", fallback_lin
 		return
 
 	var active_name := "Rory"
-	if "player_name" in GameState and not str(GameState.player_name).strip_edges().is_empty():
+	if not str(GameState.player_name).strip_edges().is_empty():
 		active_name = str(GameState.player_name).strip_edges()
 
 	var formatted_lines: Array[Dictionary] = []
@@ -396,8 +391,7 @@ func _on_dialogue_event(event_name: String) -> void:
 		"capture_snowdrop":
 			snowdrop_rescued = true
 			rescue_return_pending = true
-			if "snowdrop_rescued" in GameState:
-				GameState.snowdrop_rescued = true
+			GameState.snowdrop_rescued = true
 			if snowdrop_leopard:
 				snowdrop_leopard.visible = false
 				snowdrop_leopard.input_pickable = false
@@ -408,8 +402,7 @@ func _on_dialogue_event(event_name: String) -> void:
 		"syndicate_bump_and_flee":
 			_play_syndicate_bump_and_flee_anim()
 		"foothills_syndicate_reported":
-			if "act2_foothills_cutscene_done" in GameState:
-				GameState.act2_foothills_cutscene_done = true
+			GameState.act2_foothills_cutscene_done = true
 			if pemba_npc:
 				pemba_npc.visible = false
 			_refresh_snares()
@@ -505,10 +498,8 @@ func _on_south_exit_entered(body: Node2D) -> void:
 
 
 func _return_to_sanctuary() -> void:
-	if "next_spawn_pos" in GameState:
-		GameState.next_spawn_pos = sanctuary_north_gate_return_pos
-	if "next_facing_offset" in GameState:
-		GameState.next_facing_offset = 0 # Face Down away from the North Gate
+	GameState.next_spawn_pos = sanctuary_north_gate_return_pos
+	GameState.next_facing_offset = 0 # Face Down away from the North Gate
 	ScreenManager.go("res://scenes/sanctuary.tscn")
 
 

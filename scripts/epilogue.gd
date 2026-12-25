@@ -440,7 +440,7 @@ func _find_in(bg: Node, node_name: String) -> Node:
 	return n
 
 func _add_player_sprite(slide: Dictionary) -> void:
-	var row: int = int(GameState.rory_row) if "rory_row" in GameState else 0 # 0 = boy, 1 = girl
+	var row: int = int(GameState.rory_row)# 0 = boy, 1 = girl
 	var spr := Sprite2D.new()
 
 	# Prefer the dedicated boy/girl dorm sheets; fall back to the shared character sheet.

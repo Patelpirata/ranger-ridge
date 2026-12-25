@@ -68,7 +68,8 @@ func _ready() -> void:
 	_apply_scene_track.call_deferred(get_tree().current_scene)
 
 
-func _process(_delta: float) -> void:
+## Volumes change only during a fade or a duck, so they are set then, not every frame.
+func _apply_volumes() -> void:
 	for i in 2:
 		_players[i].volume_db = _fade_db[i] + _duck_db
 
@@ -119,6 +120,7 @@ func _play(track: String, fade: float) -> void:
 	var p := _players[_active]
 	p.stream = stream
 	_fade_db[_active] = -40.0 if fade > 0.0 else 0.0
+	_apply_volumes()
 	p.play()
 	_fade(_active, 0.0, fade)
 	_fade(old, -80.0, fade, true)
@@ -130,11 +132,14 @@ func _fade(i: int, to_db: float, duration: float, stop_after: bool = false) -> v
 		_fade_tweens[i].kill()
 	if duration <= 0.0:
 		_fade_db[i] = to_db
+		_apply_volumes()
 		if stop_after:
 			_players[i].stop()
 		return
 	var t := create_tween()
-	t.tween_method(func(v: float) -> void: _fade_db[i] = v, _fade_db[i], to_db, duration)
+	t.tween_method(func(v: float) -> void:
+		_fade_db[i] = v
+		_apply_volumes(), _fade_db[i], to_db, duration)
 	if stop_after:
 		t.tween_callback(_players[i].stop)
 	_fade_tweens[i] = t
@@ -142,6 +147,7 @@ func _fade(i: int, to_db: float, duration: float, stop_after: bool = false) -> v
 
 func _set_duck(v: float) -> void:
 	_duck_db = v
+	_apply_volumes()
 
 
 func _on_node_added(node: Node) -> void:

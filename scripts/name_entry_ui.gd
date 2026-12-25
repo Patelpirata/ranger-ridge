@@ -147,8 +147,7 @@ func _on_key_pressed(key_text: String) -> void:
 			var final_name := current_name.strip_edges()
 			if final_name.is_empty():
 				final_name = DEFAULT_NAME
-			if "player_name" in GameState:
-				GameState.player_name = final_name
+			GameState.player_name = final_name
 			visible = false
 			name_confirmed.emit(final_name)
 		_:

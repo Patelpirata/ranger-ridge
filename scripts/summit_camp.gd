@@ -131,7 +131,7 @@ func _process(delta: float) -> void:
 # --- Setup ---
  
 func _load_progress() -> void:
-	if "summit_camp_progress" in GameState and typeof(GameState.summit_camp_progress) == TYPE_DICTIONARY:
+	if typeof(GameState.summit_camp_progress) == TYPE_DICTIONARY:
 		_progress = GameState.summit_camp_progress
 	else:
 		_progress = {}
@@ -139,8 +139,7 @@ func _load_progress() -> void:
  
 func _mark(key: String) -> void:
 	_progress[key] = true
-	if "summit_camp_progress" in GameState:
-		GameState.summit_camp_progress = _progress
+	GameState.summit_camp_progress = _progress
  
  
 func _done(key: String) -> bool:
@@ -149,7 +148,7 @@ func _done(key: String) -> bool:
  
 func _apply_spawn() -> void:
 	_spawn_grace = spawn_grace_seconds
-	if not player or not ("next_spawn_pos" in GameState):
+	if not player:
 		return
 	if GameState.next_spawn_pos != Vector2.ZERO:
 		player.global_position = GameState.next_spawn_pos
@@ -431,8 +430,7 @@ func _play_cleared_scene() -> void:
 	if not _play_dialogue("act3_camp_return"):
 		_playing_cleared_scene = false
 		_set_player_frozen(false)
-		if "summit_camp_cleared" in GameState:
-			GameState.summit_camp_cleared = true
+		GameState.summit_camp_cleared = true
 		_toast(DialogueLoader.toast("camp_shut_down_find_chomolung"), 3)
  
  
@@ -638,8 +636,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			_anim_bakhra_charge()
 		"storm_rolls_in":
 			_anim_storm_rolls_in()
-			if "summit_camp_cleared" in GameState:
-				GameState.summit_camp_cleared = true
+			GameState.summit_camp_cleared = true
 		"rangers_arrive":
 			_arrest_rangers_arrive()
 		"cuff_vex_lina":

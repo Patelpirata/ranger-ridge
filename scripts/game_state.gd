@@ -735,6 +735,11 @@ func _logbook() -> Dictionary:
 	return _logbook_cache
 
 
+## data/logbook.json, read once per game (the Field Logbook uses this copy too).
+func logbook_data() -> Dictionary:
+	return _logbook()
+
+
 func journal_entries() -> Array:
 	return _logbook().get("journal", [])
 
@@ -910,4 +915,5 @@ func _requirement_one(req: String) -> bool:
 		return nights_written.has(req.substr(6))
 	if req in self:
 		return bool(get(req))
+	push_warning("logbook.json: unknown requirement '%s'" % req)
 	return false

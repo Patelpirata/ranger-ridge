@@ -109,8 +109,6 @@ func _set_fax_printing(on: bool) -> void:
 func _apply_incoming_spawn() -> bool:
 	if player == null:
 		return false
-	if not ("next_spawn_pos" in GameState and "next_facing_offset" in GameState):
-		return false
 	if GameState.next_facing_offset == -1 or GameState.next_spawn_pos == Vector2.ZERO:
 		return false
 	player.global_position = GameState.next_spawn_pos
@@ -171,10 +169,8 @@ func _on_exit_entered(body: Node) -> void:
 	if dialogue_box and dialogue_box.is_active:
 		return
 	is_transitioning = true
-	if "next_spawn_pos" in GameState:
-		GameState.next_spawn_pos = plaza_return_pos
-	if "next_facing_offset" in GameState:
-		GameState.next_facing_offset = 0 # Facing down, away from the pharmacy
+	GameState.next_spawn_pos = plaza_return_pos
+	GameState.next_facing_offset = 0 # Facing down, away from the pharmacy
 	ScreenManager.go(PLAZA_SCENE)
 
 
@@ -190,7 +186,7 @@ func _on_tenzin_input_event(_viewport: Node, event: InputEvent, _shape_idx: int)
 	get_viewport().set_input_as_handled()
 	_stop_player_walk()
 
-	if "sora_healed" in GameState and bool(GameState.sora_healed):
+	if GameState.sora_healed:
 		_play_lines(DialogueLoader.get_conversation("tenzin_after_sora"))
 	elif GameState.has_item("sora_antidote"):
 		_play_lines(DialogueLoader.get_conversation("tenzin_hurry_back"))

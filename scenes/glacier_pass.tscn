@@ -119,7 +119,7 @@ shape = SubResource("RectangleShape2D_5w6hk")
 
 [node name="Bakhra" type="Sprite2D" parent="WorldObjects/BakhraCutscene" unique_id=391219735]
 position = Vector2(227, 146)
-scale = Vector2(0.04, 0.04)
+scale = Vector2(0.0533, 0.0533)
 texture = ExtResource("5_o577v")
 hframes = 8
 

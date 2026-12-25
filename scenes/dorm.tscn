@@ -26,9 +26,6 @@ texture = ExtResource("1_jskv1")
 position = Vector2(62, 178.99998)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("2_jskv1")
-hframes = 5
-vframes = 3
-frame = 14
 
 [node name="PlayerG" type="Sprite2D" parent="WorldObjects" unique_id=713886867]
 visible = false

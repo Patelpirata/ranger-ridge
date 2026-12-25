@@ -182,7 +182,7 @@ func _sync_state_from_gamestate() -> void:
 
 func _apply_spawn() -> void:
 	_spawn_grace = spawn_grace_seconds
-	if not player or not ("next_spawn_pos" in GameState):
+	if not player:
 		return
 	if GameState.next_spawn_pos != Vector2.ZERO:
 		player.global_position = GameState.next_spawn_pos
@@ -634,8 +634,7 @@ func _end_bakhra_cutscene() -> void:
 		player.visible = true
 	if player_cam:
 		player_cam.make_current()
-	if "act3_bakhra_cutscene_done" in GameState:
-		GameState.act3_bakhra_cutscene_done = true
+	GameState.act3_bakhra_cutscene_done = true
 
 	var back := create_tween()
 	back.tween_property(_fade_rect, "color:a", 0.0, 0.9)
@@ -886,8 +885,7 @@ func _on_dialogue_event(event_name: String) -> void:
 			_anim_syndicate_run_out()
 		"capture_chomolung":
 			chomolung_rescued = true
-			if "chomolung_rescued" in GameState:
-				GameState.chomolung_rescued = true
+			GameState.chomolung_rescued = true
 			if chomolung:
 				chomolung.visible = false
 				chomolung.input_pickable = false
